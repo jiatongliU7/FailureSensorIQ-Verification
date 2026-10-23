@@ -1,0 +1,13 @@
+{
+  "data_dir": "../runs/baseline",
+  "corpus_paths": [
+    "demo_corpus.jsonl"
+  ],
+  "sources": [
+    "local"
+  ],
+  "model_backend": "none",
+  "max_search_rounds": 1,
+  "max_total_queries": 8,
+  "max_model_calls": 10
+}

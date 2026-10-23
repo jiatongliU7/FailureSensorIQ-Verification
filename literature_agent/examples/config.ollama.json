@@ -1,0 +1,8 @@
+{
+  "data_dir": "../runs/ollama",
+  "corpus_paths": ["demo_corpus.jsonl"],
+  "sources": ["local"],
+  "model_backend": "ollama",
+  "model": "REPLACE_WITH_INSTALLED_MODEL",
+  "model_base_url": "http://localhost:11434"
+}

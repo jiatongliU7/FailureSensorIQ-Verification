@@ -1,0 +1,6 @@
+{
+  "data_dir": "../runs/service",
+  "corpus_paths": ["demo_corpus.jsonl"],
+  "sources": ["local"],
+  "model_backend": "none"
+}

@@ -1,0 +1,1 @@
+{"input":{"claim":"In the fictional induction motor experiment, a broken rotor bar was associated with additional stator current spectral sidebands at fixed load.","conditions":"fictional induction motor, fixed load"},"gold":"SUPPORTED","gold_documents":["demo-motor-1"],"gold_evidence":[{"doc_id":"demo-motor-1","sentence_ids":[1]}]}
