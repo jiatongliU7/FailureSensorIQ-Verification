@@ -1,0 +1,192 @@
+[
+  {
+    "check": "battery completed",
+    "passed": true,
+    "value": "passed"
+  },
+  {
+    "check": "induction_motor completed",
+    "passed": true,
+    "value": "passed"
+  },
+  {
+    "check": "pmsm completed",
+    "passed": true,
+    "value": "passed"
+  },
+  {
+    "check": "robot completed",
+    "passed": true,
+    "value": "passed"
+  },
+  {
+    "check": "gas_turbine completed",
+    "passed": true,
+    "value": "passed"
+  },
+  {
+    "check": "gas_turbine_design_sweep.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "battery_sei_x1.csv finite",
+    "passed": true,
+    "value": 361
+  },
+  {
+    "check": "pmsm_flux_loss_30%.csv finite",
+    "passed": true,
+    "value": 2501
+  },
+  {
+    "check": "pmsm_flux_loss_0%.csv finite",
+    "passed": true,
+    "value": 2501
+  },
+  {
+    "check": "robot_damping_0.1.csv finite",
+    "passed": true,
+    "value": 10000
+  },
+  {
+    "check": "battery_sei_x10.csv finite",
+    "passed": true,
+    "value": 361
+  },
+  {
+    "check": "induction_motor_Rs_x2.csv finite",
+    "passed": true,
+    "value": 10001
+  },
+  {
+    "check": "induction_motor_Rs_x1.csv finite",
+    "passed": true,
+    "value": 10001
+  },
+  {
+    "check": "induction_motor_metrics.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "robot_metrics.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "gas_turbine_metrics.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "pmsm_metrics.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "pmsm_flux_loss_15%.csv finite",
+    "passed": true,
+    "value": 2501
+  },
+  {
+    "check": "battery_sei_x50.csv finite",
+    "passed": true,
+    "value": 361
+  },
+  {
+    "check": "robot_damping_1.csv finite",
+    "passed": true,
+    "value": 10000
+  },
+  {
+    "check": "battery_metrics.csv finite",
+    "passed": true,
+    "value": 3
+  },
+  {
+    "check": "robot_damping_3.csv finite",
+    "passed": true,
+    "value": 10000
+  },
+  {
+    "check": "induction_motor_Rs_x1.5.csv finite",
+    "passed": true,
+    "value": 10001
+  },
+  {
+    "check": "battery_sei_x1.csv coulomb balance",
+    "passed": true,
+    "value": 1.0658141036401503e-14
+  },
+  {
+    "check": "battery_sei_x10.csv coulomb balance",
+    "passed": true,
+    "value": 1.0658141036401503e-14
+  },
+  {
+    "check": "battery_sei_x50.csv coulomb balance",
+    "passed": true,
+    "value": 1.1546319456101628e-14
+  },
+  {
+    "check": "IM Rs factor 1.0 phasor current",
+    "passed": true,
+    "value": 2.0169261904184178e-05
+  },
+  {
+    "check": "IM Rs factor 1.5 phasor current",
+    "passed": true,
+    "value": 3.0234627022460807e-05
+  },
+  {
+    "check": "IM Rs factor 2.0 phasor current",
+    "passed": true,
+    "value": 3.9666656627845266e-05
+  },
+  {
+    "check": "PMSM loss 0.0 torque law",
+    "passed": true,
+    "value": 4.440892098500626e-16
+  },
+  {
+    "check": "PMSM loss 0.0 current regulation",
+    "passed": true,
+    "value": 5.000000000000024
+  },
+  {
+    "check": "PMSM loss 0.15 torque law",
+    "passed": true,
+    "value": 4.440892098500626e-16
+  },
+  {
+    "check": "PMSM loss 0.15 current regulation",
+    "passed": true,
+    "value": 5.000000000000024
+  },
+  {
+    "check": "PMSM loss 0.3 torque law",
+    "passed": true,
+    "value": 1.3322676295501878e-15
+  },
+  {
+    "check": "PMSM loss 0.3 current regulation",
+    "passed": true,
+    "value": 5.000000000000024
+  },
+  {
+    "check": "robot analytic steady velocity",
+    "passed": true,
+    "value": 0.0007186385965424207
+  },
+  {
+    "check": "gas target thrust",
+    "passed": true,
+    "value": 0.00163684161270794
+  },
+  {
+    "check": "gas shaft balance hp",
+    "passed": true,
+    "value": 1.2093625825980404e-06
+  }
+]

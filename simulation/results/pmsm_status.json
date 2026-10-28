@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "metrics": [
+    {
+      "flux_loss_fraction": 0,
+      "mean_iq_A": 5.000000000000024,
+      "mean_torque_Nm": 3.3750000000000164,
+      "wall_s": 0.32926899999984016
+    },
+    {
+      "flux_loss_fraction": 0.15,
+      "mean_iq_A": 5.000000000000024,
+      "mean_torque_Nm": 2.868750000000014,
+      "wall_s": 0.322283666999283
+    },
+    {
+      "flux_loss_fraction": 0.3,
+      "mean_iq_A": 5.000000000000024,
+      "mean_torque_Nm": 2.3625000000000123,
+      "wall_s": 0.3154304580002645
+    }
+  ]
+}

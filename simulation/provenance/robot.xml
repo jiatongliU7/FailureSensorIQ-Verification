@@ -1,0 +1,6 @@
+<mujoco model="single_link_actuator">
+      <option timestep="0.001" gravity="0 0 0" integrator="implicitfast"/>
+      <worldbody><body name="link"><joint name="hinge" type="hinge" axis="0 0 1"/>
+      <geom type="capsule" fromto="0 0 0 0.5 0 0" size="0.04" mass="2"/>
+      </body></worldbody><actuator><motor joint="hinge" gear="1"/></actuator>
+    </mujoco>

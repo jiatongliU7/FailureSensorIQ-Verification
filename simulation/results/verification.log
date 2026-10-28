@@ -1,0 +1,38 @@
+PASS battery completed passed
+PASS induction_motor completed passed
+PASS pmsm completed passed
+PASS robot completed passed
+PASS gas_turbine completed passed
+PASS gas_turbine_design_sweep.csv finite 3
+PASS battery_sei_x1.csv finite 361
+PASS pmsm_flux_loss_30%.csv finite 2501
+PASS pmsm_flux_loss_0%.csv finite 2501
+PASS robot_damping_0.1.csv finite 10000
+PASS battery_sei_x10.csv finite 361
+PASS induction_motor_Rs_x2.csv finite 10001
+PASS induction_motor_Rs_x1.csv finite 10001
+PASS induction_motor_metrics.csv finite 3
+PASS robot_metrics.csv finite 3
+PASS gas_turbine_metrics.csv finite 3
+PASS pmsm_metrics.csv finite 3
+PASS pmsm_flux_loss_15%.csv finite 2501
+PASS battery_sei_x50.csv finite 361
+PASS robot_damping_1.csv finite 10000
+PASS battery_metrics.csv finite 3
+PASS robot_damping_3.csv finite 10000
+PASS induction_motor_Rs_x1.5.csv finite 10001
+PASS battery_sei_x1.csv coulomb balance 1.0658141036401503e-14
+PASS battery_sei_x10.csv coulomb balance 1.0658141036401503e-14
+PASS battery_sei_x50.csv coulomb balance 1.1546319456101628e-14
+PASS IM Rs factor 1.0 phasor current 2.0169261904184178e-05
+PASS IM Rs factor 1.5 phasor current 3.0234627022460807e-05
+PASS IM Rs factor 2.0 phasor current 3.9666656627845266e-05
+PASS PMSM loss 0.0 torque law 4.440892098500626e-16
+PASS PMSM loss 0.0 current regulation 5.000000000000024
+PASS PMSM loss 0.15 torque law 4.440892098500626e-16
+PASS PMSM loss 0.15 current regulation 5.000000000000024
+PASS PMSM loss 0.3 torque law 1.3322676295501878e-15
+PASS PMSM loss 0.3 current regulation 5.000000000000024
+PASS robot analytic steady velocity 0.0007186385965424207
+PASS gas target thrust 0.00163684161270794
+PASS gas shaft balance hp 1.2093625825980404e-06

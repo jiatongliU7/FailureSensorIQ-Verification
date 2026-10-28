@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "metrics": [
+    {
+      "sei_factor": 1,
+      "initial_sei_m": 5e-09,
+      "end_time_s": 3543.8766419274134,
+      "capacity_Ah": 4.922050891565843,
+      "voltage_at_1800s_V": 3.504914727028471,
+      "termination": "event: Minimum voltage [V]",
+      "wall_s": 0.3492891250007233
+    },
+    {
+      "sei_factor": 10,
+      "initial_sei_m": 5e-08,
+      "end_time_s": 3542.0665871914816,
+      "capacity_Ah": 4.919536926654844,
+      "voltage_at_1800s_V": 3.4915257363304733,
+      "termination": "event: Minimum voltage [V]",
+      "wall_s": 0.26487195799927576
+    },
+    {
+      "sei_factor": 50,
+      "initial_sei_m": 2.5e-07,
+      "end_time_s": 3532.353155801557,
+      "capacity_Ah": 4.906046049724393,
+      "voltage_at_1800s_V": 3.4319963161372122,
+      "termination": "event: Minimum voltage [V]",
+      "wall_s": 0.2665539159988839
+    }
+  ]
+}

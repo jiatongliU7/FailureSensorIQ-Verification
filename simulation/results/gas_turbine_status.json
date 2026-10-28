@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "metrics": [
+    {
+      "compressor_eff_loss_fraction": 0,
+      "compressor_efficiency": 0.83,
+      "compressor_exit_T_K": 659.8672324681766,
+      "fuel_flow_lbm_s": 2.617359323664379,
+      "TSFC_lbm_lbf_h": 0.7985165145963342,
+      "net_thrust_lbf": 11799.998363158387,
+      "mass_flow_lbm_s": 147.333428418293,
+      "shaft_net_hp": 3.442784444752175e-08,
+      "wall_s": 0.591833417000089
+    },
+    {
+      "compressor_eff_loss_fraction": 0.05,
+      "compressor_efficiency": 0.7885,
+      "compressor_exit_T_K": 678.7227450918119,
+      "fuel_flow_lbm_s": 2.653094161305195,
+      "TSFC_lbm_lbf_h": 0.8094185980734231,
+      "net_thrust_lbf": 11799.999411222112,
+      "mass_flow_lbm_s": 153.47492735723807,
+      "shaft_net_hp": 1.2093625825980404e-06,
+      "wall_s": 0.5829950000006647
+    },
+    {
+      "compressor_eff_loss_fraction": 0.1,
+      "compressor_efficiency": 0.747,
+      "compressor_exit_T_K": 699.5507579167189,
+      "fuel_flow_lbm_s": 2.702538116469253,
+      "TSFC_lbm_lbf_h": 0.8245031703916967,
+      "net_thrust_lbf": 11799.999767941712,
+      "mass_flow_lbm_s": 161.2961591700476,
+      "shaft_net_hp": 9.230508124077393e-08,
+      "wall_s": 0.5859304999994492
+    }
+  ]
+}

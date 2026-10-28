@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "metrics": [
+    {
+      "resistance_factor": 1,
+      "phase_a_rms_A": 4.83892749125408,
+      "mean_torque_Nm": 14.101987116702677,
+      "stator_copper_loss_W": 259.908933848321,
+      "wall_s": 0.6951787910002167
+    },
+    {
+      "resistance_factor": 1.5,
+      "phase_a_rms_A": 4.701544212696725,
+      "mean_torque_Nm": 13.312339706966139,
+      "stator_copper_loss_W": 368.0402244326355,
+      "wall_s": 0.6779820829997334
+    },
+    {
+      "resistance_factor": 2,
+      "phase_a_rms_A": 4.569043548979279,
+      "mean_torque_Nm": 12.572329230362751,
+      "stator_copper_loss_W": 463.4507287448154,
+      "wall_s": 0.6786791250015085
+    }
+  ]
+}

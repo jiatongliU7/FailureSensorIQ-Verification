@@ -1,0 +1,10 @@
+RUN battery
+PASS battery
+RUN induction_motor
+PASS induction_motor
+RUN pmsm
+PASS pmsm
+RUN robot
+PASS robot
+RUN gas_turbine
+PASS gas_turbine
