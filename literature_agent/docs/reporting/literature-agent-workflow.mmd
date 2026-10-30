@@ -1,0 +1,24 @@
+flowchart TD
+    A["1. Claim Input<br/>Asset · Fault · Sensor · Operating Conditions"]
+    B["2. Query Planning — Code<br/>Generate structured search queries"]
+    C["3. Literature Retrieval — Code / APIs<br/>Search enabled sources · Deduplicate · Rank with BM25"]
+    D["4. Evidence Preparation — Code<br/>Read abstracts or optional PDF text<br/>Select chunks · Preserve sentence IDs and page references"]
+    E["5. Evidence Extraction — LLM<br/>Identify supporting, contradicting, or background evidence<br/>Describe conditions and limitations"]
+    F["6. Citation Validation — Code<br/>Check document and sentence IDs<br/>Reconstruct quotations from source text"]
+    G["7. Evidence Synthesis — LLM + Code<br/>Assess the claim using extracted quotations<br/>Retain conflicts across rounds"]
+    H{"Continue searching?<br/>Inconclusive result + remaining budget<br/>+ available follow-up queries"}
+    I["8. Follow-up Planning — Rule-based<br/>Target missing evidence, scope, or conditions"]
+    J["9. Auditable Report<br/>SUPPORTED · REFUTED · INCONCLUSIVE<br/>Evidence cards · Limitations · Execution status<br/>Tokens · Estimated cost · Time · Stop reason"]
+    A --> B --> C --> D --> E --> F --> G --> H
+    H -->|Yes| I --> C
+    H -->|No| J
+    C -.->|No new documents or retrieval failure| J
+    F -.->|Invalid output or citation| J
+    classDef code fill:#EAF2FF,stroke:#3769A5,color:#122B49
+    classDef llm fill:#F2EBFF,stroke:#8055B4,color:#34204C
+    classDef output fill:#E7F5ED,stroke:#32845C,color:#163D2A
+    classDef decision fill:#FFF4DC,stroke:#B98726,color:#554015
+    class A,B,C,D,F,I code
+    class E,G llm
+    class H decision
+    class J output

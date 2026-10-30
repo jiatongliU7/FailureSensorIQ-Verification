@@ -1,0 +1,60 @@
+[
+  {
+    "mode": "direct",
+    "question_id": "1246",
+    "status": "error",
+    "error": "ValueError",
+    "details": []
+  },
+  {
+    "mode": "iterative",
+    "question_id": "858",
+    "status": "partial_error",
+    "error": null,
+    "details": [
+      {
+        "stage": "budget",
+        "error": "Model call budget exhausted before all selected chunks were processed"
+      }
+    ]
+  },
+  {
+    "mode": "iterative",
+    "question_id": "394",
+    "status": "partial_error",
+    "error": null,
+    "details": [
+      {
+        "stage": "budget",
+        "error": "Model call budget exhausted before all selected chunks were processed"
+      }
+    ]
+  },
+  {
+    "mode": "iterative",
+    "question_id": "1246",
+    "status": "partial_error",
+    "error": null,
+    "details": [
+      {
+        "stage": "budget",
+        "error": "Model call budget exhausted before all selected chunks were processed"
+      }
+    ]
+  },
+  {
+    "mode": "iterative",
+    "question_id": "225",
+    "status": "partial_error",
+    "error": null,
+    "details": [
+      {
+        "stage": "synthesize",
+        "error": "invalid_model_output",
+        "details": [
+          "Invalid sentence IDs in document ev_5c509ff5cb44306b854beb712263"
+        ]
+      }
+    ]
+  }
+]

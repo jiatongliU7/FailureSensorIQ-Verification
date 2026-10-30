@@ -1,0 +1,38 @@
+{
+  "model_run": true,
+  "model_identity": "52b6c99ac736b48757c4d7d7a63467ad0f4de7e59eaaa9d25cb772e1e827ccb0",
+  "settings": {
+    "sources": [
+      "local"
+    ],
+    "model_backend": "openai_compatible",
+    "model": "deepseek-flash",
+    "response_format": "json_object",
+    "model_extra": {
+      "reasoning_effort": "low",
+      "max_tokens": 8192
+    },
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "timeout": 180,
+    "search_timeout": 20,
+    "search_ttl_seconds": 86400,
+    "model_cache": false,
+    "max_search_rounds": 3,
+    "max_total_queries": 8,
+    "max_queries": 3,
+    "per_source_limit": 5,
+    "top_k": 5,
+    "workers": 3,
+    "max_batch": 100,
+    "max_model_calls": 10,
+    "max_context_chars": 30000,
+    "chunk_chars": 7000,
+    "chunks_per_document": 2,
+    "fetch_fulltext": false,
+    "max_pdf_bytes": 15000000,
+    "max_pdf_pages": 80,
+    "api_host": "127.0.0.1",
+    "api_port": 8765
+  }
+}

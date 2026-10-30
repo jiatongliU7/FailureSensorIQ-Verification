@@ -1,0 +1,20 @@
+{
+  "data_dir": "../runs/deepseek-pilot",
+  "sources": ["local"],
+  "model_backend": "openai_compatible",
+  "model": "deepseek-flash",
+  "model_base_url": "https://api.deepseek.com",
+  "model_key_env": "LIT_MODEL_API_KEY",
+  "response_format": "json_object",
+  "model_extra": {
+    "reasoning_effort": "low",
+    "max_tokens": 8192
+  },
+  "timeout": 180,
+  "model_cache": false,
+  "max_model_calls": 10,
+  "max_search_rounds": 3,
+  "max_total_queries": 8,
+  "top_k": 5,
+  "fetch_fulltext": false
+}

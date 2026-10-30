@@ -1,0 +1,222 @@
+{
+  "model_run": true,
+  "manifest": {
+    "dataset": "SciFact",
+    "split": "train",
+    "purpose": "development pilot, not held-out test",
+    "seed": 20261023,
+    "samples": 12,
+    "class_counts": {
+      "SUPPORTED": 4,
+      "REFUTED": 4,
+      "INCONCLUSIVE": 4
+    },
+    "corpus_documents": 5183,
+    "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+    "sha256": {
+      "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+      "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0"
+    },
+    "selection": "Seeded shuffle, balanced labels, no shared cited/evidence documents; mixed-label cases excluded.",
+    "oracle_note": "Annotated evidence documents for SUPPORT/CONTRADICT; cited documents for empty-evidence cases. No sentence IDs or labels passed to model."
+  },
+  "model": "deepseek-flash",
+  "settings": {
+    "sources": [
+      "local"
+    ],
+    "model_backend": "openai_compatible",
+    "model": "deepseek-flash",
+    "response_format": "json_object",
+    "model_extra": {
+      "reasoning_effort": "low",
+      "max_tokens": 8192
+    },
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "timeout": 180,
+    "search_timeout": 20,
+    "search_ttl_seconds": 86400,
+    "model_cache": false,
+    "max_search_rounds": 3,
+    "max_total_queries": 8,
+    "max_queries": 3,
+    "per_source_limit": 5,
+    "top_k": 5,
+    "workers": 3,
+    "max_batch": 100,
+    "max_model_calls": 10,
+    "max_context_chars": 30000,
+    "chunk_chars": 7000,
+    "chunks_per_document": 2,
+    "fetch_fulltext": false,
+    "max_pdf_bytes": 15000000,
+    "max_pdf_pages": 80,
+    "api_host": "127.0.0.1",
+    "api_port": 8765
+  },
+  "summary": {
+    "direct": {
+      "n": 12,
+      "accuracy": 0.5,
+      "support_refute_subset_accuracy": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 2,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        },
+        "REFUTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 2,
+          "INCONCLUSIVE": 1,
+          "ERROR": 1,
+          "NOT_RUN": 0
+        },
+        "INCONCLUSIVE": {
+          "SUPPORTED": 0,
+          "REFUTED": 2,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        }
+      },
+      "status_counts": {
+        "completed": 11,
+        "error": 1
+      },
+      "retrieval_micro_recall": null,
+      "retrieval_gold_documents_found": 0,
+      "retrieval_gold_documents_total": 0,
+      "mean_seconds": 3.9737500173505396,
+      "input_tokens": null,
+      "output_tokens": null,
+      "cost_usd": null
+    },
+    "iterative": {
+      "n": 12,
+      "accuracy": 0.5,
+      "support_refute_subset_accuracy": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 2,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 2,
+          "NOT_RUN": 0
+        },
+        "REFUTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 2,
+          "INCONCLUSIVE": 1,
+          "ERROR": 1,
+          "NOT_RUN": 0
+        },
+        "INCONCLUSIVE": {
+          "SUPPORTED": 0,
+          "REFUTED": 1,
+          "INCONCLUSIVE": 2,
+          "ERROR": 1,
+          "NOT_RUN": 0
+        }
+      },
+      "status_counts": {
+        "completed": 8,
+        "partial_error": 4
+      },
+      "retrieval_micro_recall": 0.875,
+      "retrieval_gold_documents_found": 7,
+      "retrieval_gold_documents_total": 8,
+      "mean_seconds": 28.979019104270265,
+      "input_tokens": 96145,
+      "output_tokens": 45262,
+      "cost_usd": null
+    },
+    "oracle": {
+      "n": 12,
+      "accuracy": 0.6666666666666666,
+      "support_refute_subset_accuracy": 0.625,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 2,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        },
+        "REFUTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 3,
+          "INCONCLUSIVE": 1,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        },
+        "INCONCLUSIVE": {
+          "SUPPORTED": 0,
+          "REFUTED": 1,
+          "INCONCLUSIVE": 3,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        }
+      },
+      "status_counts": {
+        "completed": 12
+      },
+      "retrieval_micro_recall": null,
+      "retrieval_gold_documents_found": 0,
+      "retrieval_gold_documents_total": 0,
+      "mean_seconds": 5.434402420166104,
+      "input_tokens": 12106,
+      "output_tokens": 9148,
+      "cost_usd": null
+    },
+    "single": {
+      "n": 12,
+      "accuracy": 0.5,
+      "support_refute_subset_accuracy": 0.5,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 2,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        },
+        "REFUTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 2,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        },
+        "INCONCLUSIVE": {
+          "SUPPORTED": 0,
+          "REFUTED": 2,
+          "INCONCLUSIVE": 2,
+          "ERROR": 0,
+          "NOT_RUN": 0
+        }
+      },
+      "status_counts": {
+        "completed": 12
+      },
+      "retrieval_micro_recall": 0.875,
+      "retrieval_gold_documents_found": 7,
+      "retrieval_gold_documents_total": 8,
+      "mean_seconds": 27.50424415965487,
+      "input_tokens": 83116,
+      "output_tokens": 44047,
+      "cost_usd": null
+    }
+  },
+  "notes": [
+    "No actual model accuracy is reported for retrieval-only mode.",
+    "Direct baseline cannot know absence of evidence in the fixed corpus; also compare SUPPORT/REFUTE subset.",
+    "Oracle is diagnostic, not end-to-end retrieval performance.",
+    "Pilot development samples must not be reused as held-out test claims.",
+    "Cold application model cache; upstream provider prompt caching may still apply.",
+    "Alternative rationales preserved; sentence-union metrics are not official SciFact scores."
+  ]
+}

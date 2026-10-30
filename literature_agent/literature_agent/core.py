@@ -74,7 +74,9 @@ def load_corpus(path):
                 row = json.loads(line)
                 if not isinstance(row, dict):
                     raise ValueError("document must be an object")
-                raw_id = row.get("id")
+                raw_id = row.get("id", row.get("doc_id"))
+                if "id" in row and "doc_id" in row and str(row["id"]) != str(row["doc_id"]):
+                    raise ValueError("Conflicting id and doc_id")
                 if isinstance(raw_id, bool) or not isinstance(raw_id, (str, int)):
                     raise ValueError("id must be a string or integer")
                 doc_id = str(raw_id).strip()

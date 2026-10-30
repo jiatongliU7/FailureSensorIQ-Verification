@@ -1,0 +1,103 @@
+{
+  "model_run": false,
+  "manifest": {
+    "dataset": "SciFact",
+    "split": "train",
+    "purpose": "development pilot, not held-out test",
+    "seed": 20261023,
+    "samples": 12,
+    "class_counts": {
+      "SUPPORTED": 4,
+      "REFUTED": 4,
+      "INCONCLUSIVE": 4
+    },
+    "corpus_documents": 5183,
+    "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+    "sha256": {
+      "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+      "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0"
+    },
+    "selection": "Seeded shuffle, balanced labels, no shared cited/evidence documents; mixed-label cases excluded.",
+    "oracle_note": "Annotated evidence documents for SUPPORT/CONTRADICT; cited documents for empty-evidence cases. No sentence IDs or labels passed to model."
+  },
+  "model": null,
+  "settings": {
+    "sources": [
+      "local"
+    ],
+    "model_backend": "none",
+    "model": "",
+    "response_format": "json_schema",
+    "model_extra": {},
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "timeout": 60,
+    "search_timeout": 20,
+    "search_ttl_seconds": 86400,
+    "model_cache": true,
+    "max_search_rounds": 3,
+    "max_total_queries": 8,
+    "max_queries": 3,
+    "per_source_limit": 5,
+    "top_k": 5,
+    "workers": 3,
+    "max_batch": 100,
+    "max_model_calls": 10,
+    "max_context_chars": 30000,
+    "chunk_chars": 7000,
+    "chunks_per_document": 2,
+    "fetch_fulltext": false,
+    "max_pdf_bytes": 15000000,
+    "max_pdf_pages": 80,
+    "api_host": "127.0.0.1",
+    "api_port": 8765
+  },
+  "summary": {
+    "single": {
+      "n": 12,
+      "accuracy": null,
+      "support_refute_subset_accuracy": null,
+      "confusion": {
+        "SUPPORTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0,
+          "NOT_RUN": 4
+        },
+        "REFUTED": {
+          "SUPPORTED": 0,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0,
+          "NOT_RUN": 4
+        },
+        "INCONCLUSIVE": {
+          "SUPPORTED": 0,
+          "REFUTED": 0,
+          "INCONCLUSIVE": 0,
+          "ERROR": 0,
+          "NOT_RUN": 4
+        }
+      },
+      "status_counts": {
+        "dry_run": 12
+      },
+      "retrieval_micro_recall": 0.875,
+      "retrieval_gold_documents_found": 7,
+      "retrieval_gold_documents_total": 8,
+      "mean_seconds": 0.18471225352065326,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0
+    }
+  },
+  "notes": [
+    "No actual model accuracy is reported for retrieval-only mode.",
+    "Direct baseline cannot know absence of evidence in the fixed corpus; also compare SUPPORT/REFUTE subset.",
+    "Oracle is diagnostic, not end-to-end retrieval performance.",
+    "Pilot development samples must not be reused as held-out test claims.",
+    "Cold application model cache; upstream provider prompt caching may still apply.",
+    "Alternative rationales preserved; sentence-union metrics are not official SciFact scores."
+  ]
+}

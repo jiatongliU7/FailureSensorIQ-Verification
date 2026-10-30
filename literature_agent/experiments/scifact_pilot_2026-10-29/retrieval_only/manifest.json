@@ -1,0 +1,20 @@
+{
+  "dataset": "SciFact",
+  "split": "train",
+  "purpose": "development pilot, not held-out test",
+  "seed": 20261023,
+  "samples": 12,
+  "class_counts": {
+    "SUPPORTED": 4,
+    "REFUTED": 4,
+    "INCONCLUSIVE": 4
+  },
+  "corpus_documents": 5183,
+  "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "sha256": {
+    "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62",
+    "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0"
+  },
+  "selection": "Seeded shuffle, balanced labels, no shared cited/evidence documents; mixed-label cases excluded.",
+  "oracle_note": "Annotated evidence documents for SUPPORT/CONTRADICT; cited documents for empty-evidence cases. No sentence IDs or labels passed to model."
+}

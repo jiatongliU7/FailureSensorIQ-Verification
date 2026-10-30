@@ -73,7 +73,7 @@ class Settings:
         for key in ["model", "model_base_url", "model_key_env", "api_key_env", "api_host"]:
             if not isinstance(getattr(self, key), str):
                 raise ValueError(f"{key} must be text")
-        if not isinstance(self.model_extra, dict) or set(self.model_extra) - {"temperature", "max_completion_tokens", "reasoning_effort", "seed", "num_predict", "num_ctx"}:
+        if not isinstance(self.model_extra, dict) or set(self.model_extra) - {"temperature", "max_tokens", "max_completion_tokens", "reasoning_effort", "seed", "num_predict", "num_ctx"}:
             raise ValueError("model_extra contains unsupported options")
         for key in ["model_cache", "fetch_fulltext"]:
             if type(getattr(self, key)) is not bool:

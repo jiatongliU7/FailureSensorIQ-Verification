@@ -67,6 +67,7 @@ class HTTPModel:
         for k, value in list(usage.items()):
             if type(value) is not int or value < 0:
                 usage[k] = None
+        usage["response_model"] = reply.get("model")
         usage["cost_usd"] = None
         rates = [self.settings.input_usd_per_million, self.settings.output_usd_per_million]
         if all(rate is not None for rate in rates) and all(usage[k] is not None for k in ["input_tokens", "output_tokens"]):

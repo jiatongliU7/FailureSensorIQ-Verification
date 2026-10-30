@@ -1,0 +1,20 @@
+{
+  "oracle": {
+    "wrong_to_correct": 4,
+    "correct_to_wrong_or_error": 2,
+    "both_correct": 4,
+    "both_not_correct": 2
+  },
+  "single": {
+    "wrong_to_correct": 1,
+    "correct_to_wrong_or_error": 1,
+    "both_correct": 5,
+    "both_not_correct": 5
+  },
+  "iterative": {
+    "wrong_to_correct": 1,
+    "correct_to_wrong_or_error": 1,
+    "both_correct": 5,
+    "both_not_correct": 5
+  }
+}

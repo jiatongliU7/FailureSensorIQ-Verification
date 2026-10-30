@@ -306,3 +306,11 @@ literature_agent/
 ## 仓库提交范围
 
 本目录包含源码、测试、配置示例和文档。虚拟环境、API 密钥、真实论文数据及运行产物不提交；文档中的 `runs/` 路径会在本地运行后生成，验证记录中的历史运行文件不随源码提交。外层 `literature_agent/` 是项目目录，内层同名目录是 Python 包。
+
+## Reporting and recorded experiments
+
+- [English workflow and presentation notes](workflow.md)
+- [SciFact development pilot: results, errors and reproduction](experiments/scifact_pilot_2026-10-29/README.md)
+- [Download the experiment snapshot](experiments/scifact_pilot_2026-10-29.zip)
+
+The recorded run contains 12 development claims × 4 methods. It is not held-out evaluation or evidence of industrial-domain accuracy.
