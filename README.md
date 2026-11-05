@@ -2,14 +2,16 @@
 
 Literature-Grounded and Physics-Based Verification of Industrial Failure-Sensor Relationships
 
-This repository studies whether claimed relationships between industrial **assets**, **failure modes**, and **sensors** can be checked with two complementary methods:
+This repository studies whether claimed relationships between industrial **assets**, **failure modes**, and **sensors** can be checked with complementary methods:
 
-1. **Literature-grounded verification** — retrieve scientific literature, extract traceable evidence, and judge a precise claim as `SUPPORTED`, `REFUTED`, or `INCONCLUSIVE`.
-2. **Physics-based verification** — test conditional physical trends in reusable simulation models for selected asset classes.
+1. **Literature-grounded verification** — retrieve scientific literature, extract traceable evidence, and (when asked) judge a precise claim as `SUPPORTED`, `REFUTED`, or `INCONCLUSIVE`.
+2. **Physics-based verification** — run asset simulators (currently focused on **centrifugal pumps**, with transformers discussed as a parallel track) to see whether a fault produces an observable sensor response under stated operating conditions.
+
+The intended coupling is that the literature agent supplies **usable knowledge for simulation** (parameters, ranges, units, conditions, mechanism evidence, source passages, and gaps), while the **simulator** produces conditioned physical outcomes that can support or leave open a failure–sensor relation. Early project discussion also treats the literature agent and simulator as **two modules**, with the simulator (not the LLM alone) as the preferred source of the final relation check when literature-only verdicts are unreliable.
 
 The work sits next to the public [FailureSensorIQ](https://github.com/IBM/FailureSensorIQ) benchmark (NeurIPS 2025 Datasets & Benchmarks), which probes LLM knowledge of sensor–failure mappings derived from ISO documents. This repository is about **verification of those relationships**, not about regenerating the MCQA dataset.
 
-> **Status (honest):** Working software and recorded pilots exist. They do **not** by themselves establish industrial-domain scientific accuracy, expert-reviewed gold labels, or end-to-end MATLAB/OpenModelica fault diagnosis. Demo corpora are synthetic. Real FailureSensorIQ industrial labels and commercial API keys are not shipped in Git.
+> **Status (honest):** A runnable literature agent and recorded SciFact / pump-related pilots exist. They do **not** establish measured-device validation of the pump model, a complete FailureSensorIQ industrial gold evaluation, or an automated closed loop from literature retrieval into MATLAB. Demo corpora are synthetic. Commercial API keys are not shipped in Git. Pump MATLAB coefficients used in the recorded re-run are **illustrative**.
 
 ---
 
@@ -21,11 +23,37 @@ Condition-based maintenance depends on knowing which sensors can indicate which 
 - valid only under unstated conditions, or
 - inconsistent with the physics of a given asset model.
 
-This project aims to make those checks **auditable**: citations must resolve to source sentences; simulation claims must state governing physics, interventions, and limitations; conflicts and execution failures are preserved rather than silently converted into “no evidence.”
+Project meetings noted that asking the literature agent alone for a final relation verdict often yields **`INCONCLUSIVE`** on industrial pump relations, so a stronger path is: literature → structured simulation inputs → physics experiment → conditioned support / inconclusive / (narrow) counter-evidence. Auditable checks matter on both sides: citations must resolve to source sentences; simulation claims must state governing physics, interventions, operating conditions, and limitations.
 
 ---
 
 ## Approach
+
+### How the modules are meant to connect
+
+```text
+Failure–sensor relation (asset / fault / sensor / conditions)
+        │
+        ▼
+ Literature agent  ──►  parameters, ranges, units, conditions,
+ (retrieve + extract)     mechanism notes, source passages, gaps
+        │
+        ▼
+ Pump / asset simulator  ──►  healthy vs fault time series
+ (unified entry + modules)      (or derived sensor quantities)
+        │
+        ▼
+ Conditioned judgment: in-scope support · INCONCLUSIVE · narrow counter-evidence
+```
+
+From the pump simulator requirements and meeting discussion:
+
+- **Literature agent role (for simulation):** provide parameter values or ranges, units, applicable conditions, mechanism justification, source passages, and unresolved gaps. Keep missing values missing; mark assumptions and run sensitivity analysis when assumptions are used. Do not invent a new coupling topology per relation.
+- **Simulator role:** take pump configuration, operating conditions, fault parameters, and model settings; run matched healthy/fault experiments; return sensor-level quantities (or intermediates with an explicit conversion).
+- **Evidence caution:** using literature to configure a model and then simulating is a **hybrid** workflow. Literature excerpts and that simulation run are not two fully independent proofs of the same relation.
+- **Not automated on `main`:** the literature package already emits a `simulation_handoff` object (asset/fault/sensor, evidence conditions, required manual inputs, `ready_to_simulate: false`). It does **not** launch MATLAB or fill pump coefficients from papers automatically.
+
+A third **verification / feedback** idea (e.g. VLM inspection of plotted time series feeding back into the simulator) was discussed in project meetings as a desirable architecture for the class project; it is **not** implemented in this repository.
 
 ### Literature-grounded path (`literature_agent/`)
 
@@ -50,26 +78,33 @@ Key design choices:
 - Citation checks prove a quotation exists in supplied text; they do **not** independently prove the model’s scientific interpretation.
 - Default per-claim budgets: up to **3** search rounds, **8** queries, **10** model-call attempts.
 - Runs persist SQLite event traces; REST and MCP interfaces can read them.
-- Simulation handoff records conditions and missing parameters; it does **not** launch a physics simulator.
+- Simulation handoff records conditions and missing parameters needed for a later physics run; it does **not** execute a physical simulation.
 
 Detailed English workflow: [`literature_agent/workflow.md`](literature_agent/workflow.md).  
 Chinese package docs (primary CLI writeup): [`literature_agent/README.md`](literature_agent/README.md).
 
-### Physics-based path (`simulation/`)
+### Physics-based path (pump simulator focus)
 
-A five-asset **feasibility** package lives on branch [`simulation/five-model-feasibility`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/tree/simulation/five-model-feasibility/simulation) and is **not yet merged into `main`**.
+Authoritative materials for the physics track (outside the shipped Git tree, but defining project scope) specify a **unified centrifugal-pump simulator** aligned with FailureSensorIQ pump mappings:
 
-| Asset class | Tooling | Intervention tested (summary) |
-|---|---|---|
-| Lithium-ion battery | PyBaMM SPMe + SEI | Initial SEI thickness vs discharge voltage |
-| Induction motor | motulator | Stator resistance ↑ vs mean torque |
-| PMSM | motulator | Uniform flux loss vs torque at fixed \(i_q\) |
-| Gas turbine / turbojet | pyCycle design model | Compressor efficiency sensitivity |
-| Robot actuator | MuJoCo minimal plant | Joint viscous damping |
+| Scope item | Stated target |
+|---|---|
+| Fault classes | 8: impeller damage, seal damage, impeller eccentricity, bearing damage, bearing wear, installation fault, unbalance, misalignment |
+| Sensor / output classes | 10: speed, pressure/vacuum, power, temperature, vibration, fluid leakage, oil leakage, coast-down time, length measurement, oil debris |
+| Positive relations (deduped mapping) | 36 pump relations from FailureSensorIQ accompanying data (mapping counts ≠ independently verified relations) |
+| Modeling style | Component-level simplified physics (not whole-pump 3D CFD/FEA as the starting point); enough fidelity to answer selected relations with stated validation limits |
+| Suggested modules | Hydraulics & drive; rotor/bearing dynamics; thermal; seal/leakage; wear & debris — coordinated through one entry point |
 
-Each class has one baseline and two degradation settings (15 cases). Recorded runs report internal model-consistency verdicts under stated conditions. They are **not** measurement-validated fault diagnostics, and they do not execute MATLAB or OpenModelica. Upstream libraries and exclusions are documented in that branch’s `simulation/README.md` and `simulation/provenance/`.
+Each target output should be **direct**, **derivable via an explicit formula/table/small model**, or honestly left at a **mechanism-proxy** layer (not enough to claim sensor-relation support). Healthy vs fault comparisons must share pump configuration and external conditions, changing only the fault parameters of interest. Suggested first-round factorial design in the requirements (healthy / light / medium / severe × speed × network load) is a **project starting point**, not a universal standard.
 
-Literature reports emit a `simulation_handoff` object intended for later coupling; automatic closed-loop literature→simulation execution is not implemented on `main`.
+**Recorded MATLAB pump re-run (2026-10-30):** MATLAB R2026b (`26.2.0.3386108`), macOS ARM, base `ode45`, **1800 s** per case. The console log states explicitly: *“Model coefficients are illustrative; no measured-device validation. Inputs include prescribed fault parameters, not agent observations.”* Numerical checks passed; that is **not** real-device validation.
+
+Baseline set (5 cases): `healthy`, `impeller_loss`, `bearing_friction`, `combined_fault`, `healthy_speed_reduction`.  
+NPSH / cavitation set (7 cases), including healthy and impeller-loss references, low-pressure without cavitation loss, mild/severe NPSH deficit, and interventions (speed reduction or pressure recovery). Example observed trends under those **illustrative** settings include impeller loss cutting final flow by about **16%**, a healthy **10%** speed-command reduction cutting flow by about **13%**, and severe NPSH deficit producing cavitation head loss on the order of **19%** (see the console log for full tables). Operating-condition dependence is intentional: the same relation can look different when speed or suction pressure changes.
+
+Transformer thermal / electrical cases were discussed in project meetings as a second focus after screening many candidate models; detailed transformer simulator code and validated numbers are **not** part of this Git checkout. Meeting figures (e.g. top-oil temperature rises under injected fault vs hotter weather/higher load) were presented as **model-setting results still needing real-data checks**.
+
+Pump simulator **source code, locked MATLAB projects, and result archives are not currently published in this repository’s `main` tree.** Reproduction requires the team’s MATLAB pump project and the requirements document used to define outputs and acceptance checks.
 
 ---
 
@@ -90,7 +125,7 @@ FailureSensorIQ-Verification/
     └── README.md             ← full operator manual (Chinese)
 ```
 
-On branch `simulation/five-model-feasibility`, an additional top-level `simulation/` tree holds scripts, locked dependencies, results, plots, and reports.
+Physics requirements, MATLAB console logs, and meeting transcripts used to write this overview live with the project team (and may be mirrored in internal project storage); they are not duplicated under `literature_agent/`.
 
 ---
 
@@ -146,20 +181,14 @@ Packaged snapshot: [`literature_agent/experiments/scifact_pilot_2026-10-29/`](li
 
 Download SciFact data separately (not in Git): see [`literature_agent/docs/SCIFACT_PILOT.md`](literature_agent/docs/SCIFACT_PILOT.md).
 
-### Physics simulation (other branch)
+### Physics / pump simulation
 
-```bash
-git fetch origin simulation/five-model-feasibility
-git checkout origin/simulation/five-model-feasibility -- simulation
-cd simulation
-python3 -m venv .venv
-.venv/bin/pip install -r requirements-lock.txt
-.venv/bin/python scripts/run_models.py
-.venv/bin/python scripts/verify_results.py
-.venv/bin/python scripts/build_reports.py
-```
+There is **no** pump MATLAB tree on `main` to `pip install` yet. To work from the documented requirements and recorded console re-run:
 
-Or browse the tree on GitHub without merging: [simulation/ on that branch](https://github.com/jiatongliU7/FailureSensorIQ-Verification/tree/simulation/five-model-feasibility/simulation).
+1. Use the pump simulator requirements (8 faults × 10 sensor outputs, module split, acceptance checklist).
+2. Re-run the team MATLAB centrifugal-pump project under MATLAB R2026b (or the version recorded in the console log).
+3. Treat numerical “validation passed” in that log as **solver / archive checks**, not measured-device validation.
+4. When bridging from the literature agent, map retrieved evidence into the simulator’s top-level config (structure, operating point, fault parameters, per-module parameters) without silently filling missing coefficients.
 
 ---
 
@@ -172,7 +201,8 @@ Or browse the tree on GitHub without merging: [simulation/ on that branch](https
 | SciFact `corpus.jsonl` / claims | No | Download from AllenAI release |
 | FailureSensorIQ industrial gold set | No | Not shipped; literature README notes human-curated evaluation is still required |
 | Model API keys / `.venv` / local `runs/` | No | Keep private; gitignored |
-| Simulation CSVs, plots, reports | On `simulation/five-model-feasibility` | Feasibility artifacts with SHA manifests |
+| Pump MATLAB project + result archives | No (not on `main`) | Recorded 2026-10-30 console re-run: 5 baseline + 7 NPSH cases; illustrative coefficients |
+| Pump simulator requirements / meeting notes | External / project store | Define scope and literature→simulator interface expectations |
 
 ---
 
@@ -185,10 +215,10 @@ Or browse the tree on GitHub without merging: [simulation/ on that branch](https
 - FailureSensorIQ dataset / software: [IBM/FailureSensorIQ](https://github.com/IBM/FailureSensorIQ)
 - Hugging Face dataset card: [ibm-research/FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)
 
-Some project planning notes and shared registers live in Google Drive / Docs outside this repository. Those materials are not mirrored here.
+Some project planning notes, pump requirements PDFs, MATLAB logs, and shared registers live outside this Git tree. Those materials are not mirrored here by default.
 
 ---
 
 ## License / citation
 
-No project-level `LICENSE` or formal citation BibTeX is present in this repository yet. When citing upstream work, use the FailureSensorIQ paper/software notices and the licenses of PyBaMM, motulator, pyCycle, MuJoCo, SciFact, and any literature APIs you call.
+No project-level `LICENSE` or formal citation BibTeX is present in this repository yet. When citing upstream work, use the FailureSensorIQ paper/software notices, SciFact, MATLAB / MathWorks references cited by the pump requirements, and the licenses of any literature APIs you call.
