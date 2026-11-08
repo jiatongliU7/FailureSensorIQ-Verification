@@ -1,0 +1,168 @@
+{
+  "version": "V8-S3-G02-INTEGRATION-v1.0",
+  "registered_UTC": "2026-11-07T15:07:09.090376+00:00",
+  "protocol_frozen": true,
+  "approval": "Step3 plan v0.1 plus pre-fault analytical scale audit and stage timings approved",
+  "parent_frozen_commit": "06e3e69528cd99439cd1bf56203c8d0477e9d756",
+  "source_tag": "v8-s1-v1.3-frozen",
+  "families": [
+    {
+      "id": "unbalance",
+      "fault": "unbalance",
+      "variant": "primary",
+      "levels": [
+        0.000248940283401668,
+        0.0006322292911788394,
+        0.0015805732279470985
+      ]
+    },
+    {
+      "id": "mounting",
+      "fault": "mounting fault",
+      "variant": "primary",
+      "levels": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "id": "parallel",
+      "fault": "misalignment",
+      "variant": "primary",
+      "levels": [
+        7e-05,
+        0.00014,
+        0.00028
+      ]
+    },
+    {
+      "id": "outer_defect",
+      "fault": "bearing damage",
+      "variant": "primary",
+      "levels": [
+        0.0001778,
+        0.0003556,
+        0.0005334
+      ]
+    },
+    {
+      "id": "bearing_wear",
+      "fault": "bearing wear",
+      "variant": "primary",
+      "levels": [
+        7.5e-06,
+        1e-05,
+        1.5e-05
+      ]
+    },
+    {
+      "id": "eccentric",
+      "fault": "eccentric impeller",
+      "variant": "primary",
+      "levels": [
+        1.5e-05,
+        3.75e-05,
+        7.5e-05
+      ]
+    },
+    {
+      "id": "blade",
+      "fault": "damaged impeller",
+      "variant": "primary",
+      "levels": [
+        0.001,
+        0.002,
+        0.004
+      ]
+    },
+    {
+      "id": "face",
+      "fault": "damaged seals",
+      "variant": "primary",
+      "levels": [
+        1.5e-06,
+        3e-06,
+        6e-06
+      ]
+    },
+    {
+      "id": "angular",
+      "fault": "misalignment",
+      "variant": "angular_only",
+      "levels": [
+        0.0007,
+        0.0014,
+        0.0028
+      ]
+    },
+    {
+      "id": "ring",
+      "fault": "damaged seals",
+      "variant": "wear_ring",
+      "levels": [
+        0.0002,
+        0.0003,
+        0.00045
+      ]
+    }
+  ],
+  "nominal_preload_N": 300,
+  "check_order": [
+    "unbalance",
+    "mounting",
+    "parallel",
+    "outer_defect",
+    "bearing_wear",
+    "eccentric",
+    "blade",
+    "face",
+    "angular",
+    "ring"
+  ],
+  "logical_slots_per_family": [
+    {
+      "op": 5,
+      "level": 0
+    },
+    {
+      "op": 5,
+      "level": 1
+    },
+    {
+      "op": 5,
+      "level": 3
+    },
+    {
+      "op": 7,
+      "level": 3
+    },
+    {
+      "op": 9,
+      "level": 3
+    }
+  ],
+  "total_slots": 50,
+  "scale_gate": {
+    "factor": 3,
+    "rule": "symmetric ratio of nonzero magnitudes <=3; zero/vector cancellation use componentwise physical scale and exact algebraic sign checks; never divide near-zero reference",
+    "above_three": "stop affected check, diagnose source/boundary/reduced-model assumptions, report; never tune physical parameters",
+    "same_boundary_rule": "Compare same intermediate and same boundary. Formula fixed now may be re-evaluated at actual w/T/loads; log both preregistered healthy estimate and actual-input estimate. No threshold/detectability ratio."
+  },
+  "timing_fields": [
+    "initialization_s",
+    "integration_s",
+    "balance_s",
+    "postprocess_s",
+    "storage_s",
+    "total_wall_s"
+  ],
+  "timing_accounting": "exclusive wall-time scopes; sum phases plus orchestration overhead; repeated balance windows summed; skipped phases null with reason, not measured zero; reused source times separate from new wall time",
+  "no_screening": true,
+  "no_scientific_threshold_comparison": true,
+  "nonzero_fault_runs_before_registration": 0,
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "CWRU_changed": false,
+  "old_files_modified": false
+}

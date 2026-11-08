@@ -1,0 +1,94 @@
+{
+  "version": "V8-CASE-v2.0",
+  "measured_cases_s": {
+    "healthy_OP05": 990.1005434583333,
+    "unbalance_L1_OP05": 1053.2765297916667
+  },
+  "branches": [
+    {
+      "branch": "m=3",
+      "powered_cases": 1431,
+      "uniform_case_cost_assumption_s": [
+        990.1005434583333,
+        1053.2765297916667
+      ],
+      "estimates_h": {
+        "1": [
+          393.56496602468746,
+          418.6774205921875
+        ],
+        "8": [
+          49.50502717291666,
+          52.66382648958333
+        ],
+        "16": [
+          25.02754151519676,
+          26.624490058622687
+        ]
+      },
+      "additional_QS_blocks_in_powered_case_interface": 111,
+      "additional_QS_integrations": 333,
+      "historical_QS_extra_serial_h": 0.3395077533101852
+    },
+    {
+      "branch": "4<=m<=15",
+      "powered_cases": 2079,
+      "uniform_case_cost_assumption_s": [
+        990.1005434583333,
+        1053.2765297916667
+      ],
+      "estimates_h": {
+        "1": [
+          571.7830638471875,
+          608.2671959546875
+        ],
+        "8": [
+          71.78228940072917,
+          76.36254840989584
+        ],
+        "16": [
+          36.30368659347222,
+          38.62013942569444
+        ]
+      },
+      "additional_QS_blocks_in_powered_case_interface": 183,
+      "additional_QS_integrations": 549,
+      "historical_QS_extra_serial_h": 0.43527470747685193
+    },
+    {
+      "branch": "16<=m<=31",
+      "powered_cases": 3375,
+      "uniform_case_cost_assumption_s": [
+        990.1005434583333,
+        1053.2765297916667
+      ],
+      "estimates_h": {
+        "1": [
+          928.2192594921875,
+          987.4467466796875
+        ],
+        "8": [
+          116.33681385635415,
+          123.75999225052084
+        ],
+        "16": [
+          58.580948821284714,
+          62.31886134600695
+        ]
+      },
+      "additional_QS_blocks_in_powered_case_interface": 327,
+      "additional_QS_integrations": 981,
+      "historical_QS_extra_serial_h": 0.6268086158101852
+    }
+  ],
+  "TIME_frozen_integrations": 444,
+  "TIME_frozen_initializations": 71,
+  "basis": "Uniform-cost extrapolation from two nominal cases; not an uncertainty bound or measured all-fault/parallel budget",
+  "limitations": [
+    "Other fault families, especially outer-ring defect, and PB endpoints are not timed here",
+    "Parallel resource capacity, licensing, memory and I/O are not verified",
+    "No retries, variant campaign or unavailable measurement-chain work included",
+    "Independent TIME measurement qualification remains limited; old timing is numerical coast only",
+    "No screening or relation verdict was executed"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V8-CASE-v2.0",
+  "registered_utc": "2026-11-08T20:13:46.086350+00:00",
+  "formal_fault_cases_before_registration": 0,
+  "protocol_frozen": true,
+  "parameter_source": "demo",
+  "realPumpValidated": false,
+  "registration_sha256": "958ca488baa447928dc309f2ff24b6f1d5cd78a9c1fb2d8766b5405c9cbdeaca",
+  "supersedes": "V8-CASE-v1.0/v1.1 transient observation protocol only",
+  "parent_commit": "790e106c5cca4763ce8cf262382a5fe0b001c893"
+}

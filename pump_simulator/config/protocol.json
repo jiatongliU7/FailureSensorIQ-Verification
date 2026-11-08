@@ -1,0 +1,145 @@
+{
+  "version": "V8-S3-G02-INTEGRATION-v1.0",
+  "registered_UTC": "2026-11-07T15:07:09.090376+00:00",
+  "protocol_frozen": true,
+  "parent_commit": "06e3e69528cd99439cd1bf56203c8d0477e9d756",
+  "approval": "Step3 plan v0.1 plus current analytical checks and phase timings",
+  "scope": "Approved implementation checks only; no scientific effect ratio or threshold comparisons",
+  "survey_order": [
+    5,
+    7,
+    9,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "survey_level": 3,
+  "refinement_ops": [
+    5,
+    7,
+    9
+  ],
+  "max_step_s": [
+    7.62939453125e-06,
+    3.814697265625e-06,
+    1.9073486328125e-06
+  ],
+  "RelTol": 1e-10,
+  "AbsTol_q": 1e-14,
+  "AbsTol_v": 1e-11,
+  "save_Hz": 262144,
+  "warmup_s": 0.5,
+  "window_s": 1,
+  "solver": "ode15i fully implicit BDF, analytic residual Jacobians; no artificial outer-ring mass",
+  "initialization": "At t=-0.5 solve frozen-time full force balance including prescribed cage-rate damping, zero 10 coordinate velocities; 19-state DAE consistent y and yp. Reuse identical state for refinements. Perturb rotor X/Y only; re-solve only outer coordinate for algebraic consistency, keeping other state entries fixed.",
+  "budgets": {
+    "displacement_error_m": 5e-08,
+    "contact_error_m": 5e-08,
+    "tilt_error_rad": 1.6666666666666668e-07,
+    "modal_error_Hz": 0.1
+  },
+  "quadrature_cells": [
+    65536,
+    131072,
+    262144
+  ],
+  "sections": [
+    "full",
+    "first",
+    "second"
+  ],
+  "quadrature": "Mean full K,C with contact/damping-switch-aware convergence, 65536/131072/262144 cells; generalized massless eigenproblem; all finite poles stable. Nine oscillatory pairs retain 0.1Hz budget; extra real relaxation pole separately reported, not a resonant oscillator.",
+  "geometry_limits": {
+    "displacement_m": 0.001,
+    "tilt_rad": 0.01,
+    "contact_indentation_m": 0.0001
+  },
+  "mode_guard": "All 9 positive-frequency pairs stable; fn<=.85fe OR fn>=1.20fe; outside fn*(1+-zeta); orders1,2; full and half windows",
+  "stop_on_geometry_or_mode_guard_failure": true,
+  "numerical_failure": "Stop affected implementation check and report; no physical or budget tuning",
+  "sensitivity_cases": [
+    {
+      "name": "x_plus",
+      "index": 1,
+      "delta_m": 1e-12
+    },
+    {
+      "name": "x_minus",
+      "index": 1,
+      "delta_m": -1e-12
+    },
+    {
+      "name": "y_plus",
+      "index": 2,
+      "delta_m": 1e-12
+    },
+    {
+      "name": "y_minus",
+      "index": 2,
+      "delta_m": -1e-12
+    }
+  ],
+  "sensitivity_scales_m": [
+    1e-09,
+    1e-07,
+    1e-06
+  ],
+  "scales_are_acceptance_criteria": false,
+  "sensitivity_stop": "No sensitivity experiment in Step3; inherited convergence budgets remain",
+  "old_comparison": "Immutable G01-PRELOAD-v1.0 and S2-v1.5; distinct topology has own matched healthy state",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "CWRU_unchanged": true,
+  "new_physics": "9 massive DOFs plus massless 6208 outer-ring axial coordinate. Both stations meridional contact; constant-force spring pushes floating outer ring toward suction.",
+  "boundaries": {
+    "housing_z_m": 0,
+    "coupling_axial_force": 0,
+    "rotor_axial_mass_kg": 12,
+    "nominal_KH_constant": true,
+    "cH_demo_unchanged": true,
+    "cage_angle_feedback": false,
+    "shoulder_clearance_verified": false,
+    "housing_Z_acceleration_implemented": false,
+    "floating_outer_mass_kg": 0,
+    "spring_stiffness_N_m": 0,
+    "spring_force_N": 300,
+    "actual_spring_hardware_verified": false,
+    "EBARA_assembly_direction_verified": false
+  },
+  "no_parameter_tuning": true,
+  "preload_N": 300,
+  "preload_sensitivity_N": [
+    200,
+    400
+  ],
+  "preload_direction": "toward_suction_same_as_hydraulic_demo",
+  "sensitivity_ops": [
+    5,
+    7,
+    9
+  ],
+  "run_sequence": [
+    "algebraic estimates and selfchecks",
+    "legacy healthy regression",
+    "new topology healthy gate",
+    "50 preselected slots; stop on registered guard or numerical failure"
+  ],
+  "force_residual_budget_N": 1e-05,
+  "energy_identity_budget_W": 1e-07,
+  "modal_definition": "Eigenvalues of [0 I;-K -C] against [I 0;0 M10]; discard only infinite algebraic constraint, check every finite real/complex pole. Complex pair f=abs(lambda)/2pi.",
+  "health_balance": {
+    "version": "V8-S2-v1.5",
+    "friction_method": "Evaluate SKF rolling/sliding/seal/drag separately at every saved time using |Fr_j| and |Fa_j|, then time-average. No load-cube average in main route. Steady SKF applied instantaneously is demo. No extra Fa/preload appended.",
+    "hydraulic_loss_anchor": "Immutable S2-v1.4 no-preload nominal healthy loss at the candidate hydraulic point; do not re-subtract new bearing loss from catalogue P2 and cancel preload increment. Added torque = new SKF minus reference SKF; mechanical contact vibration dissipation is not a shaft loss without an energy route.",
+    "coupling": "Iterate w,Q,T using unchanged curve/network/slip motor and thermal conductances, then new reaction window. Fixed convergence targets: 1e-5 rad/s, 1e-8 m3/s, 1e-4 K, 1e-3 W; max 12 fixed-point iterations, else NOT_READY.",
+    "min_load": "warning only, original \u00b150% common full-bearing sensitivity policy retained; source preload 200/400N separately fixed",
+    "scope": "No coast rerun; 4 coast relations remain INCONCLUSIVE; no frozen scientific threshold comparison",
+    "source_boundary": "EBARA bearing identities/section only; WEG electrical equivalent motor only; oil-bath research model and generic rotor/support remain demo, not actual EBARA sealed-bearing thermal replica"
+  },
+  "healthy_only": false,
+  "parent_protocol": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+  "code_frozen_UTC": "2026-11-07T15:23:37.695379+00:00"
+}
