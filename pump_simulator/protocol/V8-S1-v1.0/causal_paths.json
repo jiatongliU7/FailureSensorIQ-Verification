@@ -1,0 +1,326 @@
+[
+  {
+    "id": "PA001",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经断电旋转方程及事件定位求t5%。断电Te=0；相同实际释放omega0和三温度、各自水力平衡；求首次omega≤0.05omega0事件；超时censored/null。",
+    "diagnostic_feature": "相同释放协议下t5%之差",
+    "missing_bridge": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA003",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "按部件几何或求解相对位移区分设定确认与受载响应。禁止用input_echo、derived_from_input或同一故障输入生成的尺寸作为关系支持；独立量具协议未实现。",
+    "diagnostic_feature": "部件尺寸/游隙/对中量核对，性质为故障设定确认",
+    "missing_bridge": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA004",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经产生、捕获、输运及去除求测点浓度。C=Md/Vo，必须同时求解Vo；kg/m³乘1000转mg/L；不由游隙或缺陷体积直接当C，不转换颗粒计数。 传感器阈值仅适用于等流量混合样的可磁测铁磁性质量浓度，必须先完成组分和取样账本桥接。",
+    "diagnostic_feature": "末段质量浓度均值差 Delta_C；沉降/排出质量辅报",
+    "missing_bridge": "产生率、捕获、输运、去除和测点模型未实现；V7仅规格。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA005",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经油封处跳动、唇口跟随、油压差与黏度求外泄。由P07局部唇口相对运动、湿润与压差流积分得QDE+QNDE；油量账本独立核对；输出不能等于注入漏率。",
+    "diagnostic_feature": "总油外泄率均值差和累计体积",
+    "missing_bridge": "油封/油量/故障运动到唇口泄漏路径未实现；V7仅规格。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA006",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经同轴截面转矩和实际ω求轴功率。同截面瞬时tau_shaft*omega后取[1500,1800]s均值；包含截面上游惯性校正，不能乘不同位置转矩。",
+    "diagnostic_feature": "末段机械轴功率均值差 Delta_Pshaft",
+    "missing_bridge": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA008",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经旋转阻矩与滑差驱动求实际ω。n(t)=60*omega(t)/(2*pi)；对健康/故障各自[1500,1800]s均值作差；先通过稳态/数值门槛。",
+    "diagnostic_feature": "实际转速末段均值差 Delta_n",
+    "missing_bridge": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA009",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经可归属损耗与热网络分别求轴承及输送液体温度。Tb_fault−Tb_healthy，[1500,1800]s均值；必须有相同初始协议和对应损耗分配。",
+    "diagnostic_feature": "轴承平均绝对温差为原主特征，输送液体平均绝对温差单列。",
+    "missing_bridge": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA010",
+    "fault_parameter": "damage.width_m",
+    "physical_action": "外圈局部凹陷改变滚动接触及压缩反力",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 包络候选采用共同带通/Hilbert/周期Hann；带通与频率/幅值阈值必须在V8冻结，不能自动继承CWRU的2250–3750Hz和容差。健康变刚度峰同频，不能只检查BPFO是否出现。",
+    "diagnostic_feature": "Y方向BPFO、2×、3×包络峰的绝对幅值变化为检测主特征；频率结构单列",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。 直接输出指可计算的座XY加速度；本泵三条包络峰的用途验证尚缺。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA011",
+    "fault_parameter": "wear.radialIncrease_m[1]",
+    "physical_action": "单侧间隙增量改变接触压缩、承载分布和相对运动",
+    "observation_conversion": "经断电旋转方程及事件定位求t5%。断电Te=0；相同实际释放omega0和三温度、各自水力平衡；求首次omega≤0.05omega0事件；超时censored/null。",
+    "diagnostic_feature": "相同释放协议下t5%之差",
+    "missing_bridge": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA013",
+    "fault_parameter": "wear.radialIncrease_m[1]",
+    "physical_action": "单侧间隙增量改变接触压缩、承载分布和相对运动",
+    "observation_conversion": "按部件几何或求解相对位移区分设定确认与受载响应。取同工况水力推力、转子重力及其作用点。静态加载协议固定两站球列相位0、0.17 rad与联轴器相位0，锁相、速度项为零。两站一起解支撑/轴弹性平衡，N_j=kH[max(n_j·u−c,0)]^(3/2)，u=(B_r−B_h)q。输出−u1_y并换算µm。只以相同协议对照，不能把运行时含阻尼的预热初值或动态平均冒充静力解。",
+    "diagnostic_feature": "固定−Y方向的加载静态轴心位移差，X辅报",
+    "missing_bridge": "已有间隙、Hertz接触反力及特例检查；规定锁相和工作点载荷的两站静平衡观测尚缺。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA014",
+    "fault_parameter": "wear.radialIncrease_m[1]",
+    "physical_action": "单侧间隙增量改变接触压缩、承载分布和相对运动",
+    "observation_conversion": "经产生、捕获、输运及去除求测点浓度。C=Md/Vo，必须同时求解Vo；kg/m³乘1000转mg/L；不由游隙或缺陷体积直接当C，不转换颗粒计数。 传感器阈值仅适用于等流量混合样的可磁测铁磁性质量浓度，必须先完成组分和取样账本桥接。",
+    "diagnostic_feature": "末段质量浓度均值差 Delta_C；沉降/排出质量辅报",
+    "missing_bridge": "产生率、捕获、输运、去除和测点模型未实现；V7仅规格。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA019",
+    "fault_parameter": "wear.radialIncrease_m[1]",
+    "physical_action": "单侧间隙增量改变接触压缩、承载分布和相对运动",
+    "observation_conversion": "经可归属损耗与热网络分别求轴承及输送液体温度。Tb_fault−Tb_healthy，[1500,1800]s均值；必须有相同初始协议和对应损耗分配。",
+    "diagnostic_feature": "轴承平均绝对温差为原主特征，输送液体平均绝对温差单列。",
+    "missing_bridge": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA020",
+    "fault_parameter": "wear.radialIncrease_m[1]",
+    "physical_action": "单侧间隙增量改变接触压缩、承载分布和相对运动",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 去均值sqrt(mean((ay−mean(ay))²))，共同保存带宽；峰值/RMS不能互换。",
+    "diagnostic_feature": "Y方向AC加速度RMS变化",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA021",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经断电旋转方程及事件定位求t5%。断电Te=0；相同实际释放omega0和三温度、各自水力平衡；求首次omega≤0.05omega0事件；超时censored/null。",
+    "diagnostic_feature": "相同释放协议下t5%之差",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA023",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "按部件几何或求解相对位移区分设定确认与受载响应。禁止用input_echo、derived_from_input或同一故障输入生成的尺寸作为关系支持；独立量具协议未实现。",
+    "diagnostic_feature": "部件尺寸/游隙/对中量核对，性质为故障设定确认",
+    "missing_bridge": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA024",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经产生、捕获、输运及去除求测点浓度。C=Md/Vo，必须同时求解Vo；kg/m³乘1000转mg/L；不由游隙或缺陷体积直接当C，不转换颗粒计数。 传感器阈值仅适用于等流量混合样的可磁测铁磁性质量浓度，必须先完成组分和取样账本桥接。",
+    "diagnostic_feature": "末段质量浓度均值差 Delta_C；沉降/排出质量辅报",
+    "missing_bridge": "固定结构中水侧叶轮碎屑与油浴有隔离/泄放腔，不存在转移通道；STRUCTURE_NOT_APPLICABLE，科学仍INCONCLUSIVE，不判普遍关系错误。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA026",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经同轴截面转矩和实际ω求轴功率。同截面瞬时tau_shaft*omega后取[1500,1800]s均值；包含截面上游惯性校正，不能乘不同位置转矩。",
+    "diagnostic_feature": "末段机械轴功率均值差 Delta_Pshaft",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA027",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经Q/H、边界绝压和测点速度头/高程求法兰压力。由两个法兰压力相减再求[1500,1800]s均值；若改测点面积/高程须显式伯努利修正。 新厂曲线报告总扬程；法兰截面速度头/测高要按真实测压位置修正，法兰公称直径不能直接充当内径。",
+    "diagnostic_feature": "末段平均差压变化 Delta(Pout−Pin)，入口/出口绝压辅报",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA028",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经旋转阻矩与滑差驱动求实际ω。n(t)=60*omega(t)/(2*pi)；对健康/故障各自[1500,1800]s均值作差；先通过稳态/数值门槛。",
+    "diagnostic_feature": "实际转速末段均值差 Delta_n",
+    "missing_bridge": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA029",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经可归属损耗与热网络分别求轴承及输送液体温度。Tb_fault−Tb_healthy，[1500,1800]s均值；必须有相同初始协议和对应损耗分配。",
+    "diagnostic_feature": "轴承平均绝对温差为原主特征，输送液体平均绝对温差单列。",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA030",
+    "fault_parameter": "blade_edge_missing_radial_length_m",
+    "physical_action": "预置叶片外缘缺损改变几何、质量矩、惯量；局部水力映射是待核假设",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 去均值sqrt(mean((ay−mean(ay))²))，共同保存带宽；峰值/RMS不能互换。",
+    "diagnostic_feature": "Y方向AC加速度RMS变化",
+    "missing_bridge": "该故障没有相应力/接触激励到结构观测的方程；不能以增幅代替。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA032",
+    "fault_parameter": "fault.sealGap_m",
+    "physical_action": "均匀端面开隙改变薄膜阻力、流体分流和膜转矩；口环变体为内部回流",
+    "observation_conversion": "经端面薄膜压差流及管网守恒求外泄流率。由质量网络解得Qseal，再乘6e7；独立积分累计体积，不直接回传注入的泄漏率。",
+    "diagnostic_feature": "末段外泄率均值差，累计体积辅报",
+    "missing_bridge": "仅均匀端面开隙：已有外泄分流/膜阻/热/旧驱动或滑行路径。不是口环、油封；新驱动与统一配置仍缺。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA033",
+    "fault_parameter": "fault.sealGap_m",
+    "physical_action": "均匀端面开隙改变薄膜阻力、流体分流和膜转矩；口环变体为内部回流",
+    "observation_conversion": "按部件几何或求解相对位移区分设定确认与受载响应。禁止用input_echo、derived_from_input或同一故障输入生成的尺寸作为关系支持；独立量具协议未实现。",
+    "diagnostic_feature": "部件尺寸/游隙/对中量核对，性质为故障设定确认",
+    "missing_bridge": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA037",
+    "fault_parameter": "fault.sealGap_m",
+    "physical_action": "均匀端面开隙改变薄膜阻力、流体分流和膜转矩；口环变体为内部回流",
+    "observation_conversion": "经Q/H、边界绝压和测点速度头/高程求法兰压力。由两个法兰压力相减再求[1500,1800]s均值；若改测点面积/高程须显式伯努利修正。 新厂曲线报告总扬程；法兰截面速度头/测高要按真实测压位置修正，法兰公称直径不能直接充当内径。",
+    "diagnostic_feature": "末段平均差压变化 Delta(Pout−Pin)，入口/出口绝压辅报",
+    "missing_bridge": "仅均匀端面开隙：已有外泄分流/膜阻/热/旧驱动或滑行路径。不是口环、油封；新驱动与统一配置仍缺。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA038",
+    "fault_parameter": "fault.sealGap_m",
+    "physical_action": "均匀端面开隙改变薄膜阻力、流体分流和膜转矩；口环变体为内部回流",
+    "observation_conversion": "经旋转阻矩与滑差驱动求实际ω。n(t)=60*omega(t)/(2*pi)；对健康/故障各自[1500,1800]s均值作差；先通过稳态/数值门槛。",
+    "diagnostic_feature": "实际转速末段均值差 Delta_n",
+    "missing_bridge": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA040",
+    "fault_parameter": "fault.sealGap_m",
+    "physical_action": "均匀端面开隙改变薄膜阻力、流体分流和膜转矩；口环变体为内部回流",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 去均值sqrt(mean((ay−mean(ay))²))，共同保存带宽；峰值/RMS不能互换。",
+    "diagnostic_feature": "Y方向AC加速度RMS变化",
+    "missing_bridge": "该故障没有相应力/接触激励到结构观测的方程；不能以增幅代替。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA041",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经断电旋转方程及事件定位求t5%。断电Te=0；相同实际释放omega0和三温度、各自水力平衡；求首次omega≤0.05omega0事件；超时censored/null。",
+    "diagnostic_feature": "相同释放协议下t5%之差",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA046",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经同轴截面转矩和实际ω求轴功率。同截面瞬时tau_shaft*omega后取[1500,1800]s均值；包含截面上游惯性校正，不能乘不同位置转矩。",
+    "diagnostic_feature": "末段机械轴功率均值差 Delta_Pshaft",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA047",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经Q/H、边界绝压和测点速度头/高程求法兰压力。由两个法兰压力相减再求[1500,1800]s均值；若改测点面积/高程须显式伯努利修正。 新厂曲线报告总扬程；法兰截面速度头/测高要按真实测压位置修正，法兰公称直径不能直接充当内径。",
+    "diagnostic_feature": "末段平均差压变化 Delta(Pout−Pin)，入口/出口绝压辅报",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA048",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经旋转阻矩与滑差驱动求实际ω。n(t)=60*omega(t)/(2*pi)；对健康/故障各自[1500,1800]s均值作差；先通过稳态/数值门槛。",
+    "diagnostic_feature": "实际转速末段均值差 Delta_n",
+    "missing_bridge": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA049",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经可归属损耗与热网络分别求轴承及输送液体温度。Tb_fault−Tb_healthy，[1500,1800]s均值；必须有相同初始协议和对应损耗分配。",
+    "diagnostic_feature": "轴承平均绝对温差为原主特征，输送液体平均绝对温差单列。",
+    "missing_bridge": "具体故障参数尚未接入该输出路径。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA050",
+    "fault_parameter": "impeller.geometricOffsetBody_m_x",
+    "physical_action": "几何偏心改变叶轮中心与流体扰动力",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 A1=hypot(c1,s1)；不因哪个轴更大而事后更换主方向。",
+    "diagnostic_feature": "Y方向1X同步拟合峰值变化，X方向为预注册辅助",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA053",
+    "fault_parameter": "coupling.parallelOffset_m_x",
+    "physical_action": "联轴器平行或角偏移改变耦合力/力矩",
+    "observation_conversion": "按部件几何或求解相对位移区分设定确认与受载响应。用结构解u1=(B_r−B_h)q，取整转稳定窗口内 truth.relative_b1_x_m 的有符号均值×10⁶。双方按同一装置/相位/带宽处理，平行与角度变体分别报告。夹角或联轴器输入偏差不进入测量值。",
+    "diagnostic_feature": "耦合侧轴承1固定X方向的轴心相对位移均值差，Y及2X辅报",
+    "missing_bridge": "已保存轴承1的轴相对位移轨迹。固定X向整转有效窗均值后从m换算为µm；测点与独立探头尚待核验。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA060",
+    "fault_parameter": "coupling.parallelOffset_m_x",
+    "physical_action": "联轴器平行或角偏移改变耦合力/力矩",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 用已保存theta拟合DC及1–4阶cos/sin，A2=hypot(c2,s2)，不采用单FFT栅格幅值。",
+    "diagnostic_feature": "Y方向2X同步拟合峰值变化；平行/角度变体分别报告",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA070",
+    "fault_parameter": "mount.stiffnessReduction_X_both_stations",
+    "physical_action": "基础X方向刚度降低改变结构响应",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 因预先限定X支撑刚度降低而选X主方向，不根据结果选轴。零不平衡健康设置不保证存在1X激励，因此不把1X当必需特征；去均值sqrt(mean((ax−mean(ax))²))，刚度降低不预设幅值单调增。",
+    "diagnostic_feature": "X方向AC加速度RMS变化；频谱/模态仅机制核对",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  },
+  {
+    "id": "PA080",
+    "fault_parameter": "unbalance.kg_m",
+    "physical_action": "质量偏心产生随转角旋转的离心力",
+    "observation_conversion": "经结构传递与测点映射求座X/Y响应。从qdd经测点映射取得加速度；同带宽、预热、采样及频谱转换；候选5s保存、192kHz、MaxStep≤1/480000s，实际还须p6_validate检查。 A1=hypot(c1,s1)；不因哪个轴更大而事后更换主方向。",
+    "diagnostic_feature": "Y方向1X同步拟合峰值变化，X方向为预注册辅助",
+    "missing_bridge": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scientific_use": "设定确认不能作证；文献选模型再运行属于hybrid，同源依据不得重复计数。"
+  }
+]

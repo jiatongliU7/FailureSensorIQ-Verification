@@ -1,0 +1,62 @@
+{
+  "CURVE": {
+    "title": "EBARA Pumps Europe · 3D 系列 50 Hz，两极，图版 G，印刷页214",
+    "url": "https://www.ebara.co.th/wp-content/uploads/2019/06/Model-3D-SERIES_2-poles.pdf",
+    "scope": "50-200/11，Ø200 mm，约2900 rpm。图中P₂是泵轴输入。"
+  },
+  "PRESS": {
+    "title": "OMEGA PX309 · Common Specifications",
+    "url": "https://br.omega.com/omegaFiles/pressure/pdf/PX309.pdf",
+    "scope": "静态综合线性、滞后和重复性 ±0.25% BSL。另有零点、满量程和温漂项，完整通道需调零/核准。"
+  },
+  "RTD": {
+    "title": "WIKA · IEC 60751 Pt100 允差表",
+    "url": "https://www.wika.com/en-gb/faq.WIKA",
+    "scope": "A级元件 ±(0.15+0.002|T|) °C，A级需三线或四线连接。"
+  },
+  "RPM": {
+    "title": "Testo 465 · technical data",
+    "url": "https://media.testo.com/media/9b/ff/601cec084432/testo-465_Data-Sheet.pdf",
+    "scope": "规定量程内 ±0.02% 读数加一位。1000 rpm 起末位为1 rpm。"
+  },
+  "TORQUE": {
+    "title": "HBK T40B · 100 N·m档，频率输出",
+    "url": "https://www.hbm.com/fileadmin/mediapool/hbmdoc/technical/B03406.pdf",
+    "scope": "100 N·m 档精度级0.05。0.10 N·m为本方案对完整测量链的验收假设。"
+  },
+  "ACC": {
+    "title": "PCB Piezotronics · 352C33",
+    "url": "https://www.pcb.com/fr/produits?m=352C33",
+    "scope": "宽带典型分辨率0.0015 m/s² RMS，0.5–10000 Hz ±5%，灵敏度±10%，横向灵敏度≤5%，量程±50 g。"
+  },
+  "PROBE": {
+    "title": "Micro-Epsilon · eddyNCDT 3005，第11页",
+    "url": "https://www.micro-epsilon.com/fileadmin/download/excerpts/dax--eddyNCDT-3005--en.pdf",
+    "scope": "钢靶 DT3005-U1-M-C1，0.1–1.1 mm间距。中量程噪声0.5 µm RMS、线性±2.5 µm、重复性<0.5 µm，探头和控制器温稳分别0.25 µm/K。"
+  },
+  "MASS": {
+    "title": "OHAUS Explorer 说明书 · EX2202，表9-3，Rice Lake托管的原厂手册",
+    "url": "https://www.ricelake.com/media/4qznfwkd/m-ohaus-exlporer_analytical_precision_pro-1.pdf",
+    "scope": "量程2200 g，分度0.01 g，重复性标准差0.01 g，线性±0.02 g。"
+  },
+  "LEVEL": {
+    "title": "ifm · LK1022 油液位",
+    "url": "https://www.ifm.com/us/en/product/LK1022",
+    "scope": "油介质、5 mm分辨率，量程终值±5%，探杆长264 mm、有效段195 mm。需要安装适配。"
+  },
+  "DEBRIS": {
+    "title": "Spectro Scientific · FerroCheck 2000",
+    "url": "https://www.spectrosci.com/product/ferrocheck-2000-series---ferrous-wear-metal-measurement-in-lubricants",
+    "scope": "油中总铁磁性颗粒，重量ppm。检出限3 ppm，重复性3% RSD，油样约1.5 mL。"
+  },
+  "ENC": {
+    "title": "OMRON · E6B2-CWZ6C",
+    "url": "https://www.ia.omron.com/products/family/487/specification.html",
+    "scope": "可选1024脉冲/转。使用单通道上升沿。"
+  },
+  "CLOCK": {
+    "title": "NI · cDAQ-9132/9133 specifications，digital input timing",
+    "url": "https://download.ni.com/support/manuals/371801b.pdf",
+    "scope": "数字采样时钟精度50 ppm。另须选支持1 MHz、适配编码器电平/响应的数字输入模块。"
+  }
+}

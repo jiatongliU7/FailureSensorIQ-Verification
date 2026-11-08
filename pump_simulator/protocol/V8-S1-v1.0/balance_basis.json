@@ -1,0 +1,41 @@
+{
+  "mass_kg": 12,
+  "reference_rpm": 2900,
+  "omega_ref_rad_s": 303.68728984701335,
+  "reference_origin": "EBARA 3D 50-200/11 Ø200：PDF第17页/印刷214，样本轴转速约2900 rpm。选作固定分档参照；并非测得的本泵转速或某工况的驱动响应。",
+  "formula": "U_per[g·mm] = 1000 G[mm/s] m[kg] / omega_ref[rad/s]；omega_ref = 2π n_ref/60；1 g·mm=1e-6 kg·m。",
+  "scope": "ISO 21940-11:2016 §6.3.3 式(6)；刚性行为转子、单面静不平衡的总量参照。工程研究选档，不作制造商的合格判定；不声称双面容差分配、柔性转子或实泵认证。",
+  "source_url": "https://www.ebara.co.th/wp-content/uploads/2019/06/Model-3D-SERIES_2-poles.pdf",
+  "standard_url": "https://www.iso.org/standard/54074.html",
+  "formula_url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+  "levels": [
+    {
+      "level": 1,
+      "grade_mm_s": 6.3,
+      "U_g_mm": 248.940283401668,
+      "U_kg_m": 0.000248940283401668,
+      "ratio_to_G6_3": 1.0
+    },
+    {
+      "level": 2,
+      "grade_mm_s": 16,
+      "U_g_mm": 632.2292911788394,
+      "U_kg_m": 0.0006322292911788394,
+      "ratio_to_G6_3": 2.5396825396825395
+    },
+    {
+      "level": 3,
+      "grade_mm_s": 40,
+      "U_g_mm": 1580.5732279470985,
+      "U_kg_m": 0.0015805732279470985,
+      "ratio_to_G6_3": 6.34920634920635
+    }
+  ],
+  "convention": "一次将全精度 U 赋给站位0 m、相位0 rad；跨工况保持同一质量偏心，F1X=U·omega_actual²。L1在研究 G6.3 上限，不称超标；L2/L3相对该界限越过，不等同于传感器检出或实际损坏。",
+  "old_at_300_rad_s_g_mm": [
+    252,
+    640,
+    1600
+  ],
+  "old_convention": "若用300 rad/s作轴速参照得到252/640/1600。R2中300是同步设定，不作实测或按工况重算U的依据。"
+}

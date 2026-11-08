@@ -1,0 +1,362 @@
+{
+  "protocol_frozen": true,
+  "frozen_at": "2026-11-06T02:46:42+00:00",
+  "version": "V8-S1-v1.0",
+  "meaning": "每份冻结文件按文件名登记，下列标识亦存储在 org.pumpsim.freeze 扩展属性。原件与机器接口保留原格式。SHA256SUMS列其余所有文件；同级V8_Step1_FROZEN.sha256含全目录以及SHA256SUMS本身。",
+  "files": [
+    {
+      "path": "EBARA_3D_2poles.pdf",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "SHA256SUMS",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "ambient_scan.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "auxiliary.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "balance_basis.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "capability_matrix_80.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "causal_paths.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "change_record.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "compliance.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "compliance_crosswalk.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "config_candidate.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "coverage.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "coverage_36.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "curve_provenance.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "cwru_evidence_original.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "definitions.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "file_registry.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "freeze_audit.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "grid_protocol.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_pass1_input.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_pass1_series.mat",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_pass2_input.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_pass2_series.mat",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_raw.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "guard_screen.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "historical_test_summary.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "hydraulics.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "index.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "judgement_records.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "legacy_parameters.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "limits.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "literature_parameters.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "literature_submission.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "measurement_profiles.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "metadata.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "module_inventory.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "operating_points_9.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "parameters.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "preconditions.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "proposed_modules.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "public_auxiliary.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "public_auxiliary_schema.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "pump_curve.csv",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "pump_curve.mat",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "record_NOT_RUN.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "record_contract.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "reference_hashes.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "relations36.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "requirements_2026-10-30.pdf",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "separate_variants.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "severity.html",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "severity_24.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "severity_review_24.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "source_manifest.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "sources.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "support_stiffness_review.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "threshold_policy.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    },
+    {
+      "path": "version_inventory.json",
+      "protocol_frozen": true,
+      "frozen_at": "2026-11-06T02:46:42+00:00",
+      "version": "V8-S1-v1.0"
+    }
+  ]
+}

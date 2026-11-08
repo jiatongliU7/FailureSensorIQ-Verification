@@ -1,0 +1,26 @@
+{
+  "protocol_frozen": true,
+  "frozen_at": "2026-11-06T02:46:42+00:00",
+  "version": "V8-S1-v1.0",
+  "stage": "V8_STEP1_FROZEN",
+  "approval": "USER_AUTHORIZED_FREEZE",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "freeze_operation_model_runs": 0,
+  "baseline_runs": 0,
+  "trusted_relations": 0,
+  "new_external_evidence": 0,
+  "crosswalk_items": 110,
+  "coverage_counts": {
+    "机制代理": 6,
+    "未覆盖": 21,
+    "直接输出": 8,
+    "可推导输出": 1
+  },
+  "canonical_parameters": 265,
+  "legacy_config_fields": 270,
+  "existing_guard_scenarios": 1,
+  "existing_guard_numerical_solves": 2,
+  "git_repository": false,
+  "version_rule": "本目录只读。任何变更另建V8-S1-v1.1或更高版本，记录父版哈希、时间、变更文件、逐项差异、理由及审批，不覆盖旧版。"
+}

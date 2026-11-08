@@ -1,0 +1,888 @@
+[
+  {
+    "id": "PA001",
+    "fault": "轴承局部外圈缺陷",
+    "output": "滑行时间",
+    "class": "机制代理",
+    "basis": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "有条件的 torque_Nm / power_W",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.bearing_friction_reference_W；lossFeedbackStatus",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA003",
+    "fault": "轴承局部外圈缺陷",
+    "output": "长度测量",
+    "class": "未覆盖",
+    "basis": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA003 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA004",
+    "fault": "轴承局部外圈缺陷",
+    "output": "油液磨屑",
+    "class": "未覆盖",
+    "basis": "产生率、捕获、输运、去除和测点模型未实现；V7仅规格。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA004 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA005",
+    "fault": "轴承局部外圈缺陷",
+    "output": "油泄漏",
+    "class": "未覆盖",
+    "basis": "油封/油量/故障运动到唇口泄漏路径未实现；V7仅规格。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA005 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA006",
+    "fault": "轴承局部外圈缺陷",
+    "output": "轴功率",
+    "class": "机制代理",
+    "basis": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "有条件的 torque_Nm / power_W",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.bearing_friction_reference_W；lossFeedbackStatus",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA008",
+    "fault": "轴承局部外圈缺陷",
+    "output": "转速",
+    "class": "未覆盖",
+    "basis": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA008 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA009",
+    "fault": "轴承局部外圈缺陷",
+    "output": "温度",
+    "class": "机制代理",
+    "basis": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "有条件的 torque_Nm / power_W",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.bearing_friction_reference_W；lossFeedbackStatus",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA010",
+    "fault": "轴承局部外圈缺陷",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。 直接输出指可计算的座XY加速度；本泵三条包络峰的用途验证尚缺。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA011",
+    "fault": "轴承均匀间隙磨损",
+    "output": "滑行时间",
+    "class": "机制代理",
+    "basis": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "有条件的 torque_Nm / power_W",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.bearing_friction_reference_W；lossFeedbackStatus",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA013",
+    "fault": "轴承均匀间隙磨损",
+    "output": "长度测量",
+    "class": "机制代理",
+    "basis": "已有间隙、Hertz接触反力及特例检查；规定锁相和工作点载荷的两站静平衡观测尚缺。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "field": "wear_static_displacement_Hertz_reference",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA014",
+    "fault": "轴承均匀间隙磨损",
+    "output": "油液磨屑",
+    "class": "未覆盖",
+    "basis": "产生率、捕获、输运、去除和测点模型未实现；V7仅规格。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA014 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA019",
+    "fault": "轴承均匀间隙磨损",
+    "output": "温度",
+    "class": "机制代理",
+    "basis": "几何→接触反力→有条件摩擦参考已有，但故障新增损耗及驱动/热/滑行反馈未建立。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "有条件的 torque_Nm / power_W",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.bearing_friction_reference_W；lossFeedbackStatus",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA020",
+    "fault": "轴承均匀间隙磨损",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA021",
+    "fault": "叶片外缘局部缺损",
+    "output": "滑行时间",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA021 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA023",
+    "fault": "叶片外缘局部缺损",
+    "output": "长度测量",
+    "class": "未覆盖",
+    "basis": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA023 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA024",
+    "fault": "叶片外缘局部缺损",
+    "output": "油液磨屑",
+    "class": "未覆盖",
+    "basis": "固定结构中水侧叶轮碎屑与油浴有隔离/泄放腔，不存在转移通道；STRUCTURE_NOT_APPLICABLE，科学仍INCONCLUSIVE，不判普遍关系错误。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA024 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA026",
+    "fault": "叶片外缘局部缺损",
+    "output": "轴功率",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA026 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA027",
+    "fault": "叶片外缘局部缺损",
+    "output": "压力/真空",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA027 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA028",
+    "fault": "叶片外缘局部缺损",
+    "output": "转速",
+    "class": "未覆盖",
+    "basis": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA028 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA029",
+    "fault": "叶片外缘局部缺损",
+    "output": "温度",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA029 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA030",
+    "fault": "叶片外缘局部缺损",
+    "output": "振动",
+    "class": "未覆盖",
+    "basis": "该故障没有相应力/接触激励到结构观测的方程；不能以增幅代替。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA030 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": false,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": false,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA032",
+    "fault": "机械端面密封均匀开隙",
+    "output": "工艺液体外泄",
+    "class": "直接输出",
+    "basis": "仅均匀端面开隙：已有外泄分流/膜阻/热/旧驱动或滑行路径。不是口环、油封；新驱动与统一配置仍缺。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "fluid_leak_mL_min / cumulative_fluid_leak_mL",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA033",
+    "fault": "机械端面密封均匀开隙",
+    "output": "长度测量",
+    "class": "未覆盖",
+    "basis": "尺寸属于故障设定确认，缺少独立观测，不能计覆盖。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA033 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA037",
+    "fault": "机械端面密封均匀开隙",
+    "output": "压力/真空",
+    "class": "直接输出",
+    "basis": "仅均匀端面开隙：已有外泄分流/膜阻/热/旧驱动或滑行路径。不是口环、油封；新驱动与统一配置仍缺。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "inlet_pressure_Pa / outlet_pressure_Pa / differential_pressure_Pa",
+        "type": "已有代码/材料"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA038",
+    "fault": "机械端面密封均匀开隙",
+    "output": "转速",
+    "class": "未覆盖",
+    "basis": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA038 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA040",
+    "fault": "机械端面密封均匀开隙",
+    "output": "振动",
+    "class": "未覆盖",
+    "basis": "该故障没有相应力/接触激励到结构观测的方程；不能以增幅代替。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA040 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": false,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": false,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA041",
+    "fault": "叶轮几何偏心",
+    "output": "滑行时间",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA041 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA046",
+    "fault": "叶轮几何偏心",
+    "output": "轴功率",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA046 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA047",
+    "fault": "叶轮几何偏心",
+    "output": "压力/真空",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA047 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA048",
+    "fault": "叶轮几何偏心",
+    "output": "转速",
+    "class": "未覆盖",
+    "basis": "本轮指定的V/f滑差异步电机及故障→旋转负载路径未实现。V3是有限增益比例控制，V5/V6是冻结输入，不能作为该转速输出。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA048 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA049",
+    "fault": "叶轮几何偏心",
+    "output": "温度",
+    "class": "未覆盖",
+    "basis": "具体故障参数尚未接入该输出路径。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "未实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA049 / current_path / reason",
+        "type": "缺口记录"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA050",
+    "fault": "叶轮几何偏心",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA053",
+    "fault": "联轴器不对中",
+    "output": "长度测量",
+    "class": "可推导输出",
+    "basis": "已保存轴承1的轴相对位移轨迹。固定X向整转有效窗均值后从m换算为µm；测点与独立探头尚待核验。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "部分",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Rev2/relations36.json",
+        "field": "PA053 · 整转均值×10⁶ µm",
+        "type": "审核协议"
+      }
+    ],
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA060",
+    "fault": "联轴器不对中",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA070",
+    "fault": "支撑刚度降低",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  },
+  {
+    "id": "PA080",
+    "fault": "质量不平衡",
+    "output": "振动",
+    "class": "直接输出",
+    "basis": "已实现该窄故障到指定轴承座X/Y的冻结窗口路径；Z不可用，实际工作点径向力和连续转速耦合未实现。",
+    "scope": "现有局部模块及所选测点；V8同泵联合运行另行评定。",
+    "legacy_status": "已实现",
+    "joint_v8_class": "未覆盖",
+    "references": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2",
+        "type": "已有代码/材料"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum",
+        "type": "已有代码/材料"
+      }
+    ],
+    "axes": {
+      "X": {
+        "path_implemented": true,
+        "field": "truth.housing_ax_m_s2",
+        "unit": "m/s²"
+      },
+      "Y": {
+        "path_implemented": true,
+        "field": "truth.housing_ay_m_s2",
+        "unit": "m/s²"
+      },
+      "Z": {
+        "path_implemented": false,
+        "field": "truth.housing_az_m_s2",
+        "value": null,
+        "rms_field": "features.housing_z_rms_m_s2",
+        "spectrum_field": "spectrum.housing_z_peak_m_s2",
+        "reason": "轴向平移自由度未实现；Z时序、RMS与频谱不可用。"
+      },
+      "band": "旧V6固定窗口，分析上限及Fs来自config.analysis.maximumFrequency_Hz与window.sampleRate_Hz；V8轴承座s=−0.15m按测点另核。"
+    },
+    "joint_reason": "缺统一驱动、运行协调与新配置的成对数据；本步未执行实验。"
+  }
+]

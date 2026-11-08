@@ -1,0 +1,722 @@
+[
+  {
+    "id": "R2-OP01",
+    "synchronous_setting_rad_s": 240,
+    "K_total": 100000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 63.672915229458965,
+        "conditional_flow_m3_h": 47.803859949588265,
+        "conditional_head_m": 25.632785695060562,
+        "conditional_speed_rad_s": 228.0,
+        "second_method_difference_m3_h": 7.105427357601002e-15,
+        "head_residual_m": -7.105427357601002e-15
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 64.70769411022641,
+        "conditional_flow_m3_h": 51.13762447640701,
+        "conditional_head_m": 28.17790615038597,
+        "conditional_speed_rad_s": 240.0,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": 1.0658141036401503e-14
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 64.2171861780033,
+      "conditional_flow_m3_h": 49.48123305793516,
+      "conditional_head_m": 26.891916859056288,
+      "conditional_speed_rad_s": 233.99999999999997,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "nominal_ratio_interval": [
+      1.0353319549505522,
+      1.0521576278085596
+    ],
+    "ratio_at_2p5_percent_slip": 1.0441818890732244,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 63.470030396905905,
+      "conditional_flow_m3_h": 47.651539640610565,
+      "conditional_head_m": 25.520595911424998,
+      "conditional_speed_rad_s": 228.0,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 64.9076771680129,
+      "conditional_flow_m3_h": 51.29566840999716,
+      "conditional_head_m": 28.30282096935479,
+      "conditional_speed_rad_s": 240.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 0.0
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      63.470030396905905,
+      64.9076771680129
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      33.27003039690591,
+      6.8923228319871015
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.8977373464908897,
+      1.18444666364987
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "INSIDE",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP02",
+    "synchronous_setting_rad_s": 240,
+    "K_total": 130000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 57.752321255370056,
+        "conditional_flow_m3_h": 43.35884209331809,
+        "conditional_head_m": 26.85791623437716,
+        "conditional_speed_rad_s": 228.0,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": -1.0658141036401503e-14
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 58.67413272334781,
+        "conditional_flow_m3_h": 46.36938167776917,
+        "conditional_head_m": 29.567557286514084,
+        "conditional_speed_rad_s": 240.0,
+        "second_method_difference_m3_h": 7.105427357601002e-15,
+        "head_residual_m": 0.0
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 58.23236727111747,
+      "conditional_flow_m3_h": 44.86975384549666,
+      "conditional_head_m": 28.19508683026313,
+      "conditional_speed_rad_s": 233.99999999999997,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": -1.0658141036401503e-14
+    },
+    "nominal_ratio_interval": [
+      0.9390621342336595,
+      0.9540509385910213
+    ],
+    "ratio_at_2p5_percent_slip": 0.9468677605059751,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 57.573368313172296,
+      "conditional_flow_m3_h": 43.22448918430552,
+      "conditional_head_m": 26.741229975442813,
+      "conditional_speed_rad_s": 228.0,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": -3.552713678800501e-15
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 58.850475457127025,
+      "conditional_flow_m3_h": 46.50874297974638,
+      "conditional_head_m": 29.697392944621452,
+      "conditional_speed_rad_s": 240.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 3.552713678800501e-15
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      57.573368313172296,
+      58.850475457127025
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      27.373368313172296,
+      12.949524542872972
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.814333356621956,
+      1.0739137857139964
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "INSIDE",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP03",
+    "synchronous_setting_rad_s": 240,
+    "K_total": 225000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 46.27776370189365,
+        "conditional_flow_m3_h": 34.74406231932568,
+        "conditional_head_m": 28.957462959187264,
+        "conditional_speed_rad_s": 228.0,
+        "second_method_difference_m3_h": 2.842170943040401e-14,
+        "head_residual_m": -3.552713678800501e-15
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 47.00358656747935,
+        "conditional_flow_m3_h": 37.14630527302586,
+        "conditional_head_m": 31.955694365222723,
+        "conditional_speed_rad_s": 240.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": 7.105427357601002e-15
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 46.652064784823494,
+      "conditional_flow_m3_h": 35.94678975583099,
+      "conditional_head_m": 30.43353634982493,
+      "conditional_speed_rad_s": 233.99999999999997,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 3.552713678800501e-15
+    },
+    "nominal_ratio_interval": [
+      0.752483962632417,
+      0.7642859604468187
+    ],
+    "ratio_at_2p5_percent_slip": 0.758570159102821,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 46.140151384120436,
+      "conditional_flow_m3_h": 34.64074680530434,
+      "conditional_head_m": 28.8330093616181,
+      "conditional_speed_rad_s": 228.0,
+      "second_method_difference_m3_h": 4.263256414560601e-14,
+      "head_residual_m": -3.552713678800501e-15
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 47.13684631464134,
+      "conditional_flow_m3_h": 37.25161866738948,
+      "conditional_head_m": 32.09172037049653,
+      "conditional_speed_rad_s": 240.0,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": 1.7763568394002505e-14
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      46.140151384120436,
+      47.13684631464134
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      15.940151384120437,
+      24.663153685358658
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.6526188314585635,
+      0.8601614290992943
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "CROSSES_LOWER",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP04",
+    "synchronous_setting_rad_s": 270,
+    "K_total": 100000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 65.8410236920972,
+        "conditional_flow_m3_h": 55.61056765177958,
+        "conditional_head_m": 31.8621545876015,
+        "conditional_speed_rad_s": 256.5,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": 0.0
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 66.60993115631295,
+        "conditional_flow_m3_h": 59.22105406935051,
+        "conditional_head_m": 35.061213310840564,
+        "conditional_speed_rad_s": 270.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": 7.105427357601002e-15
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 66.24106156586,
+      "conditional_flow_m3_h": 57.42077472520255,
+      "conditional_head_m": 33.4409364972412,
+      "conditional_speed_rad_s": 263.25,
+      "second_method_difference_m3_h": 9.947598300641403e-14,
+      "head_residual_m": 0.0
+    },
+    "nominal_ratio_interval": [
+      1.0705857510910113,
+      1.0830883114847634
+    ],
+    "ratio_at_2p5_percent_slip": 1.077090431965203,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 65.64307918053882,
+      "conditional_flow_m3_h": 55.443379992262116,
+      "conditional_head_m": 31.718891859308417,
+      "conditional_speed_rad_s": 256.5,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": 1.0658141036401503e-14
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 66.80581172355417,
+      "conditional_flow_m3_h": 59.39520608335733,
+      "conditional_head_m": 35.220605753738326,
+      "conditional_speed_rad_s": 270.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 7.105427357601002e-15
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      65.64307918053882,
+      66.80581172355417
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      35.44307918053882,
+      4.994188276445826
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.9284735386214825,
+      1.2190841555393093
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "CROSSES_UPPER",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP05",
+    "synchronous_setting_rad_s": 270,
+    "K_total": 130000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 59.72278698720292,
+        "conditional_flow_m3_h": 50.442989793661276,
+        "conditional_head_m": 33.5234859962997,
+        "conditional_speed_rad_s": 256.5,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": -7.105427357601002e-15
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 60.415499078438124,
+        "conditional_flow_m3_h": 53.71375522299857,
+        "conditional_head_m": 36.94072338119652,
+        "conditional_speed_rad_s": 270.0,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": -1.7763568394002505e-14
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 60.08874437410086,
+      "conditional_flow_m3_h": 52.087665454984204,
+      "conditional_head_m": 35.21498734811313,
+      "conditional_speed_rad_s": 263.25,
+      "second_method_difference_m3_h": 2.1316282072803006e-14,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "nominal_ratio_interval": [
+      0.9711022274341938,
+      0.9823658386737907
+    ],
+    "ratio_at_2p5_percent_slip": 0.9770527540504206,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 59.54846394967599,
+      "conditional_flow_m3_h": 50.29575327563584,
+      "conditional_head_m": 33.37470398790681,
+      "conditional_speed_rad_s": 256.5,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": 0.0
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 60.58900478810375,
+      "conditional_flow_m3_h": 53.86801436776989,
+      "conditional_head_m": 37.10719030481591,
+      "conditional_speed_rad_s": 270.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 7.105427357601002e-15
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      59.54846394967599,
+      60.58900478810375
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      29.348463949675992,
+      11.210995211896247
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.8422696456814143,
+      1.1056387735055426
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "INSIDE",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP06",
+    "synchronous_setting_rad_s": 270,
+    "K_total": 225000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 47.8372424428128,
+        "conditional_flow_m3_h": 40.40423520115969,
+        "conditional_head_m": 36.342052468587354,
+        "conditional_speed_rad_s": 256.5,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": -3.552713678800501e-15
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 48.38828142073004,
+        "conditional_flow_m3_h": 43.02068746498644,
+        "conditional_head_m": 40.13158940902849,
+        "conditional_speed_rad_s": 270.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": 7.105427357601002e-15
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 48.12661573291912,
+      "conditional_flow_m3_h": 41.71834652043986,
+      "conditional_head_m": 38.215632576380145,
+      "conditional_speed_rad_s": 263.25,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "nominal_ratio_interval": [
+      0.7778413405335415,
+      0.7868013239143096
+    ],
+    "ratio_at_2p5_percent_slip": 0.7825465972832377,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 47.70566789751708,
+      "conditional_flow_m3_h": 40.2931048641431,
+      "conditional_head_m": 36.18635936793112,
+      "conditional_speed_rad_s": 256.5,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 3.552713678800501e-15
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 48.52057107539279,
+      "conditional_flow_m3_h": 43.13830255113949,
+      "conditional_head_m": 40.30751991308416,
+      "conditional_speed_rad_s": 270.0,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": 7.105427357601002e-15
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      47.70566789751708,
+      48.52057107539279
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      17.505667897517082,
+      23.27942892460721
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.6747619221713873,
+      0.8854118809378243
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "CROSSES_LOWER",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP07",
+    "synchronous_setting_rad_s": 300,
+    "K_total": 100000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 67.33354709557977,
+        "conditional_flow_m3_h": 63.190201117430675,
+        "conditional_head_m": 38.81019689244859,
+        "conditional_speed_rad_s": 285.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": 7.105427357601002e-15
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 67.92727777335752,
+        "conditional_flow_m3_h": 67.10252293493431,
+        "conditional_head_m": 42.74343043389958,
+        "conditional_speed_rad_s": 300.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": -7.105427357601002e-15
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 67.64580920565786,
+      "conditional_flow_m3_h": 65.15386008621762,
+      "conditional_head_m": 40.7548262664693,
+      "conditional_speed_rad_s": 292.5,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "nominal_ratio_interval": [
+      1.0948544243183702,
+      1.10450858168061
+    ],
+    "ratio_at_2p5_percent_slip": 1.0999318570025667,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 67.13877737165643,
+      "conditional_flow_m3_h": 63.00741647950225,
+      "conditional_head_m": 38.63221089059762,
+      "conditional_speed_rad_s": 285.0,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": -1.0658141036401503e-14
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 68.12071586477771,
+      "conditional_flow_m3_h": 67.29361235278677,
+      "conditional_head_m": 42.94159153925259,
+      "conditional_speed_rad_s": 300.0,
+      "second_method_difference_m3_h": 1.7053025658242404e-13,
+      "head_residual_m": 0.0
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      67.13877737165643,
+      68.12071586477771
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      36.93877737165643,
+      3.6792841352222894
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.9496291000234289,
+      1.2430787566565271
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "CROSSES_UPPER",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP08",
+    "synchronous_setting_rad_s": 300,
+    "K_total": 130000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 61.05642229324173,
+        "conditional_flow_m3_h": 57.29933696711485,
+        "conditional_head_m": 40.93347393466256,
+        "conditional_speed_rad_s": 285.0,
+        "second_method_difference_m3_h": 1.4210854715202004e-14,
+        "head_residual_m": -2.1316282072803006e-14
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 61.599645402207884,
+        "conditional_flow_m3_h": 60.85171898360273,
+        "conditional_head_m": 45.143605048126275,
+        "conditional_speed_rad_s": 300.0,
+        "second_method_difference_m3_h": 7.105427357601002e-15,
+        "head_residual_m": -2.1316282072803006e-14
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 61.33893132044517,
+      "conditional_flow_m3_h": 59.07931616192617,
+      "conditional_head_m": 43.01138331488488,
+      "conditional_speed_rad_s": 292.5,
+      "second_method_difference_m3_h": 7.105427357601002e-15,
+      "head_residual_m": -2.842170943040401e-14
+    },
+    "nominal_ratio_interval": [
+      0.9927873543616541,
+      1.0016202504424045
+    ],
+    "ratio_at_2p5_percent_slip": 0.9973809970804093,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 60.88392001984977,
+      "conditional_flow_m3_h": 57.13744956003411,
+      "conditional_head_m": 40.74764340195274,
+      "conditional_speed_rad_s": 285.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 0.0
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 61.770636667441394,
+      "conditional_flow_m3_h": 61.02063411862828,
+      "conditional_head_m": 45.35010127092093,
+      "conditional_speed_rad_s": 300.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": -7.105427357601002e-15
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      60.88392001984977,
+      61.770636667441394
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      30.68392001984977,
+      10.029363332558603
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.8611586990077761,
+      1.1272013990409009
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "INSIDE",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  },
+  {
+    "id": "R2-OP09",
+    "synchronous_setting_rad_s": 300,
+    "K_total": 225000,
+    "K_unit": "s²/m⁵",
+    "static_head_m": 8.0,
+    "slip_bounds": [
+      0.0,
+      0.05
+    ],
+    "nominal_slip_endpoints": [
+      {
+        "slip": 0.05,
+        "equivalent_flow_m3_h": 48.9011971232024,
+        "conditional_flow_m3_h": 45.892079273826575,
+        "conditional_head_m": 44.56393993186081,
+        "conditional_speed_rad_s": 285.0,
+        "second_method_difference_m3_h": 0.0,
+        "head_residual_m": 0.0
+      },
+      {
+        "slip": 0.0,
+        "equivalent_flow_m3_h": 49.335583763335414,
+        "conditional_flow_m3_h": 48.73656430091845,
+        "conditional_head_m": 49.23702603919373,
+        "conditional_speed_rad_s": 300.0,
+        "second_method_difference_m3_h": 7.105427357601002e-15,
+        "head_residual_m": 7.105427357601002e-15
+      }
+    ],
+    "at_2p5_percent_slip": {
+      "slip": 0.025,
+      "equivalent_flow_m3_h": 49.127143237353586,
+      "conditional_flow_m3_h": 47.31738823895084,
+      "conditional_head_m": 46.87040329436811,
+      "conditional_speed_rad_s": 292.5,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 7.105427357601002e-15
+    },
+    "nominal_ratio_interval": [
+      0.7951414166374374,
+      0.8022046140379742
+    ],
+    "ratio_at_2p5_percent_slip": 0.7988153371927412,
+    "lower_reading_case": {
+      "slip": 0.05,
+      "equivalent_flow_m3_h": 48.76977012844734,
+      "conditional_flow_m3_h": 45.76873959265631,
+      "conditional_head_m": 44.36766534549281,
+      "conditional_speed_rad_s": 285.0,
+      "second_method_difference_m3_h": 1.4210854715202004e-14,
+      "head_residual_m": 0.0
+    },
+    "upper_reading_case": {
+      "slip": 0.0,
+      "equivalent_flow_m3_h": 49.465751781596126,
+      "conditional_flow_m3_h": 48.865151853917084,
+      "conditional_head_m": 49.45491433518014,
+      "conditional_speed_rad_s": 300.0,
+      "second_method_difference_m3_h": 0.0,
+      "head_residual_m": 0.0
+    },
+    "equivalent_flow_interval_with_reading_error_m3_h": [
+      48.76977012844734,
+      49.465751781596126
+    ],
+    "margin_to_guarded_curve_limits_m3_h": [
+      18.56977012844734,
+      22.33424821840387
+    ],
+    "ratio_interval_including_BEP_reading_error": [
+      0.6898128731039228,
+      0.9026597040437246
+    ],
+    "catalogue_domain_check": "INSIDE",
+    "research_ratio_check": "CROSSES_LOWER",
+    "actual_speed_rad_s": null,
+    "actual_workpoint": null,
+    "execution_phase": "NOT_RUN"
+  }
+]

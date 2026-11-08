@@ -1,0 +1,34 @@
+{
+  "source": "guard_pass2_series.mat，R2-OP09，t∈[0,1) s",
+  "mean_definition": "保存窗口算术均值（含有限窗及动态分量），并非静载试验。",
+  "housing_mean_xy_mm": [
+    0.005607858351193771,
+    -0.06975458487040202
+  ],
+  "housing_absolute_component_peak_xy_mm": [
+    0.850961325797136,
+    0.22034834
+  ],
+  "support_total_N_m": [
+    [
+      4000000.0,
+      0
+    ],
+    [
+      0,
+      5000000.0
+    ]
+  ],
+  "implementation": "outputs/PumpSimulator_V6/code/p6_matrices.m：健康x/y总刚度各4/5 MN/m，在两个支撑站各分一半。静力载荷沿Y，0.851 mm是X向动态峰值，不能由这两量反推静刚度。",
+  "review_due": "步骤3 接入故障前",
+  "qualification": [
+    "索取本泵底座、灌浆、地脚连接及台架边界。以同方向已知静载的力增量与座相对基础位移增量识别k_x、k_y，必要时估计倾转及交叉项。",
+    "在实际安装边界做力锤/加速度计频响试验，记录力和座移动的方向、频带、不确定度和重复性，用于辨识模态与阻尼。分开刚度拟合与留出频点或独立工况验证。",
+    "在获准的新方案中，用标定区间传播到1X附近的座振动幅值、转子与接触压缩峰值及其守卫余量；改变刚度会移动共振，不能预设幅值或余量单调。",
+    "无独立依据时保留demo并说明未校验；若更新参数，另开带差异与理由的版本，重新检查全部适用工况。"
+  ],
+  "references": {
+    "ISO 7626-5:2019，冲击频响测量方法": "https://www.iso.org/standard/68735.html",
+    "KSB，底座类型与动态行为": "https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/pump-foundation-1118498"
+  }
+}

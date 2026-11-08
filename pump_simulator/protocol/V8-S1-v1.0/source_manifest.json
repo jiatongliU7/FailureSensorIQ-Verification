@@ -1,0 +1,36 @@
+{
+  "source_pdf": "requirements_2026-10-30.pdf",
+  "original_path": "/Users/k.y/Downloads/PUMP_SIMULATOR_REQUIREMENTS.pdf",
+  "sha256": "282d10ffc54276baf7517c5e2ecd87b90652acf5f7685a17e9438d89faf80a7f",
+  "pages": 8,
+  "requirements_sections": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source_pages_for_requirements": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "page8": "参考资料，非新增验收条款",
+  "crosswalk_counts": {
+    "部分满足": 77,
+    "满足": 19,
+    "不适用": 4,
+    "未满足": 10
+  },
+  "crosswalk_item_count": 110,
+  "curve_pdf_sha256": "27b9c1c9919105d73445d3e65afbe5eba6be7cd6acd3ddd692104b3feca3f452",
+  "cwru_evidence_sha256": "765cdd773be427a2d3c7422e8eaae50a5903c9dd953ad5ad90d2b6c17318ef45",
+  "upstream_review_manifest_sha256": "46346eb4e65313b73152c5a4c25b80995e24f17c08d2952101425509d1806c31"
+}

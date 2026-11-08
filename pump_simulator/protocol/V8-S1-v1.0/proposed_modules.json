@@ -1,0 +1,214 @@
+[
+  {
+    "id": "P01",
+    "name": "V/f开环异步电机及轴功率边界",
+    "implemented": false,
+    "equations": [
+      "omega_sync=2*pi*f_e/p；s=(omega_sync−omega)/omega_sync",
+      "Vphase=min(Vbase*f_e/fbase,Vbase)；无速度反馈、无滑差补偿",
+      "Zth=(Rs+jXls)||jXm；Vth=Vphase*jXm/(Rs+jXls+jXm)",
+      "Te=3|Vth|²(Rr/s)/[omega_sync((Rth+Rr/s)²+(Xth+Xlr)²)]",
+      "Jtotal*omega_dot=Te−Tpump−Tloss；theta_dot=omega",
+      "Pshaft_at_pump=(Te−Jmotor*omega_dot−Tmotor_loss)*omega，电磁功率不能直接当泵轴输入功率"
+    ],
+    "definition": "候选两极(p=1)、三相400V线电压、50Hz基频；Rs=0.8Ω,Rr=0.6Ω,Xls=Xlr=0.8Ω,Xm=25Ω（全部每相50Hz演示值，X随频率缩放）。总J=0.5分为泵转子0.12与电机/联轴器0.38kgm²为设计分配，不改变旧文件。电机温度首版不建模，不能输出电机温升。 厂家水力表P₂是健康泵总轴功率，接入前须明确泵端截面和损耗分解。",
+    "domain": "正常正向低滑差支路；不声称起动、堵转、饱和、逆变器开关暂态；停机Te=0独立协议。0–5%滑差仅用于静态包络检查，不裁剪真实omega或s。实际越界返回PARAMETER_OUT_OF_RANGE。",
+    "sources": [
+      "S10"
+    ],
+    "needed_tests": [
+      "s→0时Te→0的数值稳定形式",
+      "独立等效电路转矩",
+      "机械/铜耗功率账本",
+      "同频率不同负载自由滑差",
+      "停机不把残余电磁转矩漏算"
+    ]
+  },
+  {
+    "id": "P02",
+    "name": "工作点到径向载荷",
+    "implemented": false,
+    "equations": [
+      "q=Qimpeller/Q_BEP(omega,geometry)；无内部回流时Qimpeller=Qpump；口环变体须包含内部回流，不能用外送流量代替",
+      "Fr=K(q,ns)*rho*g*H*D2*B2",
+      "候选K_magnitude=0.36*abs(1−q²)，不得把q>1的负系数当负的力模长",
+      "Frotor=Fr*[cos(phi(q)),sin(phi(q))]+[0,−mrotor*g]；施力在叶轮出口中心，再由结构求两轴承反力"
+    ],
+    "definition": "候选单蜗壳、D2=0.200m、B2=0.020m均demo。K型式由文献支持，但0.36不是本泵标定；首版方向phi=−pi/2(q≤1)、+pi/2(q>1)是明确未标定方向闭合，BEP时该简式Fr=0不代表总轴承载荷为零。重力仍在。",
+    "domain": "候选0.7≤q≤1.2，仅单相单蜗壳、小偏心；不是厂家POR证明。K、phi需敏感性/独立参照，当前不能通过物理层。 采用EBARA参考速实线30–72 m³/h及平台中心61.5 m³/h。0.7–1.2为另设研究域。受损BEP和方向系数仍缺外部校验。",
+    "sources": [
+      "S08",
+      "S09"
+    ],
+    "needed_tests": [
+      "单位N",
+      "同Q/H/几何重算Fr",
+      "载荷不独立写死200N",
+      "力/力矩与两站反力平衡",
+      "K在BEP与偏离BEP的独立对照",
+      "与V6扰动水力K/C避免双计"
+    ]
+  },
+  {
+    "id": "P03",
+    "name": "单叶片外缘局部缺损：统一几何账本",
+    "implemented": false,
+    "equations": [
+      "Z=6,R=0.1m,b=0.02m,t=0.003m,rho_material=7800kg/m³；一片(phi=0)外缘矩形缺口径向长度l",
+      "DeltaV=b*t*l；DeltaM=rho_material*DeltaV；r_centroid=R−l/2",
+      "U_vector=−sum(DeltaM*r_centroid*[cos(phi),sin(phi)])；不再另加同一缺损的不平衡",
+      "DeltaJz=DeltaM*((R−l/2)²+(l²+t²)/12)；Jz_new=Jz_old−DeltaJz（相对原轴）",
+      "phi=0时DeltaJxx=DeltaM*(t²+b²)/12，DeltaJyy=DeltaM*((R−l/2)²+(l²+b²)/12)；其他相位旋转完整惯性张量；质心移位与质量矩阵耦合必须一致",
+      "lambda_eff=sqrt(sum((R−l_j)²)/(Z*R²))；均匀l_j时退化为真实均匀外径比",
+      "Hhyp(Q,omega)=lambda_eff²*H0(Q/lambda_eff,omega)；Phyp(Q,omega)=lambda_eff³*P0(Q/lambda_eff,omega)"
+    ],
+    "definition": "l=1/2/4mm，受损片数1，轴向贯穿20mm，厚度3mm；几何/材料为设计假设。质量、质心、惯量可由几何积分核对；局部损伤的lambda映射与水力缩放是独立标记的研究假设，不能用相同公式自证。粗糙度变体本轮关闭，防止多个自由参数混杂。",
+    "domain": "l/R≤0.04、lambda_eff接近1；这只限制设计扰动，不能使局部损伤自动满足均匀切割前提。转动惯量在t=0之前按预置缺损更新，运行中材料脱落需另外角动量通量模型。当前V6标量横向惯量不能表达局部去质量后的完整非对称惯性张量，尚需结构接口扩展。 上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+    "sources": [
+      "S07",
+      "S15",
+      "S01",
+      "S02"
+    ],
+    "needed_tests": [
+      "独立体积/质心/完整惯性张量积分",
+      "多叶片对称缺损U相消",
+      "均匀切割极限仅数值检查",
+      "局部缺损水力必须独立CFD或实验验证",
+      "原headLossFraction对照不作证据",
+      "质量减少及横向/转动惯量不重复扣除"
+    ]
+  },
+  {
+    "id": "P04",
+    "name": "口环磨损第二变体",
+    "implemented": false,
+    "equations": [
+      "初始径向间隙cr=0.15mm，候选L1/L2/L3为0.20/0.30/0.45mm",
+      "Qinternal=G_ring(cr,DeltaP,omega,mu,geometry)；Qimpeller=Qdelivery+Qinternal+Qexternal",
+      "压力/功率来自新节点网络重求，不直接乘扬程系数"
+    ],
+    "definition": "单独variant_id=seal_wear_ring；与主端面密封的外泄量分开；口环为内部回流。初始cr、三级值、轴向长度5mm、密封直径50mm均为demo设计假设；泄漏闭合需依据Re选择旋转窄环隙或含流量系数模型，未实现前不产数。",
+    "domain": "不与主变体择优汇总；不得把内部回流叫外部fluid leakage；现有端面径向流公式不能直接复用为轴向口环式。",
+    "sources": [],
+    "needed_tests": [
+      "质量/功率边界与回流拓扑",
+      "独立环隙泄漏参照",
+      "零间隙增量回归",
+      "两变体分别记录INCONCLUSIVE/支持，不挑更好结果"
+    ]
+  },
+  {
+    "id": "P05",
+    "name": "统一健康硬件与初始条件协议",
+    "implemented": false,
+    "equations": [
+      "macro健康稳态由新电机/水力/热联立求解",
+      "候选：同泵/同工况健康宏观状态复制到对应故障；所有故障参数在t=0前预置且运行中固定，不沿用旧300–900s渐变注入",
+      "机械窗口用同一硬件rolling_contact+enabled coupling+enabled passive impeller K/C；从父结果读取实际omega、热态和P02径向力"
+    ],
+    "definition": "候选统一零故障：U=0、offset=0、mount=0、damage depth=0、wear=0、ecc=0、face gap=0.5um。宏观omega/Q/T初值及Vo/Md相同；预置缺损的质量与惯量从起点就是故障值，不能在时间窗中暗改质量。结构都保留，不能以关闭硬件制造健康基线。机械接触静平衡+同预热算法是同初态协议，未必同数值q0；若要字面同初值则需specified模式另审。",
+    "domain": "冻结窗口必须先检验父速度/载荷变化相对误差门槛（待定）；不通过就不可称联合瞬态。停机独立固定释放omega/T协议；故障各自水力平衡Q可能不同。",
+    "sources": [],
+    "needed_tests": [
+      "健康缓存键拒绝任一相关设置变化",
+      "零故障同硬件回归",
+      "配置/初态/噪声/分析/数值与转换哈希",
+      "物理量依赖图防循环"
+    ]
+  },
+  {
+    "id": "P06",
+    "name": "机械损耗回接驱动/热/滑行",
+    "implemented": false,
+    "equations": [
+      "明确输入能量、横向储能、规定几何交换、耗散与基线摩擦",
+      "DeltaT_loss必须来自独立损耗机制；不能将全部侧向dissipation/omega直接叠加",
+      "Pbearing_to_nodes、Poil_to_nodes等热分配有账本，和旋转功率损失闭合"
+    ],
+    "definition": "需要校验的闭环接口，不预设缺陷一定增摩擦。V3摩擦倍率、EZO参考和接触阻尼不能重复计算。",
+    "domain": "有效比例不足时整窗净损耗null，保留条件参考及覆盖率；没有反馈时宏观输出对机械故障的零差不算反证。",
+    "sources": [],
+    "needed_tests": [
+      "机械/热/总能量守恒",
+      "健康差分无双计",
+      "轴功率同截面",
+      "冻结近似与耦合时间尺度收敛"
+    ]
+  },
+  {
+    "id": "P07",
+    "name": "V7油浴体积、油封与油热量",
+    "implemented": false,
+    "equations": [
+      "Vo_dot=Qmakeup−QDE−QNDE−Qsample；基础协议makeup=sample=0",
+      "Vo0=0.002m³；rho_o=850kg/m³,cp_o=2000J/kg/K ⇒ Co0=3400J/K",
+      "油池有效截面A=0.04m²，初始油深0.05m；轴中心z=0、初液面z=−Dp/2=−19.5199mm；zfree=−0.0695199+Vo/A（m）",
+      "pgas=p_atm=101325Pa；各唇口局部pin=patm+rho_o*g*max(zfree−z_lip,0)+p_splash；pout=patm",
+      "候选p_splash=c_p*0.5*rho_o*(omega*rshaft)²；c_p=.01 demo；停机飞溅项归零",
+      "候选唇口跟随 tau_lip*u_lip_dot=u_shaft−u_lip；局部opening=max(n·(u_shaft−u_lip)−interference,0)",
+      "候选Qseal=integral_0^2pi chi_wet*rshaft*(hfilm+opening)^3*(pin−pout)/(12*mu_o*L_eff) dphi；mu_o=rho_o*1e−6*nu_cSt(To)，p3_oil_nu返回cSt，必须显式转SI",
+      "chi_wet：正常转动完全湿润=1为设计假设；停机仅z_lip≤zfree部分=1，其余0。首版不建停机湿润过渡/唇口反泵送；越出该范围不产数",
+      "Q不能直接由damage等级指定；Vo变化时油能量方程包含漏油带走的焓"
+    ],
+    "definition": "两个25mm轴承箱端部径向唇形油封，站位±0.18m；工艺机械密封至油箱之间有对外泄放隔离腔，水侧碎屑无油路通道。候选interference20um,tau_lip1ms,有效微通道长度0.5mm、背景膜厚0.1um均demo。唇口微通道采用局部平板层流假设，SKF来源只支持跳动泄漏机制，不验证这条闭合或系数。油浴不是带循环泵过滤器的回路。",
+    "domain": "油封泄漏构成式未验证；实际静液面低于25mm轴唇口最低点，不能错误地以油深50mm直接当唇口压头；运行湿润/飞溅系数须验证。油箱几何范围候选1.5–2.5L，不等于充分润滑域：约Vo≤1.8412L时液面已低于最低球底，必须判浸油供给不适用；高于此值仍不是充分润滑证明。油量/温度/供给适用条件逐项检查，不能继续沿用充分油润滑摩擦式。",
+    "sources": [
+      "S11",
+      "S12"
+    ],
+    "needed_tests": [
+      "油量守恒",
+      "双侧压差与液面几何",
+      "跳动→唇口相对运动→泄漏独立校验",
+      "无外泄极限",
+      "油热容随Vo及焓流守恒"
+    ]
+  },
+  {
+    "id": "P08",
+    "name": "V7磨损产生、颗粒质量输运和测点",
+    "implemented": false,
+    "equations": [
+      "Md_dot=mgen+Qin*Cin−Qout*C−mremoved；C=Md/Vo",
+      "Ms_dot=msettled；Mout_dot=Qout*C；含这两个账本才可核对总颗粒质量",
+      "本油浴无主动过滤，Qfilter=0；候选msettled=(v_settle/h_oil)*Md",
+      "v_settle=dp²(rhop−rho_o)g/(18mu_o)；dp=10um球形等效、rhop=7800kg/m³为设计假设",
+      "候选滑动磨损Vdot=kA*N*abs(vslip)/Hmat；kA=1e−8,Hmat=7GPa均demo；须先实现可信vslip/磨损机制，不能由V6无滑动运动学凭空得到",
+      "mgen=eta_capture*rhop*Vdot，eta_capture=.5为设计假设；其他部分进入Mretained，不能凭空丢质量"
+    ],
+    "definition": "指定测点为共同油浴中部代表性混合区的理想质量浓度探头，报告mg/L；初始Md=0是清洁换油协议，预置CWRU式凹坑不等于运行中不断产生颗粒。滚动疲劳剥落需独立增长/脱落律，Archard不能顶替。 磨屑仪表变体单独记组分与1.5 mL等流量混合取样的体积、粒子质量和热焓。",
+    "domain": "充分混合+沉降到独立底部汇；再悬浮首版关闭是设计限制，运行油浴搅动下必须校验。Stokes要求稀悬浮/低Re；颗粒计数需粒径分布与检测效率，现阶段明确不可用。工艺液体侧叶轮碎屑与油池隔离：PA024结构不适用。",
+    "sources": [
+      "S13",
+      "S14"
+    ],
+    "needed_tests": [
+      "无产生",
+      "恒定产生解析质量解",
+      "有/无去除",
+      "Vo变化浓度不可固定",
+      "油量/颗粒质量分别守恒",
+      "滑动磨损校验数据",
+      "代表性测点检查；不把质量浓度当ISO颗粒计数"
+    ]
+  },
+  {
+    "id": "P09",
+    "name": "独立观测与旧宏观输出可信度适配",
+    "implemented": false,
+    "equations": [
+      "旧V3/V4数值原样保留；新外层转换为outputs条目再由报告读取",
+      "独立尺寸观测必须含真实测点、测力、标尺/校准与误差模型，不能将fault参数别名包装成测量"
+    ],
+    "definition": "在V8外层定义独立测点、单位与传感器等级。PA013/PA053添加受载相对位移，维持较低证据等级；五条长度的输入回传均保留，PA003/023/033只作设定确认。",
+    "domain": "禁止扩大CWRU或数值证据；未定义的量具/噪声/阈值留待定，不新增假测量值。",
+    "sources": [],
+    "needed_tests": [
+      "旧数值isequaln兼容",
+      "未实现/越域输出null",
+      "input_echo与derived_from_input不能作独立验证",
+      "测点/单位转换与证据范围审计"
+    ]
+  }
+]

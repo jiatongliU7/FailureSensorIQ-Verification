@@ -1,0 +1,609 @@
+[
+  {
+    "id": "M01",
+    "name": "早期基础泵",
+    "version": "V1身份未证实 / V2回归基线",
+    "equations": [
+      "H=H0(1−loss)(omega/omega0)^2−a Q|Q|",
+      "J omega_dot=Tdrive−rho g Q H/(eta omega)−b omega",
+      "Q_dot=gA/L(H−Hsystem)",
+      "Cb Tb_dot=b omega²−G(Tb−Tamb)"
+    ],
+    "inputs": "速度指令、管阻、扬程能力损失代理、摩擦倍率",
+    "outputs": "omega,Q,Tb；机械轴功率/扬程；示例含噪观测",
+    "configuration": "run_centrifugal_pump_experiment.m 内嵌 parameters()；3状态；统一健康初态",
+    "code_refs": [
+      "/Users/k.y/Desktop/泵/01_离心泵/01_baseline/code/centrifugal_pump_rhs.m",
+      "/Users/k.y/Desktop/泵/01_离心泵/01_baseline/code/run_centrifugal_pump_experiment.m"
+    ],
+    "existing_tests": [
+      "zeroFaultMaximumRelativeDifference",
+      "tighterToleranceMaximumRelativeDifference",
+      "rotational/thermal/fluid energy checks"
+    ],
+    "evidence_refs": [
+      "/Users/k.y/Desktop/泵/01_离心泵/01_baseline/reports/verification.txt"
+    ],
+    "joint_execution": "不能直接接当前统一配置；参数内嵌、3状态和旧字段；只能作历史极限回归",
+    "limitations": "不是滑差异步电机；故障仅两个代理，没有独立局部损伤定义。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M02",
+    "name": "NPSH经验扩展",
+    "version": "早期扩展",
+    "equations": [
+      "H=(1−cavitation_loss)Hnc",
+      "loss_dot=(Hill(NPSHa/NPSH3)−loss)/tau",
+      "非定常吸入Bernoulli包含流体加速项"
+    ],
+    "inputs": "两储罐绝压、速度指令、NPSH经验图、开关",
+    "outputs": "4状态：omega,Q,Tb,loss；吸入绝压/NPSH/功率",
+    "configuration": "run_pump_npsh_experiment.m；Rs=5000,Rd=95000，Ls=5m,Ld=75m",
+    "code_refs": [
+      "/Users/k.y/Desktop/泵/01_离心泵/02_NPSH_cavitation/code/pump_npsh_rhs.m",
+      "/Users/k.y/Desktop/泵/01_离心泵/02_NPSH_cavitation/code/npsh_head_loss_target.m"
+    ],
+    "existing_tests": [
+      "NPSH3ConstitutiveError",
+      "maximumNPSHIdentityError_m",
+      "lowPressureLossDisabledRelativeDifference"
+    ],
+    "evidence_refs": [
+      "/Users/k.y/Desktop/泵/01_离心泵/02_NPSH_cavitation/reports/verification.txt"
+    ],
+    "joint_execution": "V3已保留经验loss机制但管阻划分不同；不能同时叠加两套流体惯性/气蚀闭合",
+    "limitations": "无气泡、侵蚀、声学；NPSH3定义校核不是故障外部验证。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M03",
+    "name": "水力网络与泵曲线",
+    "version": "V3",
+    "equations": [
+      "I Qdot=phiS+rho g H−pNode−rho g Rs Q|Q|",
+      "Qpump=Qdelivery+Qseal",
+      "H=H0(omega/omega0)^2(1−headLoss)−aQ²；可选表格曲线",
+      "Pin=Pout−rho g H（当前等面积/测高约定）"
+    ],
+    "inputs": "实际omega、流体温度、储罐绝压/高程、管阻、密封膜隙",
+    "outputs": "Q,H,Pin/Pout/DeltaP,液压功率、质量/能量残差",
+    "configuration": "p3_defaults：rho998,H0=40m,omega0=300,a=1e5,Rs=2e4,Rd=8e4；无独立BEP效率峰",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p3_rhs.m",
+      "outputs/PumpSimulator_V6/code/p3_curve.m",
+      "outputs/PumpSimulator_V6/code/p3_with_curve.m",
+      "outputs/PumpSimulator_V6/code/p3_domain.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v3.m",
+        "test_names": [
+          "split_pressure_independent_root",
+          "mass_balance",
+          "reference_curve_import",
+          "ambiguous_power_boundary_rejected"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v3_regression/validation_tests.json"
+    ],
+    "joint_execution": "能与M04–M06共同积分；未向V6计算工作点径向力；V8新驱动/局部损伤需适配",
+    "limitations": "headLossFraction是禁止作为关系证据的旧输出代理；0.75常效率不定义真实BEP。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M04",
+    "name": "旧有限增益转速驱动",
+    "version": "V3",
+    "equations": [
+      "Tdrive=clip(Tff_healthy+Kp(omega_cmd−omega),0,Tmax)",
+      "J omega_dot=Tdrive−Tpump−Tbearing−Tseal",
+      "Pshaft=Tdrive*omega"
+    ],
+    "inputs": "速度指令、固定健康前馈、45Nm限矩、泵负载",
+    "outputs": "实际omega与转矩、机械轴功率；无电功率",
+    "configuration": "J=0.5kgm²,Kp=0.5Nms；不是理想恒速，但也不是异步电机",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p3_rhs.m",
+      "outputs/PumpSimulator_V6/code/p3_inputs.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v3.m",
+        "test_names": [
+          "energy_balance",
+          "tolerance_convergence"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v3_regression/validation_tests.json"
+    ],
+    "joint_execution": "与水力热密封已有耦合；不符合本次指定V/f滑差驱动，V8四条→转速均未实现",
+    "limitations": "不能将此旧实际速度或V6冻结速度冒充新异步电机自由响应。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M05",
+    "name": "轴承/油/液体三节点热网络",
+    "version": "V3/V4",
+    "equations": [
+      "Cb Tbdot=Pb−Gbo(Tb−To)−Gbf(Tb−Tf)−Gba(Tb−Ta)",
+      "Co Todot=Gbo(Tb−To)−Gof(To−Tf)−Goa(To−Ta)",
+      "Cf Tfdot=Pinternal+Pseal+Gbf(Tb−Tf)+Gof(To−Tf)−Gfa(Tf−Ta)−rho cp Q(Tf−Tin)"
+    ],
+    "inputs": "各物理热率、Q、Tin/Tamb、热容/导热",
+    "outputs": "三温度与热流、储热/能量残差",
+    "configuration": "Cb4000,Co3400J/K；液体4L；p3_initial健康稳态",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p3_thermal.m",
+      "outputs/PumpSimulator_V6/code/p3_oil_nu.m",
+      "outputs/PumpSimulator_V6/code/p3_water_mu.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v3.m",
+        "test_names": [
+          "thermal_network_matrix_exponential",
+          "IAPWS_viscosity_11_points"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v3_regression/validation_tests.json"
+    ],
+    "joint_execution": "与V3/V4共同积分；V6只有温度标签，未回传热率；新油量变化需热容和焓流同步处理",
+    "limitations": "一个聚合轴承温度，不能自动赋给两站独立测点；无壳体温度状态。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M06",
+    "name": "工艺液体机械端面密封",
+    "version": "V3/V4",
+    "equations": [
+      "Qseal=pi*h³*DeltaP/(6mu ln(ro/ri))",
+      "Tfilm=pi*mu*omega*(ro^4−ri^4)/(2h)",
+      "Vleak_dot=Qseal"
+    ],
+    "inputs": "均匀轴向膜隙h、液体温度、压差、实际omega",
+    "outputs": "外泄流率/累计体积、膜摩擦转矩/热；h回传",
+    "configuration": "ri20mm,ro25mm,hhealthy0.5um；单相薄隙层流",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p3_seal.m",
+      "outputs/PumpSimulator_V6/code/p3_rhs.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v3.m",
+        "test_names": [
+          "HI_seal_worked_example",
+          "seal_cubic_gap_limit",
+          "film_torque_independent_quadrature",
+          "integrated_leak_volume"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v3_regression/validation_tests.json"
+    ],
+    "joint_execution": "与水力/旧驱动/热已有耦合；无密封接触振动力；口环和油封均是不同模块",
+    "limitations": "外泄路径可计算，未测泵；压力/速度响应可能很小；输入h仅故障设定确认。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M07",
+    "name": "自由滑行及止回阀",
+    "version": "V4",
+    "equations": [
+      "J omega_dot=−(Tflow+kdisk omega²+b omega+Tseal)",
+      "t5%为omega首次下降到0.05omega_release的事件",
+      "开阀阶段流体惯性；关阀Qdelivery=0，保留代数密封泄漏"
+    ],
+    "inputs": "实际释放初速、共同初始温度、各自水力平衡、边界/阀/惯量",
+    "outputs": "omega/Q/T轨迹，t5%，阀关闭时间、截断状态",
+    "configuration": "p4_defaults；initial300rad/s,T=[50,40,25]；最长600s；6状态",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p4_rhs.m",
+      "outputs/PumpSimulator_V6/code/p4_hydraulics.m",
+      "outputs/PumpSimulator_V6/code/p4_initial.m",
+      "outputs/PumpSimulator_V6/code/p4_events.m",
+      "outputs/PumpSimulator_V6/code/run_coastdown.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v4.m",
+        "test_names": [
+          "viscous_analytic_coast_time",
+          "mixed_drag_analytic_coast_time",
+          "output_grid_not_event_time",
+          "timeout_is_censored"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v4_regression/v4_validation_tests.json"
+    ],
+    "joint_execution": "单独停机实验；初速/温度相同不等于流量初值相同；V6故障损耗未接入",
+    "limitations": "有限5%阈值，不是完全停转；低速经验延拓与理想阀，不能用正常工况曲线适用域覆盖全过程。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M08",
+    "name": "双径向转子—座不平衡窗口",
+    "version": "V5",
+    "equations": [
+      "M qdd+C qd+Kq=F",
+      "F=U omega²[cos(theta),sin(theta),0,0]",
+      "a_h=M行方程求得；相对位移=qrotor−qhousing"
+    ],
+    "inputs": "冻结omega、4DOF M/C/K、U与相位；载荷/温度标签",
+    "outputs": "座X/Y加速度、RMS/1–3阶/Hann谱、相对位移",
+    "configuration": "mr12kg,mh35kg；Fs4096,T2s；MaxStep1/4000；模态预热",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p5_defaults.m",
+      "outputs/PumpSimulator_V6/code/p5_matrices.m",
+      "outputs/PumpSimulator_V6/code/p5_force.m",
+      "outputs/PumpSimulator_V6/code/p5_analyze.m",
+      "outputs/PumpSimulator_V6/code/p5_from_snapshot.m",
+      "outputs/PumpSimulator_V6/code/run_vibration_window.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v5.m",
+        "test_names": [
+          "two_mass_closed_form_frf",
+          "NASA_CR2083_critical_speed",
+          "housing_acceleration_vs_frf",
+          "integration_step_convergence"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/v5_regression/v5_validation_tests.json"
+    ],
+    "joint_execution": "仅p5_from_snapshot单向冻结V3/V4实际状态；不能回放变速/滑行或反馈损耗",
+    "limitations": "Z未实现；温度/载荷不改变系数；NASA算例仅解析极限，不是本泵实验。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M09",
+    "name": "8DOF两站结构/陀螺/观测",
+    "version": "V6",
+    "equations": [
+      "M qdd+(C+G)qd+Kq=F；G^T=−G",
+      "H(s)=[1,0,0,s;0,1,−s,0]；测点a=H(s)qdd_h",
+      "轴承相对位移=[H,−H]q"
+    ],
+    "inputs": "两站结构、冻结实际omega、各故障力/矩、径向载荷",
+    "outputs": "座X/Y、倾转、两轴承相对位移、分支反力、横向能量",
+    "configuration": "站位±0.15m；mr12,mh35,Jpolar0.12,Jtrans0.08；默认sensor+0.15m",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_matrices.m",
+      "outputs/PumpSimulator_V6/code/p6_point.m",
+      "outputs/PumpSimulator_V6/code/p6_rhs.m",
+      "outputs/PumpSimulator_V6/code/p6_initial.m",
+      "outputs/PumpSimulator_V6/code/run_mechanical_window.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "test_names": [
+          "sensor_tilt_geometry",
+          "force_moment_virtual_work",
+          "gyro_zero_power",
+          "V5_radial_reduction",
+          "all_window_energy_balance"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/validation/v6_validation_tests.json"
+    ],
+    "joint_execution": "没有V6父快照专用适配器；转速冻结且径向载荷独立输入；不能宣称同一联合状态方程",
+    "limitations": "轴向未实现；结构/热态/水力系数未标定；旧总转动惯量0.5与本转子0.12需明示分配。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M10",
+    "name": "安装刚度与不对中",
+    "version": "V6.1/V6.2",
+    "equations": [
+      "Ksupport_fault=R Ksupport R，R=diag(sqrt(1−reduction))",
+      "Kc(theta)=T(theta)Kprincipal T(theta)^T",
+      "fc=−Kc(Bc q−offset)−Dc Bc qdot"
+    ],
+    "inputs": "站位X/Y刚度降低；平行偏移m、角度rad、联轴器刚度/阻尼",
+    "outputs": "结构K、联轴器力/矩、座加速度/倾转",
+    "configuration": "mount<0.95；耦合开启的零偏移健康基线；各向异性旋转刚度",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_matrices.m",
+      "outputs/PumpSimulator_V6/code/p6_loads.m",
+      "outputs/PumpSimulator_V6/code/p6_case.m",
+      "outputs/PumpSimulator_V6/code/p6_reference.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "test_names": [
+          "mount_only_support_stiffness",
+          "harmonic_balance_mount_x_50percent",
+          "harmonic_balance_parallel_50um",
+          "harmonic_balance_angular_0p2mrad",
+          "isotropic_coupling_no_forced_2X_rule"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/validation/v6_validation_tests.json"
+    ],
+    "joint_execution": "可在同一V6结构内配置；当前示例基线硬件不同，不能直接复用健康结果",
+    "limitations": "谐波平衡为1–4阶峰值矩阵联合误差，不是逐阶幅值保证；不含松动碰撞/轴向/双轴电机动力学。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M11",
+    "name": "叶轮几何偏心",
+    "version": "V6.3",
+    "equations": [
+      "g=Rot(theta)e；Fm=mimp*fCM*omega²*g",
+      "Fh=−Kf(Bimp q+g)−Cf(Bimp qdot+gdot)"
+    ],
+    "inputs": "几何偏移、质量中心比例、水力K/C",
+    "outputs": "机械与水力径向力、结构加速度/位移",
+    "configuration": "mimp3kg已计入mr；旧锚点25um；hydraulicEnabled独立",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_loads.m",
+      "outputs/PumpSimulator_V6/code/p6_case.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "test_names": [
+          "impeller_mass_geometry_force",
+          "impeller_hydraulic_geometry_force",
+          "balanced_geometry_mechanical_zero",
+          "balanced_geometry_hydraulic_nonzero"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/validation/v6_validation_tests.json"
+    ],
+    "joint_execution": "可与V6故障合并但未连性能曲线/旋转损耗；其K/C扰动力不等于工作点平均径向推力",
+    "limitations": "无压力场/扬程/流量反馈；避免与独立U重复计质量偏心。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M12",
+    "name": "局部外圈缺陷与间隙增长",
+    "version": "V6.4/V6.5",
+    "equations": [
+      "delta_j=max(n_j^T r−c_radial−hdefect_j,0)",
+      "Nj=kH delta_j^(3/2)+dH sqrt(delta_j)max(delta_dot_j,0)",
+      "c_radial=c_total/2+wear_radialIncrease",
+      "无滑动保持架速度=omega/2(1−db/Dp)"
+    ],
+    "inputs": "外圈位置/宽度/深度、两站径向间隙、相对运动、径向力",
+    "outputs": "接触力/压缩/数目/占位、壳体振动；几何BPFO为derived_from_input",
+    "configuration": "9球、db7.94004mm,Dp39.0398mm、接触角0；余弦凹陷受球下落弓高限制",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_bearing.m",
+      "outputs/PumpSimulator_V6/code/p6_loads.m",
+      "outputs/PumpSimulator_V6/code/p6_validate.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "test_names": [
+          "single_contact_Hertz_load",
+          "wear_static_displacement_Hertz_reference",
+          "defect_crossing_frequency",
+          "contact_integration_step_convergence",
+          "contact_RMS_sampling_convergence"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/results/trust_reference_run/validation/v6_validation_tests.json"
+    ],
+    "joint_execution": "线性/rolling_contact分支互斥；新统一基线必须选同一接触分支；200N旧输入不能复用于水力耦合基线",
+    "limitations": "无时间磨损演化、滑移、滚动体质量或磨屑产生。尺寸回传不验证长度；健康也有变刚度峰。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M13",
+    "name": "条件性摩擦参考",
+    "version": "V6",
+    "equations": [
+      "M=mu*d_bore/2*sum(Pr_j)",
+      "P=M*omega"
+    ],
+    "inputs": "已求出的各轴承径向反力、油润滑、Cr、Fa条件",
+    "outputs": "逐样本转矩/功率参考、全窗与条件均值、适用比例",
+    "configuration": "mu=.0013,Cr=14000N；Cr/Pr>12,Fa/Pr<.2；仅充分油润滑参考",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_friction.m",
+      "outputs/PumpSimulator_V6/code/p6_attach_trust.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6.m",
+        "test_names": [
+          "EZO_friction_torque_reference",
+          "friction_outside_domain_unknown"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6_trust.m",
+        "test_names": [
+          "partial_valid_fraction_uses_all_samples",
+          "partial_whole_window_mean_unavailable"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/docs/source_register.json",
+      "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json"
+    ],
+    "joint_execution": "没有回接驱动、热或滑行，不能直接加在V3 b*omega之上",
+    "limitations": "不是故障额外损耗；部分有效必须按全部样本报告比例；横向耗散/omega也不能自动当轴阻矩。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M14",
+    "name": "可信度层/导出",
+    "version": "V6",
+    "equations": [
+      "raw保持；outputs对未实现/不适用置null",
+      "证据按配置、字段、阶次和分支绑定"
+    ],
+    "inputs": "原结果、配置、真实测试和范围掩码",
+    "outputs": "value/unit/path_implemented/in_valid_range/param_source/validated_aspects/evidence/value_kind/branch",
+    "configuration": "schema1.0；严格p6_output访问，未知字段fail closed",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_output_catalog.m",
+      "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+      "outputs/PumpSimulator_V6/code/p6_output.m",
+      "outputs/PumpSimulator_V6/code/p6_export_trust.m",
+      "outputs/PumpSimulator_V6/code/p6_plot.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v6_trust.m",
+        "test_names": [
+          "input_echo_not_validation",
+          "BPFO_derived_input_no_frequency_validation",
+          "HB_actual_orders_are_explicit",
+          "time_step_evidence_is_full_trace",
+          "report_reads_outputs_not_legacy"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/docs/OUTPUTS.md",
+      "outputs/CWRU_Round3_Revision1_20261105/baseline/isequaln12.json"
+    ],
+    "joint_execution": "V3/V4旧返回值尚未全部包装；V8只能外层组合，不能改原层的标签/数值规则",
+    "limitations": "old fields未经可信度过滤；新报告必须读outputs；不能改配置后继承历史自检。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "M15",
+    "name": "版本分派入口",
+    "version": "V3–V6",
+    "equations": [
+      "根据config.version调用独立run_*函数"
+    ],
+    "inputs": "各版本结构或JSON",
+    "outputs": "各版本结果；接口成功不等于共同物理状态",
+    "configuration": "run_simulation无参数仍调用V3",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/run_simulation.m"
+    ],
+    "existing_tests": [
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v4.m",
+        "test_names": [
+          "unified_API_dispatch"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/tests/test_pump_v5.m",
+        "test_names": [
+          "JSON_dispatch_reproducibility"
+        ],
+        "role": "historical_numerical_reference_not_new_V8_validation"
+      }
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V6/provenance/version_lineage.json"
+    ],
+    "joint_execution": "名称统一、配置未统一；不得同时addpath多个包造成同名函数遮蔽",
+    "limitations": "没有V7和V8联合入口；本步不创建运行框架。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "E01",
+    "name": "Kaggle对照",
+    "version": "独立审计",
+    "equations": [
+      "数据完整性/事件片段/降采样对照，无物理参数拟合"
+    ],
+    "inputs": "52个匿名通道、60s间隔、状态标签",
+    "outputs": "数据质量与探索性一致性",
+    "configuration": "未知物理通道映射；不作为模型校准",
+    "code_refs": [],
+    "existing_tests": [
+      "16/16 MATLAB crosscheck（历史）"
+    ],
+    "evidence_refs": [
+      "outputs/PumpSimulator_V4_Kaggle_Validation/results/validation_summary.json"
+    ],
+    "joint_execution": "不能映射到V8具体传感器/故障/同泵配置",
+    "limitations": "没有新增真实验证关系。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  },
+  {
+    "id": "E02",
+    "name": "CWRU分析与限定频率登记",
+    "version": "独立R1/R2/R3",
+    "equations": [
+      "统一AA/12kHz/2250–3750Hz/Hilbert/Hann/0.25Hz",
+      "第三轮按原始轴谐波估速；delta在±1%内共同可行",
+      "实测检峰、20dB模型自检；B固定97PSD仅参考"
+    ],
+    "inputs": "指定原始DE/FE与专用模拟窗口；真实文件哈希/冻结协议",
+    "outputs": "9条已限定的仿真缺陷峰频证据；A/B和delta",
+    "configuration": "235/236/237 OR021@6；专用速度/载荷/传感点/96k保存/步长，不是默认泵",
+    "code_refs": [
+      "outputs/PumpSimulator_V6/code/p6_cwru_config.m",
+      "outputs/PumpSimulator_V6/code/p6_envelope_spectrum.m",
+      "outputs/CWRU_Round3_Revision1_20261105/code/shaft_speed.py",
+      "outputs/CWRU_Round3_Revision1_20261105/code/round3_analysis.py"
+    ],
+    "existing_tests": [
+      "历史378+修订资格372+适配27=777检查；资格断言不是独立实验计数"
+    ],
+    "evidence_refs": [
+      "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+      "outputs/CWRU_Round3_Revision1_20261105/experiment_audit.json",
+      "outputs/CWRU_Round3_Revision1_20261105/experiment_outputs.json"
+    ],
+    "joint_execution": "不能将该配置等同V8水泵、其他尺寸、载荷、幅值或默认p6_catalog",
+    "limitations": "仅相对转轴频率结构+名义时钟+±1%容差；绝对转速/幅值/整泵未验证。",
+    "param_source": "demo",
+    "realPumpValidated": false
+  }
+]
