@@ -1,0 +1,12 @@
+{
+  "source": "Accepted V8-COAST-QS-v1.0 nominal healthy OP06, numerical regression only",
+  "t5_s": 15.367802595719695,
+  "initial_state": [
+    266.95238777168106,
+    0.011787091780032788,
+    66.0626284417737,
+    59.656858404857,
+    25.033318812662976
+  ],
+  "external_validation": false
+}
