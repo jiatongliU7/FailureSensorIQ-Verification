@@ -1,0 +1,112 @@
+{
+  "version": "V8-S1-v1.4-TIME",
+  "registered_at_UTC": "2026-11-08T17:44:51.395630+00:00",
+  "protocol_frozen": true,
+  "authority": "User authorized TIME-only independent OA amendment",
+  "parent_version": "V8-S1-v1.3",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "scope": "TIME addendum only; all non-TIME frozen designs/thresholds remain unchanged",
+  "status": "REGISTERED_NOT_RUN",
+  "selection_status": "NOT_RUN",
+  "selected_parameter_ids": null,
+  "rationale": "Separate coast experiment and release-state protocol; does not alter powered-experiment union or reuse its healthy runs.",
+  "preregistration_limit": "Prospective sensitivity registration after accepted nominal QS results, not blinded validation and not retrospective proof.",
+  "qualified_ops": [
+    3,
+    6,
+    9
+  ],
+  "ambient_C": [
+    25
+  ],
+  "screening_op": 6,
+  "screening_choice": "Middle drive setting of the prequalified OP03/06/09 grid, 270 rad/s and K=225000; OP05 is not coast-qualified. No response-based search.",
+  "ranking_relations": [
+    "PA021"
+  ],
+  "screening_scenarios": 45,
+  "parameter_count": 40,
+  "score": "D_p=abs(mean_{22 PB high}(r_PA021)-mean_{22 PB low}(r_PA021)); S_TIME,p=D_p; NOM excluded from means but required valid.",
+  "k": 3,
+  "tie_rule": "Descending round(score,12), then original zero-based registry order.",
+  "interval": {
+    "independent_from_powered_design": true,
+    "m": 3,
+    "design": "Frozen OA16, basis-first first 3 columns, registry-order assignment",
+    "logical_scenarios": 17,
+    "unique_configurations": 9,
+    "nominal_extra": true,
+    "selected_parameters": null,
+    "design_status": "WAITING_FOR_STEP5_SCREENING",
+    "complete_all_rows_required": true,
+    "bounds": "min/max of all 17 ratios; no PB rows in bounds",
+    "scope": "Only selected parameters at this discrete design; not full-parameter envelope, may understate uncertainty."
+  },
+  "failure_isolation": "Any required screening pair invalid/missing/out-of-range/numerically unqualified => TIME SCREENING_NOT_READY, null bounds; other classes proceed unchanged. Repair needs new version.",
+  "thresholds": {
+    "primary_file": "paired_thresholds.json",
+    "key": "TIME",
+    "comparator_file": "absolute_profiles_original.json",
+    "main_equals_comparator": true,
+    "formula": "0.162002 + sum_i[(e(n5_i)+0.05*e(n0_i))/m_i]",
+    "speed_error_rpm": "e(n)=0.5859375+50e-6*n; n in rpm",
+    "slope_unit": "rpm/s",
+    "unit": "s",
+    "scope": "仅仪表可检测性，未含运行波动",
+    "conclusion": "受控条件下同仪表配对可测出",
+    "slope_gate": "Positive independent lower bound on absolute deceleration over full event-uncertainty band; valid encoder chain, monotone first crossing; else INCONCLUSIVE. Do not substitute a point slope."
+  },
+  "release": {
+    "protocol": "For each parameter scenario recompute healthy QS powered equilibrium; healthy/fault share identical actual release state, temperature and control history; fault activated at power-off.",
+    "same_parameter_values": true,
+    "reuse_requires": [
+      "pump_config_hash",
+      "all_40_parameter_values",
+      "initial_state_hash",
+      "op",
+      "ambient",
+      "NPSH_scenario",
+      "solver_settings",
+      "code_hash",
+      "analysis_hash"
+    ],
+    "reuse_powered_experiment_health": false,
+    "reuse_old_nominal_receipts": false
+  },
+  "NPSH": {
+    "alpha": 0,
+    "p": 2,
+    "original_nine_scenarios": "Prior qualification audit only, not the TIME sensitivity interval",
+    "scenario_domain_failures": "Invalid paired conditions, never discard failed parameter rows and average the rest"
+  },
+  "numerics": {
+    "pair_error_max_fraction_primary": 0.1,
+    "each_member_conservative_t5_budget_s": 0.0081001,
+    "refinement": "Independent actual-step refinement: cap at half largest accepted base step while keeping saved grid fixed. Also refine save interval independently; do not count masked 2-to-1 s cap change as evidence.",
+    "full_chain": "Include initial-equilibrium, event-time, slope-bound, sampling and threshold conversion errors. Require ranking and category stability; existing nominal event audit alone does not qualify PB/OA cases.",
+    "repeats_per_base_integration_planned": 2
+  },
+  "aggregation": {
+    "minimum_valid_conditions": 3,
+    "condition": "OP x 25C; both health/fault valid and reach t5 for every required interval scenario",
+    "detectable": "L3 robust r_lo>1 in more than half valid conditions",
+    "not_detectable": "L3 robust r_hi<1 in every valid condition",
+    "otherwise": "INCONCLUSIVE; <3 valid conditions always INCONCLUSIVE",
+    "label_comparison": "Inherited positive/negative mapping; NO_MODELED_PATH never NOT_DETECTABLE; mechanism proxy always INCONCLUSIVE"
+  },
+  "descriptive": {
+    "L1_L2": "Blade 1/2 mm nominal only at OP03/06/09; no sensitivity bounds or formal votes",
+    "main_and_comparator": true,
+    "environment": "Temperature-class 15/35C nominal scan remains in powered experiment; no new TIME temperature claim"
+  },
+  "implementation_gate": [
+    "40-column parameter adapter and its conservation/unit tests",
+    "Effective nominal-equivalence and per-scenario numerical audits",
+    "Instrument event/slope-bound conversion and full-pipeline error qualification",
+    "Fixed-run ledger and duplicate cache identity tests"
+  ],
+  "implemented_now": "Registration, design reference tests and inventory only; no simulation, ranking, OA assignment or verdict run",
+  "evidence_registration": false,
+  "CWRU_scope_changed": false
+}
