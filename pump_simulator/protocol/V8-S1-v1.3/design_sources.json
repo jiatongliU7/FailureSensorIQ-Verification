@@ -1,0 +1,17 @@
+[
+  {
+    "id": "NIST_PB",
+    "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri335.htm",
+    "use": "PB主效应筛选；交互作用混杂限制。"
+  },
+  {
+    "id": "MINITAB_PB",
+    "url": "https://support.minitab.com/en-us/minitab/help-and-how-to/statistical-modeling/doe/supporting-topics/factorial-and-screening-designs/plackett-burman-designs/",
+    "use": "官方说明44行可支持43因子；使用固定前40列。"
+  },
+  {
+    "id": "NIST_RESOLUTION",
+    "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri3344.htm",
+    "use": "正则分数因子设计分辨率与混杂；分辨率III不分离主效应和二因子交互。"
+  }
+]

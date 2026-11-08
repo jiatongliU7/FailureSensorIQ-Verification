@@ -1,0 +1,103 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "unit": "one full healthy/fault macro case, not one vibration window",
+  "screening_healthy": 45,
+  "screening_fault": 360,
+  "screening_total": 405,
+  "active_classes": [
+    "P",
+    "TEMP_BEARING",
+    "TEMP_FLUID",
+    "N",
+    "POWER",
+    "WATER",
+    "DISP",
+    "ACC_RMS",
+    "ACC_ORD",
+    "ACC_ENV"
+  ],
+  "blocked_classes": [
+    "OIL",
+    "FE",
+    "TIME"
+  ],
+  "number_of_outputs_not_a_case_multiplier": true,
+  "environment_nominal": 162,
+  "L1_L2_nominal_faults": 144,
+  "branches": [
+    {
+      "branch": "m=3",
+      "m_example": 3,
+      "OA_rows": 16,
+      "logical_B_scenarios": 17,
+      "unique_B_scenarios": 9,
+      "logical_B_requests": 1377,
+      "duplicate_B_requests": 648,
+      "cross_stage_nominal_reuse": 9,
+      "phase_new_cases": {
+        "A": 405,
+        "B_after_A_reuse": 720,
+        "ambient": 162,
+        "L1_L2": 144
+      },
+      "total_new_cases": 1431,
+      "logical_requests_before_cache": 2088
+    },
+    {
+      "branch": "4<=m<=15",
+      "m_example": 4,
+      "OA_rows": 16,
+      "logical_B_scenarios": 17,
+      "unique_B_scenarios": 17,
+      "logical_B_requests": 1377,
+      "duplicate_B_requests": 0,
+      "cross_stage_nominal_reuse": 9,
+      "phase_new_cases": {
+        "A": 405,
+        "B_after_A_reuse": 1368,
+        "ambient": 162,
+        "L1_L2": 144
+      },
+      "total_new_cases": 2079,
+      "logical_requests_before_cache": 2088
+    },
+    {
+      "branch": "16<=m<=31",
+      "m_example": 16,
+      "OA_rows": 32,
+      "logical_B_scenarios": 33,
+      "unique_B_scenarios": 33,
+      "logical_B_requests": 2673,
+      "duplicate_B_requests": 0,
+      "cross_stage_nominal_reuse": 9,
+      "phase_new_cases": {
+        "A": 405,
+        "B_after_A_reuse": 2664,
+        "ambient": 162,
+        "L1_L2": 144
+      },
+      "total_new_cases": 3375,
+      "logical_requests_before_cache": 3384
+    }
+  ],
+  "formula": "405 + 81*U_B + 162 + 144 - 9, where U_B is number of unique full interval configurations including nominal",
+  "complete_design_required": "All required logical rows still present, even if identical physical configurations are cached.",
+  "exactness": "Conditional on complete execution and identical reusable full configurations; m not known until screening. No estimated failure/retry discount.",
+  "exclusions": [
+    "coast runs",
+    "ring/angular variants",
+    "old regression",
+    "step3 implementation tests",
+    "extra convergence refinements",
+    "retries"
+  ],
+  "stop": "m>31, no surviving ranked classes, or Step3 implementation gates not passed. Individual output-class failures are isolated, not a global stop.",
+  "failure_isolation_counting": "Complete planned nonempty-union branch counts unchanged:1431 /2079 /3375; failed outputs do not remove fault-family rows. Actual attempted/success/failed/cached counts reported separately.",
+  "all_failed_screening": {
+    "m": 0,
+    "planned_A_attempts": 405,
+    "planned_subsequent_cases": 0,
+    "reason": "NO_RANKED_CLASSES; 405 attempts is not 405 successes"
+  }
+}

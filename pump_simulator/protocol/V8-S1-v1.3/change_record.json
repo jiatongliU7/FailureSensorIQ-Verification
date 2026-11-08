@@ -1,0 +1,35 @@
+{
+  "version": "V8-S1-v1.3",
+  "date": "2026-11-07 (America/New_York)",
+  "protocol_frozen": true,
+  "reason": "用户认可R3并批准唯一实质修订：筛选失败按输出类隔离，其余输出类前3并集继续；修复补跑须新版本。",
+  "preserved_parent": true,
+  "no_nonzero_fault_data_read": true,
+  "healthy_timing_only": true,
+  "no_physical_simulation": true,
+  "old_model_and_frozen_files_modified": false,
+  "approved_unchanged": [
+    "paired_thresholds.json",
+    "absolute_profiles_original.json",
+    "THRESHOLDS.md",
+    "40 parameter values/ranges",
+    "length flags",
+    "source36/44 labels",
+    "output layer gates"
+  ],
+  "replaced": [
+    "R2 OA81",
+    "per-class top5 and 2^5 interval",
+    "L3 temperature intervals at15/35C",
+    "L1/L2 all-ambient runs",
+    "R2 run budget"
+  ],
+  "new_design_references": [
+    "pb44_design.json",
+    "interval_OA16_template.json",
+    "interval_OA32_template.json"
+  ],
+  "frozen_UTC": "2026-11-07T14:55:04.055175+00:00",
+  "only_substantive_rule_change": "global screening stop replaced by output-class failure isolation",
+  "metadata_changes": "freeze version/time/status labels only; threshold values/formulas, parameter ranges and geometry unchanged"
+}

@@ -1,0 +1,749 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "kind": "STATIC_AND_SYNTHETIC_ONLY",
+  "physical_simulations": 0,
+  "nonzero_fault_runs": 0,
+  "legacy_MATLAB_tests_run": false,
+  "legacy_not_run_reason": "本次仅注册设计；旧物理测试含非零故障，未授权在冻结前重跑。",
+  "passed": 147,
+  "total": 147,
+  "failed": [],
+  "checks": [
+    {
+      "name": "40_parameter_ranges_sources_applications_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "accepted_paired_thresholds_unchanged_except_freeze_flag",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "two_other_accepted_threshold_files_byte_identical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "definition_flags_and_variants_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_shape_44_40",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_signs_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_44_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_each_column_22_low_22_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_gram_exact_44_identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_every_pair_combination_11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_json_exact_matrix",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "45_scenarios_reproducible",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "PB_all_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "nominal_is_full_original_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "inertia_nominal_high_two_levels_balanced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "known_linear_top_three",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "known_linear_absolute_two_level_scores",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "nominal_excluded_from_means",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "max_per_relation_pooling",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fixed_registry_tie_no_data_label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_zero_uninformative_not_new_parameter_hunt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "missing_nominal_blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "missing_fault_relation_not_dropped",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "bad_row_no_subset_average",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "empty_pool_not_zero_sensitivity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contrast_numeric_bounds_positive",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contrast_numeric_bounds_negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "contrast_numeric_bounds_cross_zero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "class_pools_not_changed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "10_active_three_prior_blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_active_k3_not_executed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "union_dedup_min3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "union_not_rank_order_and_no_truncation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "missing_active_class_isolated_others_continue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "failed_class_kept_as_failed_others_continue",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "generic_union_m31_allowed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "m32_stop_never_truncate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_json_exact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_balanced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_gram",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_pair_balance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_resolutionIII_example",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA16_basis_first",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_json_exact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_balanced",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_gram",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_pair_balance",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_resolutionIII_example",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "OA32_basis_first",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "wrong_OA_size_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m3_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m3_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m3_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m4_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m4_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m4_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m15_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m15_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m15_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m16_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m16_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m16_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m30_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m30_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m30_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m31_rows_unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m31_unselected_nominal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_m31_original_low_high",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_union_order_canonical",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_bad_ids_stop",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_nominal_in_extrema",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_missing_blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "interval_wrong_row_count_blocks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case_strict_threshold",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case_invalid_interval_not_inferred",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "materialized_screen405",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "materialized_environment162",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "materialized_low_severity144",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "exact_case_union_m31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "only_nine_AB_overlap_m31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "budget_branch_values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "nominal225_already_in_schedule",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_agrees_no_change",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_detect_to_not_veto",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_not_to_detect_veto",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_missing_not_falsely_dependence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_numeric_threshold_touch_uncertain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_never_upgrades",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_same_OP_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "environment_base_inconclusive_no_opposite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "80_equals_36_positive_44_negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "36_original_IDs_preserved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all80_label_observation_path_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "length8_plus2_separate",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "length5positive3negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "length_excluded_generic_label_statistics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_rows_nine_25C_vote_conditions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "temp_18_nominal_environment_not_votes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_science_or_evidence_upgraded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "output_gates_and_cell_voting_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "110_PDF_quotes_status_resolve_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "compliance_counts35_61_10_4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_incremental_compliance_upgrade",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "timing92_unique_healthy_receipts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "timing_receipt_hashes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "timing_log_hash",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window_median_recomputed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "window_components_sum",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "case_three_windows_assumption",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime_m=3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime_4<=m<=15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "runtime_16<=m<=31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_reference_files_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "R2_entire_manifest_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "frozen_but_not_run",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_old_design_rows_in_active_package",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_generated_JSON_parse",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "report_HTML_local_links",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "report_body_closes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_tracked_model_or_frozen_change",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "isolation_missing_case",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "isolation_out_of_domain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "isolation_solver_failed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "isolation_numerically_unqualified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "repair_available_ratios_cannot_recover_failed_class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "survivor_interval_still_evaluates",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "unregistered_profile_not_backfilled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_failed_no_design",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "failure_rows_do_not_impute_zero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid_top3_isolates_class",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "future_repair_new_version_rule",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reference_copy_matches_staging",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "R3_full_manifest_unchanged",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "freeze_version_and_time",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "main_threshold_records_now_frozen",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no_budget_change_nonempty_union",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all_failed_budget_is_attempts_not_success",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

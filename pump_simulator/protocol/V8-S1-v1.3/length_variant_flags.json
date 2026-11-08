@@ -1,0 +1,24 @@
+[
+  {
+    "row_id": "PA033::wear_ring",
+    "base_claim_id": "PA033",
+    "variant": "口环间隙增大",
+    "row_kind": "variant_observation",
+    "definition_dependent": true,
+    "in_80_cell_denominator": false,
+    "dataset_comparison_group": "variant_only",
+    "dataset_annotation_error_claim_allowed": false,
+    "feature": "继承位移观测口径；口环→工作点→轴推力→轴向位置路径单独核对，不继承主变体结果"
+  },
+  {
+    "row_id": "PA053::angular",
+    "base_claim_id": "PA053",
+    "variant": "角度不对中",
+    "row_kind": "variant_observation",
+    "definition_dependent": true,
+    "in_80_cell_denominator": false,
+    "dataset_comparison_group": "variant_only",
+    "dataset_annotation_error_claim_allowed": false,
+    "feature": "联轴器侧轴相对位移；独立变体，不能替代平行不对中主判定"
+  }
+]

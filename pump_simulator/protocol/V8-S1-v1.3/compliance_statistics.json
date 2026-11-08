@@ -1,0 +1,16 @@
+{
+  "frozen_baseline": {
+    "部分满足": 77,
+    "满足": 19,
+    "不适用": 4,
+    "未满足": 10
+  },
+  "latest_accepted_implementation_scope": {
+    "部分满足": 61,
+    "满足": 35,
+    "不适用": 4,
+    "未满足": 10
+  },
+  "changed_by_this_review": 0,
+  "total": 110
+}

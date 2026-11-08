@@ -1,0 +1,19 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "frozen_UTC": "2026-11-07T14:55:04.055175+00:00",
+  "parent_review": "v8/revisions/V8-S1-v1.3-review-r3",
+  "parent_manifest_sha256": "831adead684079c7ad5c47018a66d3b710f654c5134a3e4376519d383d910bbd",
+  "expected_git_tag": "v8-s1-v1.3-frozen",
+  "parent_git_commit": "487bc1f",
+  "authorisation": "User approved R3 with output-class failure isolation, requested freeze/commit/tag; step3 implementation plan only.",
+  "no_simulation_executed": true,
+  "screening_execution": "NOT_RUN",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "immutable": true,
+  "changes_require_new_version": true,
+  "content_metadata": "FILE_METADATA.json",
+  "manifest": "SHA256SUMS",
+  "provenance_note": "Git commit/tag IDs are recorded by Git; not embedded into payload to avoid a self-referential hash."
+}

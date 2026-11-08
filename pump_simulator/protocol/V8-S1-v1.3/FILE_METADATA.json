@@ -1,0 +1,263 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "frozen_UTC": "2026-11-07T14:55:04.055175+00:00",
+  "scope": "All payloads; historical nested source snapshots retain their original metadata.",
+  "files": {
+    "AUDIT.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "AUDIT.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "CAPABILITY80.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "COMPLIANCE.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "DECISION_RULES.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "DESIGN_SOURCES.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "ENVIRONMENT.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "FAILURE_ISOLATION.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "FILE_METADATA.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "LENGTH_DEFINITION.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "LIMITATIONS.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "PATHS44.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "README.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "RELATIONS36.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "REVIEW.html": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "RUN_BUDGET.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "SCREENING.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "SENSITIVITY.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "SHA256SUMS": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "SOURCES.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "THRESHOLDS.md": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "absolute_profiles_original.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "capability_matrix_80.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "change_record.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "compliance_crosswalk.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "compliance_statistics.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "dataset_statistics_policy.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "decision_policy.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "design_sources.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "environment_protocol.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "failure_isolation.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "freeze_record.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "interval_OA16_template.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "interval_OA32_template.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "interval_protocol.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "length_variant_flags.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "paired_thresholds.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "parameter_scenarios_45.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "paths44.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "pb44_design.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "protocol.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "record_contract.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "reference_hashes.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "relations36.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "run_budget.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "runtime_estimate.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "screening_classes.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "screening_protocol.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "sensitivity_registry.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "sources.json": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    },
+    "tools/design_reference.py": {
+      "version": "V8-S1-v1.3",
+      "protocol_frozen": true,
+      "frozen_UTC": "2026-11-07T14:55:04.055175+00:00"
+    }
+  }
+}

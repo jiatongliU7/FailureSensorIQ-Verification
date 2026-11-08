@@ -1,0 +1,24 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "created_date": "2026-11-07 (America/New_York)",
+  "parent_commit": "487bc1f",
+  "parent_protocol": "V8-S1-v1.0 plus accepted V8-S1-v1.2 / S2-v1.5 / G01-PRELOAD-v1.0",
+  "change_reason": "用户认可R3并批准唯一实质修订：筛选失败按输出类隔离，其余输出类前3并集继续；修复补跑须新版本。",
+  "approval_state": "USER_APPROVED_AND_FROZEN_NO_SCREENING_EXECUTED",
+  "no_simulation_executed": true,
+  "no_physical_model_change": true,
+  "realPumpValidated": false,
+  "param_source": "demo",
+  "change_summary": [
+    "R3 approved contents retained",
+    "per-output-class screening failure isolation",
+    "new immutable frozen release; no simulation"
+  ],
+  "review_items": [],
+  "freeze_rule": "Any later change requires new version and reason/time/parent hash. No overwriting this directory.",
+  "parent_review": "v8/revisions/V8-S1-v1.3-review-r2",
+  "parent_review_manifest_sha256": "f87b07b71f01e3801cdefc39a32d7243882c2919f44f1bdca867c4c0c870a324",
+  "frozen_UTC": "2026-11-07T14:55:04.055175+00:00",
+  "step3_gate": "Implementation plan awaits separate confirmation; no screening/formal runs before Step3 checks complete."
+}

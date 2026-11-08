@@ -1,0 +1,78 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "run_status": [
+    "SUCCESS",
+    "SOLVER_FAILED",
+    "PARAMETER_OUT_OF_RANGE",
+    "STRUCTURE_NOT_APPLICABLE"
+  ],
+  "observation_status": [
+    "VALID",
+    "PATH_NOT_IMPLEMENTED",
+    "CONVERSION_NOT_READY",
+    "INSTRUMENT_OUT_OF_SCOPE",
+    "INTERVAL_INCOMPLETE"
+  ],
+  "invalid_rule": "两次运行均SUCCESS且适用域/观测转换有效才构成有效theta配对；任何缺值不能用0替代。滑行两次均到达t5%。",
+  "output_gate": "缺路径=NO_MODELED_PATH；只有机制代理=INCONCLUSIVE，无论r大小或数据集标签；仅实际完整的直接输出/可推导输出可判DETECTABLE或NOT_DETECTABLE。input_echo永不进入判定。",
+  "interval_rule": "All shared OA16/32 rows + nominal, extrema of 17/33 valid pairs; do not add PB samples.",
+  "single_case": {
+    "reliably_detectable": "r_lo > 1",
+    "reliably_not_detectable": "r_hi < 1",
+    "uncertain": "otherwise, including either endpoint exactly 1",
+    "invalid": "pair not valid; keep distinct run/measurement causes"
+  },
+  "conditions": "L3 robust votes: nine OP at25C only; all interval pairs valid. 15/35C nominal checks veto temperature verdicts, not additional votes. L1/L2 nominal at25C descriptive only.",
+  "physical_cell": {
+    "minimum_valid_conditions": 3,
+    "DETECTABLE": "L3 n_reliably_detectable > N_valid/2",
+    "NOT_DETECTABLE": "L3 n_reliably_not_detectable == N_valid",
+    "INCONCLUSIVE": "N_valid<3, proxy, numerical/purpose/conversion gate missing, or other cases",
+    "NO_MODELED_PATH": "no implemented physical path; never count as NOT_DETECTABLE"
+  },
+  "label_mapping": {
+    "positive": {
+      "DETECTABLE": "SUPPORTED_WITHIN_DOMAIN",
+      "NOT_DETECTABLE": "REFUTED_WITHIN_DOMAIN"
+    },
+    "negative": {
+      "NOT_DETECTABLE": "SUPPORTED_WITHIN_DOMAIN",
+      "DETECTABLE": "REFUTED_WITHIN_DOMAIN"
+    },
+    "default": "INCONCLUSIVE"
+  },
+  "numerical": "独立估计配对差值误差epsilon_delta（含积分/输出/转换/耦合）；必须≤0.1*T_main，且保留原更严守卫预算。近零用物理尺度绝对误差，不用相对差除0。阈值附近额外检查数值误差是否能改变r与1的关系；能改变则数值层未通过，仍INCONCLUSIVE，不改主阈值。",
+  "four_layers": [
+    "implementation",
+    "numerical",
+    "physical",
+    "purpose"
+  ],
+  "four_layer_rule": "每层单独记录状态、检查名、适用域和理由；不得由实现/数值通过自动升级物理或用途。外部未校验部分照实保留；不能把该协议自检登记成物理证据。",
+  "descriptive": [
+    "L1/L2 r_nominal与名义跨阈值条件比例，明确无稳健性区间",
+    "L3可靠测出比例/有效域/缺失组合",
+    "最早可靠严重度仅在有完整区间的档位报告；不能由L1/L2名义结果推断",
+    "原阈值对照用相同主阈值筛选出的参数集，不再另选一套更有利参数"
+  ],
+  "variants": {
+    "formal": [
+      "mechanical_face_gap",
+      "parallel_misalignment"
+    ],
+    "separate": [
+      "wear_ring_clearance",
+      "angular_misalignment"
+    ],
+    "no_best_variant_selection": true
+  },
+  "result_wording": "受控条件下同仪表配对可测出",
+  "scope_note": "仅仪表可检测性，未含运行波动",
+  "claims": "仅代表所选参数在该正交设计下的离散组合，可能低估不确定性；不是全参数空间包络或概率置信区间。",
+  "fallback_policy": "按仪表资料及预定测量条件确定整类阈值；禁止看故障结果选择更容易通过的分支。无法使用假设仪表的原范围时为测量不适用，不能为避免null编造运行值。",
+  "dataset_statistics": "dataset_statistics_policy.json：72非长度和8定义依赖长度分组；变体另列；不宣称数据集标注错误。",
+  "selection": "k=3 per complete class; class failures isolated with null intervals/INCONCLUSIVE. Union from remaining ranks, no truncation.",
+  "environment": "environment_protocol.json; retain base25C and final vetoed result separately",
+  "screening_failure": "failure_isolation.json has precedence: never classify failed-class r as zero or recover it after design lock in the same version."
+}
