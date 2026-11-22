@@ -1,0 +1,214 @@
+{
+  "version": "V8-S3-G01-v1.0",
+  "issued_UTC": "2026-11-07T04:17:49.969445+00:00",
+  "parent_commit": "86f9ee3",
+  "protocol_frozen": true,
+  "parameters_registered_before_new_fault_runs": true,
+  "status": "PARAMETERS_REGISTERED_GUARDS_PENDING",
+  "realPumpValidated": false,
+  "param_source": "demo",
+  "CWRU_6205_unchanged": true,
+  "threshold_comparison_executed": false,
+  "new_fault_runs": 0,
+  "stations": [
+    {
+      "station": 1,
+      "size": "6308",
+      "geometry_manufacturer": "JTEKT/Koyo",
+      "ballCount": 8,
+      "ballDiameter_m": 0.015081200000000001,
+      "pitchDiameter_m": 0.065,
+      "boreDiameter_m": 0.04,
+      "contactAngle_rad": 0,
+      "radial_internal_clearance_CN_m": [
+        6e-06,
+        2e-05
+      ],
+      "diametralClearance_m": 1e-05,
+      "one_sided_free_travel_m": 5e-06,
+      "clearance_scope": "unmounted CN range; operating 10 um held as inherited demo, fits/thermal reduction not identified",
+      "fi": 0.52,
+      "fo": 0.52,
+      "E_Pa": 208000000000.0,
+      "nu": 0.3,
+      "compressionDamping_Ns_m_1p5": 40000.0,
+      "contact_damping_source": "explicit user approved retained design assumption; not calibrated for6308/6208",
+      "hertz": {
+        "inner": {
+          "groove_radius_m": 0.007842224,
+          "rolling_radius_m": 0.0249594,
+          "curvature_roll_1_m": 172.68050740867906,
+          "curvature_groove_1_m": 5.100593913155251,
+          "sum_curvature_1_m": 177.7811013218343,
+          "curvature_difference": 0.9426193912037734,
+          "ellipticity": 9.550353120869534,
+          "elliptic_K": 3.650158642920444,
+          "elliptic_E": 1.0172869823707968,
+          "dimensionless_approach": 0.5966748142343044,
+          "K_N_m_1p5": 35066815263.167915,
+          "delta_at_100N_m": 2.0109554509887385e-06
+        },
+        "outer": {
+          "groove_radius_m": 0.007842224,
+          "rolling_radius_m": -0.0400406,
+          "curvature_roll_1_m": 107.64079101252689,
+          "curvature_groove_1_m": 5.100593913155251,
+          "sum_curvature_1_m": 112.74138492568214,
+          "curvature_difference": 0.9095169193368078,
+          "ellipticity": 7.161211094432614,
+          "elliptic_K": 3.3665723404493058,
+          "elliptic_E": 1.0279993606550415,
+          "dimensionless_approach": 0.664435407145254,
+          "K_N_m_1p5": 37473550872.52467,
+          "delta_at_100N_m": 1.923904166100571e-06
+        },
+        "combined_N_m_1p5": 12811681569.030827,
+        "ratio_to_legacy": 12.811681569030826,
+        "delta_at_100N_m": 3.9348596170893134e-06,
+        "legacy_delta_at_100N_m": 2.154434690031885e-05
+      },
+      "manufacturer_frequency_orders": {
+        "zfc": 3.071926153846154,
+        "zfi": 4.928073846153846,
+        "fb": 2.038991697538861,
+        "fb2": 4.077983395077722,
+        "fc": 0.38399076923076925
+      },
+      "value_kind": "derived_from_input",
+      "param_source": "demo",
+      "validated_aspects": [],
+      "evidence": null
+    },
+    {
+      "station": 2,
+      "size": "6208",
+      "geometry_manufacturer": "JTEKT/Koyo",
+      "ballCount": 9,
+      "ballDiameter_m": 0.0119062,
+      "pitchDiameter_m": 0.06,
+      "boreDiameter_m": 0.04,
+      "contactAngle_rad": 0,
+      "radial_internal_clearance_CN_m": [
+        6e-06,
+        2e-05
+      ],
+      "diametralClearance_m": 1e-05,
+      "one_sided_free_travel_m": 5e-06,
+      "clearance_scope": "unmounted CN range; operating 10 um held as inherited demo, fits/thermal reduction not identified",
+      "fi": 0.52,
+      "fo": 0.52,
+      "E_Pa": 208000000000.0,
+      "nu": 0.3,
+      "compressionDamping_Ns_m_1p5": 40000.0,
+      "contact_damping_source": "explicit user approved retained design assumption; not calibrated for6308/6208",
+      "hertz": {
+        "inner": {
+          "groove_radius_m": 0.006191224,
+          "rolling_radius_m": 0.0240469,
+          "curvature_roll_1_m": 209.5651099117983,
+          "curvature_groove_1_m": 6.46075800197184,
+          "sum_curvature_1_m": 216.02586791377013,
+          "curvature_difference": 0.940185329985104,
+          "ellipticity": 9.30631878607463,
+          "elliptic_K": 3.6245884244681346,
+          "elliptic_E": 1.018058667117328,
+          "dimensionless_approach": 0.6026556454003213,
+          "K_N_m_1p5": 31339275937.681152,
+          "delta_at_100N_m": 2.1674081119044636e-06
+        },
+        "outer": {
+          "groove_radius_m": 0.006191224,
+          "rolling_radius_m": -0.0359531,
+          "curvature_roll_1_m": 140.1656947951087,
+          "curvature_groove_1_m": 6.46075800197184,
+          "sum_curvature_1_m": 146.62645279708053,
+          "curvature_difference": 0.9118745918117105,
+          "ellipticity": 7.283706033820196,
+          "elliptic_K": 3.3832230895744164,
+          "elliptic_E": 1.0272211612740447,
+          "dimensionless_approach": 0.6603808321301984,
+          "K_N_m_1p5": 33162543187.021164,
+          "delta_at_100N_m": 2.0872194555493136e-06
+        },
+        "combined_N_m_1p5": 11394825410.772608,
+        "ratio_to_legacy": 11.394825410772608,
+        "delta_at_100N_m": 4.2546275674537814e-06,
+        "legacy_delta_at_100N_m": 2.154434690031885e-05
+      },
+      "manufacturer_frequency_orders": {
+        "zfc": 3.607035,
+        "zfi": 5.392965,
+        "fb": 2.420477287435678,
+        "fb2": 4.840954574871356,
+        "fc": 0.40078166666666665
+      },
+      "value_kind": "derived_from_input",
+      "param_source": "demo",
+      "validated_aspects": [],
+      "evidence": null
+    }
+  ],
+  "material": {
+    "E_Pa": 208000000000.0,
+    "source": "NSK E728 printed210-213 Table1; PDF107-108, SUJ2/bearing steel",
+    "nu": 0.3,
+    "nu_basis": "generic steel design value; consistent with published6208 material table, not batch certificate"
+  },
+  "groove_conformity": {
+    "fi": 0.52,
+    "fo": 0.52,
+    "source": "user-approved common design assumption, not manufacturer measurement"
+  },
+  "hertz_method": "NASA TM81691 printed7-8 Eqs3.8-3.16, exact elliptic integrals; Eq3.32 p12 with exact elliptic values; nonlinear series composition",
+  "legacy_coefficients": {
+    "K_H_N_m_1p5": 1000000000.0,
+    "c_H_Ns_m_1p5": 40000.0
+  },
+  "reference_scope": "nominal radial alpha0=0; loaded axial contact-angle/contact redistribution absent; SKF axial friction separate demo approximation",
+  "healthy_guard": {
+    "ops": [
+      5,
+      7,
+      9
+    ],
+    "uses_historical_parent": true,
+    "healthy_U_kg_m": 9.878582674669366e-05,
+    "phase_rad": 0,
+    "warmup_s": 0.5,
+    "window_s": 1,
+    "save_rule": "2^nextpow2(max(32768,20*frequencyBound_Hz))",
+    "maxStep_rule": "1/sampleRate",
+    "solver": "ode45",
+    "RelTol": 1e-07,
+    "AbsTol": [
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-11,
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08,
+      1e-08
+    ],
+    "geometry_limits": {
+      "displacement_m": 0.001,
+      "tilt_rad": 0.01,
+      "contact_indentation_m": 0.0001
+    },
+    "modal_rule": "every positive-frequency pole: fn<=.85*fe OR fn>=1.20*fe; fe outside fn*(1+-zeta); stable; orders1,2; full and half-window mean tangents",
+    "modal_samples": 2048,
+    "stop_on_any_guard_failure": true,
+    "no_parameter_adjustment_after_response": true
+  },
+  "scientific_verdict": "INCONCLUSIVE",
+  "scientific_reason": "NOT_EVALUATED_STEP3",
+  "sensitivity_stage": 5
+}

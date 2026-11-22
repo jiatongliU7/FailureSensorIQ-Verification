@@ -1,0 +1,18 @@
+{
+  "phase": "NOT_RUN",
+  "run_status": null,
+  "scientific_verdict": "INCONCLUSIVE",
+  "public_auxiliary": {
+    "time_axes": null,
+    "analysis_windows": null,
+    "main_flow": null,
+    "head": null,
+    "properties": null,
+    "ambient_temperature": null,
+    "control_settings": null,
+    "fault_parameters": null,
+    "model_versions": null,
+    "solver_settings": null
+  },
+  "reason": "冻结的空白运行模板，正式配对尚未执行。"
+}

@@ -1,0 +1,93 @@
+{
+  "case": "R2-OP09",
+  "physical_cases": 1,
+  "numeric_resolutions": 2,
+  "rows": [
+    {
+      "field": "rotor_m",
+      "label": "转子中心 X/Y 分量",
+      "unit": "mm",
+      "limit": 1.0,
+      "coarse": 0.8929381276965782,
+      "fine": 0.8929394937033365,
+      "delta_abs": 1.3660067582632607e-06,
+      "margin": 0.10706050629666353,
+      "exceedance": 0,
+      "strict_guard_status": "INSIDE",
+      "step_delta_same_save_grid": 5.9460497414676183e-08,
+      "save_delta_same_fine_trajectory": 1.3065462608485845e-06
+    },
+    {
+      "field": "housing_m",
+      "label": "轴承座中心 X/Y 分量",
+      "unit": "mm",
+      "limit": 1.0,
+      "coarse": 0.8509612828068251,
+      "fine": 0.850961325797136,
+      "delta_abs": 4.2990310866741765e-08,
+      "margin": 0.14903867420286399,
+      "exceedance": 0,
+      "strict_guard_status": "INSIDE",
+      "step_delta_same_save_grid": 4.2990310866741765e-08,
+      "save_delta_same_fine_trajectory": 0.0
+    },
+    {
+      "field": "relative_m",
+      "label": "两轴承处轴相对座 X/Y 分量",
+      "unit": "µm",
+      "limit": 1000.0,
+      "coarse": 47.964315617597144,
+      "fine": 47.96636228367711,
+      "delta_abs": 0.0020466660799627334,
+      "margin": 952.0336377163229,
+      "exceedance": 0,
+      "strict_guard_status": "INSIDE",
+      "step_delta_same_save_grid": 2.6121915809085294e-05,
+      "save_delta_same_fine_trajectory": 0.002020544164153648
+    },
+    {
+      "field": "tilt_rad",
+      "label": "转子及座倾转分量",
+      "unit": "mrad",
+      "limit": 10.0,
+      "coarse": 0.24513238513040755,
+      "fine": 0.24513238593530212,
+      "delta_abs": 8.048945676630836e-10,
+      "margin": 9.754867614064699,
+      "exceedance": 0,
+      "strict_guard_status": "INSIDE",
+      "step_delta_same_save_grid": 8.048945676630836e-10,
+      "save_delta_same_fine_trajectory": 0.0
+    },
+    {
+      "field": "indentation_m",
+      "label": "两轴承滚珠最大接触压缩",
+      "unit": "µm",
+      "limit": 100.0,
+      "coarse": 43.82143041474089,
+      "fine": 43.82343843003994,
+      "delta_abs": 0.0020080152990544775,
+      "margin": 56.17656156996006,
+      "exceedance": 0,
+      "strict_guard_status": "INSIDE",
+      "step_delta_same_save_grid": 5.679348682008367e-06,
+      "save_delta_same_fine_trajectory": 0.002002335950372469
+    }
+  ],
+  "resultant_supplement": {
+    "pass1": {
+      "rotor_mm": 0.9197527879233462,
+      "housing_mm": 0.8780978533101118
+    },
+    "pass2": {
+      "rotor_mm": 0.9197528250335711,
+      "housing_mm": 0.8780978895514657
+    }
+  },
+  "scope": "R2九格 2.5% 名义滑差中心中 |Fy| 最大者；不是最坏动态响应证明。检查0≤t<1 s保存窗口（预热0.5 s）；非V8五秒正式窗口。未求解联合驱动、热态或其余工况，不授予覆盖。",
+  "status": "INSIDE_THIS_WINDOW_ONLY",
+  "grid_wide_status": "NOT_ESTABLISHED",
+  "realPumpValidated": false,
+  "threshold_policy": "低阶V6检查绝对分量（不是径向合位移）；V6代码为≤，V8域为严格<，等于界限时V8不判域内。越界量=max(0,峰值−上限)。",
+  "action": "保留原G40档；未来各实际工况逐窗复核位移、倾转、压缩。触界/越界记录量及方向，运行状态PARAMETER_OUT_OF_RANGE、科学判定INCONCLUSIVE，可信输出置空；先查数值误差、刚度/阻尼、接触或擦碰缺失，再补模型和独立依据。不得缩档、放宽守卫或裁剪响应。"
+}

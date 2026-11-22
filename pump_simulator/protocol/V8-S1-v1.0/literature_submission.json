@@ -1,0 +1,34 @@
+{
+  "required": [
+    "parameter_path",
+    "proposed_value",
+    "unit",
+    "proposed_range",
+    "conditions",
+    "mechanism_basis",
+    "source_url",
+    "source_locator",
+    "passage_or_table",
+    "assumption",
+    "unresolved_gap",
+    "status"
+  ],
+  "example": {
+    "parameter_path": "modules.hydraulic.catalogue.reference_BEP",
+    "proposed_value": 61.5,
+    "unit": "m³/h",
+    "proposed_range": [
+      54.8,
+      70.7
+    ],
+    "conditions": "2900 rpm，健康样本曲线、200 mm叶轮，峰顶读图范围。",
+    "mechanism_basis": "同一型号η–Q峰顶平台中心。",
+    "source_url": "https://www.ebara.co.th/wp-content/uploads/2019/06/Model-3D-SERIES_2-poles.pdf",
+    "source_locator": "图版G，PDF第17页，印刷页214，200/11中线。",
+    "passage_or_table": "η–Q曲线及29节点读点表；来源为图表。",
+    "assumption": false,
+    "unresolved_gap": "损伤后的BEP与实际泵验证缺失。",
+    "status": "供审核的文献条目，不能触发执行或验证升级。"
+  },
+  "merge_rule": "按精确路径、单位、来源段落/图表和适用条件审核。缺少材料则保留null，冲突提交独立变体。假设排入敏感性分析；本阶段不执行。"
+}

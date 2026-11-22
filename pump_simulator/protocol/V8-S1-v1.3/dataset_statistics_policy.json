@@ -1,0 +1,42 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "groups": {
+    "all_cells": 80,
+    "original_positive": 36,
+    "original_negative": 44,
+    "definition_dependent_length": {
+      "count": 8,
+      "positive": 5,
+      "negative": 3,
+      "ids": [
+        "PA003",
+        "PA013",
+        "PA023",
+        "PA033",
+        "PA043",
+        "PA053",
+        "PA063",
+        "PA073"
+      ]
+    },
+    "other_cells": {
+      "count": 72,
+      "positive": 31,
+      "negative": 41
+    },
+    "separate_variants": 2,
+    "variant_counted_in_80": false,
+    "count_clarification": "原矩阵只有8个长度格。两个既有变体继承标记且另列；并非新增两个数据集原始格。用户已确认8个主格＋2个变体另列。"
+  },
+  "physical_result_unchanged": true,
+  "mapping": "仍保存原正/负标签与条件内映射，但长度组单独报告，显示“本项目位移定义下的一致/冲突”，不得写成数据集标签正确率或标注错误。",
+  "aggregate_rule": "任何标签对照表同时给72非长度、8定义依赖长度两组及总行数80。不得只报混合总体支持率/反证率/准确率；变体不进入任一80格分母。",
+  "required_fields": [
+    "definition_dependent",
+    "dataset_comparison_group",
+    "include_in_general_dataset_label_statistics",
+    "dataset_comparison_interpretation"
+  ],
+  "prohibition": "不得删除长度格，不得改变原36/44映射，不得用定义依赖造成的反向标签冲突宣称原数据集标注错误。"
+}

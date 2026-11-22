@@ -1,0 +1,82 @@
+{
+  "version": "V8-S1-v1.4-TIME",
+  "registered_at_UTC": "2026-11-08T17:44:51.395630+00:00",
+  "protocol_frozen": true,
+  "authority": "User authorized TIME-only independent OA amendment",
+  "parent_version": "V8-S1-v1.3",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "screening": 90,
+  "interval_logical": 102,
+  "interval_unique": 54,
+  "shared_nominal_reuse": 2,
+  "L1_L2_blade_nominal": 6,
+  "base_integrations": 148,
+  "independent_numeric_repeats": 296,
+  "total_integrations": 444,
+  "distinct_healthy_initializations": 71,
+  "gate_only_cells": 7,
+  "gate_only_coast_integrations": 0,
+  "exact_count_assumptions": "All screening and interval gates pass; only exact full-config duplicate reuse; no retries or third numerical round. No old campaign receipt reuse. Failures may reduce actual count.",
+  "timing": {
+    "single_coast_s": 1.5183923333333333,
+    "range_s": [
+      1.23482375,
+      2.1077319583333334
+    ],
+    "initial_median_s": 0.23317070833333334,
+    "initial_receipts": [
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP01_initial.json",
+        "sha256": "6d308c866c46c696f039975fda765130247cdb4779c1d7d7ebc56f4b3f1d8945",
+        "wall_s": 0.253930875
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP02_initial.json",
+        "sha256": "351191e5e5bf22095ea655167dacf28b42026deaff983f50d5bf623fc0bc07ac",
+        "wall_s": 0.23317429166666667
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP03_initial.json",
+        "sha256": "9afef5455777932657d447ee96e6cd2fc7fa9f1eadd876ea49a1615e018b05b5",
+        "wall_s": 0.6808464583333333
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP04_initial.json",
+        "sha256": "0a16021eac615dcbe82c682a47ce0b31945d9996bf611db799b51a410218a9a1",
+        "wall_s": 0.22712791666666668
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP05_initial.json",
+        "sha256": "c36f26f74c3283ceb1669be916f573bf4fc8d8141e9fef33765972ed0f96f880",
+        "wall_s": 0.22059441666666665
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP06_initial.json",
+        "sha256": "c0325e461deb3e31acdf590cb93172580b2a3f528cfac1bfa0c7c15585ef5e5a",
+        "wall_s": 0.40757345833333336
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP07_initial.json",
+        "sha256": "755fce1b13061fdb96dfe963bb18c7db6cb923fe8446bf04858ebace2c77d517",
+        "wall_s": 0.22503745833333333
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP08_initial.json",
+        "sha256": "d7d2d18408722e88037d258441f3b9b4d96ef83f9bbde3fc6ee76e1c081487be",
+        "wall_s": 0.21625020833333333
+      },
+      {
+        "file": "outputs/V8_COAST_QS_v1/OP09_initial.json",
+        "sha256": "7e583f45d76e0f4d3f25b133a32ed8095b38485d2f77ea112916f5d96287e965",
+        "wall_s": 0.23317070833333334
+      }
+    ]
+  },
+  "estimate_scope": "Nominal measured integration timings, not benchmark of PB extremes or formal instrument processing; ideal parallel lower bound, worker setup and I/O excluded.",
+  "estimate_serial_s": 690.7213162916667,
+  "parent_powered_budget_unchanged": true,
+  "additional_TIME_only": true,
+  "estimate_ideal_8workers_s": 86.34016453645833,
+  "estimate_ideal_16workers_s": 43.170082268229166
+}

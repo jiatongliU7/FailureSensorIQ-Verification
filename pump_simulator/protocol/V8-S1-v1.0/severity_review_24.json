@@ -1,0 +1,1001 @@
+[
+  {
+    "row": 1,
+    "fault_cn": "轴承局部外圈缺陷",
+    "level": 1,
+    "primary": {
+      "fault": "bearing damage",
+      "fault_cn": "轴承局部外圈缺陷",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "damage.width_m",
+      "value": 0.0001778,
+      "unit": "m",
+      "basis": "S06官方缺陷直径；本模型将其作为弧向凹陷宽度近似",
+      "legacy_anchor": "旧宽1mm/深20um；新宽均小于旧锚点",
+      "details": "轴承1、外圈6点、depth=0.0002794m沿用CWRU专用名义输入；有效深度仍受弓高限制。尺寸L1/L2没有已登记外部证据；L3也不能把专用文件证据转到新泵工况。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 0.1778,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S06",
+        "title": "CWRU 12k drive-end fault data",
+        "url": "https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data",
+        "locator": "Fault Diameter / Outer Race centered @6:00",
+        "used_for": "0.007/0.014/0.021 inch = 0.1778/0.3556/0.5334 mm",
+        "boundary": "尺寸来源不是验证范围；已有证据仅 OR021@6 235–237 的已登记频率输出。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "CWRU名义直径 0.007 in。"
+  },
+  {
+    "row": 2,
+    "fault_cn": "轴承局部外圈缺陷",
+    "level": 2,
+    "primary": {
+      "fault": "bearing damage",
+      "fault_cn": "轴承局部外圈缺陷",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "damage.width_m",
+      "value": 0.0003556,
+      "unit": "m",
+      "basis": "S06官方缺陷直径；本模型将其作为弧向凹陷宽度近似",
+      "legacy_anchor": "旧宽1mm/深20um；新宽均小于旧锚点",
+      "details": "轴承1、外圈6点、depth=0.0002794m沿用CWRU专用名义输入；有效深度仍受弓高限制。尺寸L1/L2没有已登记外部证据；L3也不能把专用文件证据转到新泵工况。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 0.3556,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S06",
+        "title": "CWRU 12k drive-end fault data",
+        "url": "https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data",
+        "locator": "Fault Diameter / Outer Race centered @6:00",
+        "used_for": "0.007/0.014/0.021 inch = 0.1778/0.3556/0.5334 mm",
+        "boundary": "尺寸来源不是验证范围；已有证据仅 OR021@6 235–237 的已登记频率输出。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "CWRU名义直径 0.014 in。"
+  },
+  {
+    "row": 3,
+    "fault_cn": "轴承局部外圈缺陷",
+    "level": 3,
+    "primary": {
+      "fault": "bearing damage",
+      "fault_cn": "轴承局部外圈缺陷",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "damage.width_m",
+      "value": 0.0005334,
+      "unit": "m",
+      "basis": "S06官方缺陷直径；本模型将其作为弧向凹陷宽度近似",
+      "legacy_anchor": "旧宽1mm/深20um；新宽均小于旧锚点",
+      "details": "轴承1、外圈6点、depth=0.0002794m沿用CWRU专用名义输入；有效深度仍受弓高限制。尺寸L1/L2没有已登记外部证据；L3也不能把专用文件证据转到新泵工况。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 0.5334,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S06",
+        "title": "CWRU 12k drive-end fault data",
+        "url": "https://engineering.case.edu/bearingdatacenter/12k-drive-end-bearing-fault-data",
+        "locator": "Fault Diameter / Outer Race centered @6:00",
+        "used_for": "0.007/0.014/0.021 inch = 0.1778/0.3556/0.5334 mm",
+        "boundary": "尺寸来源不是验证范围；已有证据仅 OR021@6 235–237 的已登记频率输出。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "CWRU名义直径 0.021 in。"
+  },
+  {
+    "row": 4,
+    "fault_cn": "轴承均匀间隙磨损",
+    "level": 1,
+    "primary": {
+      "fault": "bearing wear",
+      "fault_cn": "轴承均匀间隙磨损",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "wear.radialIncrease_m[1]",
+      "value": 7.5e-06,
+      "unit": "m",
+      "basis": "S03/S04给CN上限20um；超限+5/+10/+20um是研究设计档位",
+      "legacy_anchor": "旧10um正好L2；旧20um对应总游隙50um，高于新L3",
+      "details": "保持健康总径向游隙10um；新总游隙25/30/40um。代码单侧增长=(总游隙−10um)/2。分组是未安装无载标准，运行配合/热修正未标定，不把C3/C4名称当磨损级别。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 7.5,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S03",
+        "title": "ISO 5753-1:2009",
+        "url": "https://www.iso.org/standard/44742.html",
+        "locator": "Official scope; radial internal clearance",
+        "used_for": "径向游隙分组的标准范围",
+        "boundary": "本次没有取得标准全文表；具体数字用 S04 厂家表核对，不能冒称逐条核对了 ISO 全文。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S04",
+        "title": "JTEKT: Operating clearance",
+        "url": "https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/10-2000.html",
+        "locator": "Tables 10-1, 10-2; bore >24 to 30 mm",
+        "used_for": "未安装、无测量载荷：CN 5–20 μm；C3 13–28、C4 23–41、C5 30–53 μm",
+        "boundary": "分组不是磨损严重度；热态/过盈配合需修正，不能直接当运行游隙。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "总径向游隙 25 µm，超过CN上限 5 µm。"
+  },
+  {
+    "row": 5,
+    "fault_cn": "轴承均匀间隙磨损",
+    "level": 2,
+    "primary": {
+      "fault": "bearing wear",
+      "fault_cn": "轴承均匀间隙磨损",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "wear.radialIncrease_m[1]",
+      "value": 1e-05,
+      "unit": "m",
+      "basis": "S03/S04给CN上限20um；超限+5/+10/+20um是研究设计档位",
+      "legacy_anchor": "旧10um正好L2；旧20um对应总游隙50um，高于新L3",
+      "details": "保持健康总径向游隙10um；新总游隙25/30/40um。代码单侧增长=(总游隙−10um)/2。分组是未安装无载标准，运行配合/热修正未标定，不把C3/C4名称当磨损级别。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 10.0,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S03",
+        "title": "ISO 5753-1:2009",
+        "url": "https://www.iso.org/standard/44742.html",
+        "locator": "Official scope; radial internal clearance",
+        "used_for": "径向游隙分组的标准范围",
+        "boundary": "本次没有取得标准全文表；具体数字用 S04 厂家表核对，不能冒称逐条核对了 ISO 全文。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S04",
+        "title": "JTEKT: Operating clearance",
+        "url": "https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/10-2000.html",
+        "locator": "Tables 10-1, 10-2; bore >24 to 30 mm",
+        "used_for": "未安装、无测量载荷：CN 5–20 μm；C3 13–28、C4 23–41、C5 30–53 μm",
+        "boundary": "分组不是磨损严重度；热态/过盈配合需修正，不能直接当运行游隙。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "总径向游隙 30 µm，超过CN上限 10 µm。"
+  },
+  {
+    "row": 6,
+    "fault_cn": "轴承均匀间隙磨损",
+    "level": 3,
+    "primary": {
+      "fault": "bearing wear",
+      "fault_cn": "轴承均匀间隙磨损",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "wear.radialIncrease_m[1]",
+      "value": 1.5e-05,
+      "unit": "m",
+      "basis": "S03/S04给CN上限20um；超限+5/+10/+20um是研究设计档位",
+      "legacy_anchor": "旧10um正好L2；旧20um对应总游隙50um，高于新L3",
+      "details": "保持健康总径向游隙10um；新总游隙25/30/40um。代码单侧增长=(总游隙−10um)/2。分组是未安装无载标准，运行配合/热修正未标定，不把C3/C4名称当磨损级别。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 15.0,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S03",
+        "title": "ISO 5753-1:2009",
+        "url": "https://www.iso.org/standard/44742.html",
+        "locator": "Official scope; radial internal clearance",
+        "used_for": "径向游隙分组的标准范围",
+        "boundary": "本次没有取得标准全文表；具体数字用 S04 厂家表核对，不能冒称逐条核对了 ISO 全文。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S04",
+        "title": "JTEKT: Operating clearance",
+        "url": "https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/10-2000.html",
+        "locator": "Tables 10-1, 10-2; bore >24 to 30 mm",
+        "used_for": "未安装、无测量载荷：CN 5–20 μm；C3 13–28、C4 23–41、C5 30–53 μm",
+        "boundary": "分组不是磨损严重度；热态/过盈配合需修正，不能直接当运行游隙。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "总径向游隙 40 µm，超过CN上限 20 µm。"
+  },
+  {
+    "row": 7,
+    "fault_cn": "叶片外缘局部缺损",
+    "level": 1,
+    "primary": {
+      "fault": "damaged impeller",
+      "fault_cn": "叶片外缘局部缺损",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "blade_edge_missing_radial_length_m",
+      "value": 0.001,
+      "unit": "m",
+      "basis": "设计假设：一个外缘矩形缺口；S07/S15仅均匀切割极限；S01/S02供U量级参照",
+      "legacy_anchor": "旧headLossFraction .08/.18/.28禁止转换为新缺损尺寸",
+      "details": "Z6,D200mm,b20mm,t3mm,rho7800；单片phi0；l/R=1/2/4%。统一计算DeltaM、U、惯性与候选lambda；局部水力映射未验证。 上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 1.0,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "Official scope; rigid-behaviour rotors",
+        "used_for": "G6.3 仅作选定的平衡参考等级",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S07",
+        "title": "Hydraulic Institute: Trimming Impellers",
+        "url": "https://www.pumps.org/2022/09/27/trimming-impellers-to-reduce-energy-consumption/",
+        "locator": "Trim calculations and limitations",
+        "used_for": "均匀切割下 Q~D, H~D², P~D³ 的近似和小切割限制",
+        "boundary": "局部单叶片缺损不满足均匀切割；本文只能约束均匀极限，局部等效直径映射是未验证假设。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S15",
+        "title": "US DOE: Trim or Replace Impellers",
+        "url": "https://www.energy.gov/sites/default/files/2014/05/f16/trim_replace_impellers7.pdf",
+        "locator": "Tip Sheet 7; affinity relations",
+        "used_for": "均匀切割相似缩放作为设计极限核对",
+        "boundary": "不能把同一公式既生成局部损伤水力变化又当作其独立物理验证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 8,
+    "fault_cn": "叶片外缘局部缺损",
+    "level": 2,
+    "primary": {
+      "fault": "damaged impeller",
+      "fault_cn": "叶片外缘局部缺损",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "blade_edge_missing_radial_length_m",
+      "value": 0.002,
+      "unit": "m",
+      "basis": "设计假设：一个外缘矩形缺口；S07/S15仅均匀切割极限；S01/S02供U量级参照",
+      "legacy_anchor": "旧headLossFraction .08/.18/.28禁止转换为新缺损尺寸",
+      "details": "Z6,D200mm,b20mm,t3mm,rho7800；单片phi0；l/R=1/2/4%。统一计算DeltaM、U、惯性与候选lambda；局部水力映射未验证。 上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 2.0,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "Official scope; rigid-behaviour rotors",
+        "used_for": "G6.3 仅作选定的平衡参考等级",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S07",
+        "title": "Hydraulic Institute: Trimming Impellers",
+        "url": "https://www.pumps.org/2022/09/27/trimming-impellers-to-reduce-energy-consumption/",
+        "locator": "Trim calculations and limitations",
+        "used_for": "均匀切割下 Q~D, H~D², P~D³ 的近似和小切割限制",
+        "boundary": "局部单叶片缺损不满足均匀切割；本文只能约束均匀极限，局部等效直径映射是未验证假设。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S15",
+        "title": "US DOE: Trim or Replace Impellers",
+        "url": "https://www.energy.gov/sites/default/files/2014/05/f16/trim_replace_impellers7.pdf",
+        "locator": "Tip Sheet 7; affinity relations",
+        "used_for": "均匀切割相似缩放作为设计极限核对",
+        "boundary": "不能把同一公式既生成局部损伤水力变化又当作其独立物理验证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 9,
+    "fault_cn": "叶片外缘局部缺损",
+    "level": 3,
+    "primary": {
+      "fault": "damaged impeller",
+      "fault_cn": "叶片外缘局部缺损",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "blade_edge_missing_radial_length_m",
+      "value": 0.004,
+      "unit": "m",
+      "basis": "设计假设：一个外缘矩形缺口；S07/S15仅均匀切割极限；S01/S02供U量级参照",
+      "legacy_anchor": "旧headLossFraction .08/.18/.28禁止转换为新缺损尺寸",
+      "details": "Z6,D200mm,b20mm,t3mm,rho7800；单片phi0；l/R=1/2/4%。统一计算DeltaM、U、惯性与候选lambda；局部水力映射未验证。 上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 4.0,
+    "display_unit": "mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "Official scope; rigid-behaviour rotors",
+        "used_for": "G6.3 仅作选定的平衡参考等级",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S07",
+        "title": "Hydraulic Institute: Trimming Impellers",
+        "url": "https://www.pumps.org/2022/09/27/trimming-impellers-to-reduce-energy-consumption/",
+        "locator": "Trim calculations and limitations",
+        "used_for": "均匀切割下 Q~D, H~D², P~D³ 的近似和小切割限制",
+        "boundary": "局部单叶片缺损不满足均匀切割；本文只能约束均匀极限，局部等效直径映射是未验证假设。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S15",
+        "title": "US DOE: Trim or Replace Impellers",
+        "url": "https://www.energy.gov/sites/default/files/2014/05/f16/trim_replace_impellers7.pdf",
+        "locator": "Tip Sheet 7; affinity relations",
+        "used_for": "均匀切割相似缩放作为设计极限核对",
+        "boundary": "不能把同一公式既生成局部损伤水力变化又当作其独立物理验证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 10,
+    "fault_cn": "机械端面密封均匀开隙",
+    "level": 1,
+    "primary": {
+      "fault": "damaged seals",
+      "fault_cn": "机械端面密封均匀开隙",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "fault.sealGap_m",
+      "value": 1.5e-06,
+      "unit": "m",
+      "basis": "既有p3_case设计档位，不是标准故障界限",
+      "legacy_anchor": "与旧V3三级完全一致；健康0.5um",
+      "details": "主变体仅平行端面膜隙。外泄可能很小；压力/速度/振动不达用途阈值时记录定义范围限制，不能泛称密封关系不成立。输入膜隙仅设定确认。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 1.5,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "damaged seals",
+      "variant": "wear_ring",
+      "level": 1,
+      "parameter": "wear_ring_radial_clearance_m",
+      "value": 0.0002,
+      "unit": "m",
+      "basis": "健康0.15mm与增量0.05/0.15/0.30mm均设计假设，非标准值",
+      "legacy_anchor": "无旧口环模块",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 0.2,
+      "display_unit": "mm",
+      "name_cn": "口环径向间隙"
+    },
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 11,
+    "fault_cn": "机械端面密封均匀开隙",
+    "level": 2,
+    "primary": {
+      "fault": "damaged seals",
+      "fault_cn": "机械端面密封均匀开隙",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "fault.sealGap_m",
+      "value": 3e-06,
+      "unit": "m",
+      "basis": "既有p3_case设计档位，不是标准故障界限",
+      "legacy_anchor": "与旧V3三级完全一致；健康0.5um",
+      "details": "主变体仅平行端面膜隙。外泄可能很小；压力/速度/振动不达用途阈值时记录定义范围限制，不能泛称密封关系不成立。输入膜隙仅设定确认。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 3.0,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "damaged seals",
+      "variant": "wear_ring",
+      "level": 2,
+      "parameter": "wear_ring_radial_clearance_m",
+      "value": 0.0003,
+      "unit": "m",
+      "basis": "健康0.15mm与增量0.05/0.15/0.30mm均设计假设，非标准值",
+      "legacy_anchor": "无旧口环模块",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 0.3,
+      "display_unit": "mm",
+      "name_cn": "口环径向间隙"
+    },
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 12,
+    "fault_cn": "机械端面密封均匀开隙",
+    "level": 3,
+    "primary": {
+      "fault": "damaged seals",
+      "fault_cn": "机械端面密封均匀开隙",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "fault.sealGap_m",
+      "value": 6e-06,
+      "unit": "m",
+      "basis": "既有p3_case设计档位，不是标准故障界限",
+      "legacy_anchor": "与旧V3三级完全一致；健康0.5um",
+      "details": "主变体仅平行端面膜隙。外泄可能很小；压力/速度/振动不达用途阈值时记录定义范围限制，不能泛称密封关系不成立。输入膜隙仅设定确认。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 6.0,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "damaged seals",
+      "variant": "wear_ring",
+      "level": 3,
+      "parameter": "wear_ring_radial_clearance_m",
+      "value": 0.00045,
+      "unit": "m",
+      "basis": "健康0.15mm与增量0.05/0.15/0.30mm均设计假设，非标准值",
+      "legacy_anchor": "无旧口环模块",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 0.45,
+      "display_unit": "mm",
+      "name_cn": "口环径向间隙"
+    },
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 13,
+    "fault_cn": "叶轮几何偏心",
+    "level": 1,
+    "primary": {
+      "fault": "eccentric impeller",
+      "fault_cn": "叶轮几何偏心",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "impeller.geometricOffsetBody_m_x",
+      "value": 1.5e-05,
+      "unit": "m",
+      "basis": "设计口环径向健康间隙150um的10/25/50%；这些比例不是标准",
+      "legacy_anchor": "旧25um介于L1和L2",
+      "details": "偏心为叶轮/壳体几何中心偏移；推荐massCenterFraction=0隔离已平衡几何偏心，独立不平衡输入为0；若用1另建预注册变体，不择优。最大轨道+e须小于间隙，否则擦碰未实现。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 15.0,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 14,
+    "fault_cn": "叶轮几何偏心",
+    "level": 2,
+    "primary": {
+      "fault": "eccentric impeller",
+      "fault_cn": "叶轮几何偏心",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "impeller.geometricOffsetBody_m_x",
+      "value": 3.75e-05,
+      "unit": "m",
+      "basis": "设计口环径向健康间隙150um的10/25/50%；这些比例不是标准",
+      "legacy_anchor": "旧25um介于L1和L2",
+      "details": "偏心为叶轮/壳体几何中心偏移；推荐massCenterFraction=0隔离已平衡几何偏心，独立不平衡输入为0；若用1另建预注册变体，不择优。最大轨道+e须小于间隙，否则擦碰未实现。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 37.5,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 15,
+    "fault_cn": "叶轮几何偏心",
+    "level": 3,
+    "primary": {
+      "fault": "eccentric impeller",
+      "fault_cn": "叶轮几何偏心",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "impeller.geometricOffsetBody_m_x",
+      "value": 7.5e-05,
+      "unit": "m",
+      "basis": "设计口环径向健康间隙150um的10/25/50%；这些比例不是标准",
+      "legacy_anchor": "旧25um介于L1和L2",
+      "details": "偏心为叶轮/壳体几何中心偏移；推荐massCenterFraction=0隔离已平衡几何偏心，独立不平衡输入为0；若用1另建预注册变体，不择优。最大轨道+e须小于间隙，否则擦碰未实现。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 75.0,
+    "display_unit": "µm",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 16,
+    "fault_cn": "联轴器不对中",
+    "level": 1,
+    "primary": {
+      "fault": "misalignment",
+      "fault_cn": "联轴器不对中",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "coupling.parallelOffset_m_x",
+      "value": 7e-05,
+      "unit": "m",
+      "basis": "S05：2000–3000rpm参考0.07mm；1/2/4倍是设计分档",
+      "legacy_anchor": "旧50um为参考允差0.714倍；低于L1",
+      "details": "主变体平行偏移；角度=0，联轴器硬件始终开启。实际转速若离开2000–3000rpm，不事后换允差，标超出该参考分档域。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 70.0,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "misalignment",
+      "variant": "angular_only",
+      "level": 1,
+      "parameter": "coupling.angularOffset_rad_y",
+      "value": 0.0007,
+      "unit": "rad",
+      "basis": "S05 0.07mm/100mm=0.7mrad；1/2/4倍设计档位",
+      "legacy_anchor": "旧0.2mrad为参考0.286倍",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 0.7,
+      "display_unit": "mrad",
+      "name_cn": "仅角度不对中"
+    },
+    "sources": [
+      {
+        "id": "S05",
+        "title": "SKF TKSA 11 instructions",
+        "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196803dd4fb/pdf_preview_medium/0901d196803dd4fb_pdf_preview_medium.pdf",
+        "locator": "English p19, tolerance table, 2000–3000 rpm",
+        "used_for": "平行偏移0.07 mm，角度0.07 mm/100 mm，作为参考基数",
+        "boundary": "工具建议值，不替代具体联轴器要求；1/2/4倍是本研究设计档位。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 17,
+    "fault_cn": "联轴器不对中",
+    "level": 2,
+    "primary": {
+      "fault": "misalignment",
+      "fault_cn": "联轴器不对中",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "coupling.parallelOffset_m_x",
+      "value": 0.00014,
+      "unit": "m",
+      "basis": "S05：2000–3000rpm参考0.07mm；1/2/4倍是设计分档",
+      "legacy_anchor": "旧50um为参考允差0.714倍；低于L1",
+      "details": "主变体平行偏移；角度=0，联轴器硬件始终开启。实际转速若离开2000–3000rpm，不事后换允差，标超出该参考分档域。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 140.0,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "misalignment",
+      "variant": "angular_only",
+      "level": 2,
+      "parameter": "coupling.angularOffset_rad_y",
+      "value": 0.0014,
+      "unit": "rad",
+      "basis": "S05 0.07mm/100mm=0.7mrad；1/2/4倍设计档位",
+      "legacy_anchor": "旧0.2mrad为参考0.286倍",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 1.4,
+      "display_unit": "mrad",
+      "name_cn": "仅角度不对中"
+    },
+    "sources": [
+      {
+        "id": "S05",
+        "title": "SKF TKSA 11 instructions",
+        "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196803dd4fb/pdf_preview_medium/0901d196803dd4fb_pdf_preview_medium.pdf",
+        "locator": "English p19, tolerance table, 2000–3000 rpm",
+        "used_for": "平行偏移0.07 mm，角度0.07 mm/100 mm，作为参考基数",
+        "boundary": "工具建议值，不替代具体联轴器要求；1/2/4倍是本研究设计档位。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 18,
+    "fault_cn": "联轴器不对中",
+    "level": 3,
+    "primary": {
+      "fault": "misalignment",
+      "fault_cn": "联轴器不对中",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "coupling.parallelOffset_m_x",
+      "value": 0.00028,
+      "unit": "m",
+      "basis": "S05：2000–3000rpm参考0.07mm；1/2/4倍是设计分档",
+      "legacy_anchor": "旧50um为参考允差0.714倍；低于L1",
+      "details": "主变体平行偏移；角度=0，联轴器硬件始终开启。实际转速若离开2000–3000rpm，不事后换允差，标超出该参考分档域。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 280.0,
+    "display_unit": "µm",
+    "secondary": {
+      "fault": "misalignment",
+      "variant": "angular_only",
+      "level": 3,
+      "parameter": "coupling.angularOffset_rad_y",
+      "value": 0.0028,
+      "unit": "rad",
+      "basis": "S05 0.07mm/100mm=0.7mrad；1/2/4倍设计档位",
+      "legacy_anchor": "旧0.2mrad为参考0.286倍",
+      "approval": "FROZEN",
+      "primary_225": false,
+      "display_value": 2.8,
+      "display_unit": "mrad",
+      "name_cn": "仅角度不对中"
+    },
+    "sources": [
+      {
+        "id": "S05",
+        "title": "SKF TKSA 11 instructions",
+        "url": "https://cdn.skfmediahub.skf.com/api/public/0901d196803dd4fb/pdf_preview_medium/0901d196803dd4fb_pdf_preview_medium.pdf",
+        "locator": "English p19, tolerance table, 2000–3000 rpm",
+        "used_for": "平行偏移0.07 mm，角度0.07 mm/100 mm，作为参考基数",
+        "boundary": "工具建议值，不替代具体联轴器要求；1/2/4倍是本研究设计档位。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": ""
+  },
+  {
+    "row": 19,
+    "fault_cn": "支撑刚度降低",
+    "level": 1,
+    "primary": {
+      "fault": "mounting fault",
+      "fault_cn": "支撑刚度降低",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "mount.stiffnessReduction_X_both_stations",
+      "value": 0.25,
+      "unit": "1",
+      "basis": "用户指定方向的研究设计档位，无标准等级含义",
+      "legacy_anchor": "旧50%正好L2",
+      "details": "两支撑站X刚度同步降低，Y不变；M/C不变。不含松动、脱离或碰撞；固定转速振幅可增可减。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 25.0,
+    "display_unit": "%",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 20,
+    "fault_cn": "支撑刚度降低",
+    "level": 2,
+    "primary": {
+      "fault": "mounting fault",
+      "fault_cn": "支撑刚度降低",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "mount.stiffnessReduction_X_both_stations",
+      "value": 0.5,
+      "unit": "1",
+      "basis": "用户指定方向的研究设计档位，无标准等级含义",
+      "legacy_anchor": "旧50%正好L2",
+      "details": "两支撑站X刚度同步降低，Y不变；M/C不变。不含松动、脱离或碰撞；固定转速振幅可增可减。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 50.0,
+    "display_unit": "%",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 21,
+    "fault_cn": "支撑刚度降低",
+    "level": 3,
+    "primary": {
+      "fault": "mounting fault",
+      "fault_cn": "支撑刚度降低",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "mount.stiffnessReduction_X_both_stations",
+      "value": 0.75,
+      "unit": "1",
+      "basis": "用户指定方向的研究设计档位，无标准等级含义",
+      "legacy_anchor": "旧50%正好L2",
+      "details": "两支撑站X刚度同步降低，Y不变；M/C不变。不含松动、脱离或碰撞；固定转速振幅可增可减。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 75.0,
+    "display_unit": "%",
+    "secondary": null,
+    "sources": [],
+    "additional": ""
+  },
+  {
+    "row": 22,
+    "fault_cn": "质量不平衡",
+    "level": 1,
+    "primary": {
+      "fault": "unbalance",
+      "fault_cn": "质量不平衡",
+      "variant": "primary",
+      "level": 1,
+      "parameter": "unbalance.kg_m",
+      "value": 0.000248940283401668,
+      "unit": "kg m",
+      "basis": "ISO 21940-11 §6.3.3 式(6)，等级 G6.3；m=12 kg；厂家样本参考转速约2900 rpm；研究假设。",
+      "legacy_anchor": "旧10/20/40 g·mm 移至合格内对照，均非主档。",
+      "details": "一次将全精度 U 赋给站位0 m、相位0 rad；跨工况保持同一质量偏心，F1X=U·omega_actual²。L1在研究 G6.3 上限，不称超标；L2/L3相对该界限越过，不等同于传感器检出或实际损坏。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 248.940283401668,
+    "display_unit": "g·mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "§6.3.3 式(6)；适用范围见 ISO 官方页",
+        "used_for": "G6.3/G16/G40 作为研究档位；以厂家曲线参考轴速计算总允许量",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "G6.3；相对 G6.3 的 1.0000 倍。"
+  },
+  {
+    "row": 23,
+    "fault_cn": "质量不平衡",
+    "level": 2,
+    "primary": {
+      "fault": "unbalance",
+      "fault_cn": "质量不平衡",
+      "variant": "primary",
+      "level": 2,
+      "parameter": "unbalance.kg_m",
+      "value": 0.0006322292911788394,
+      "unit": "kg m",
+      "basis": "ISO 21940-11 §6.3.3 式(6)，等级 G16；m=12 kg；厂家样本参考转速约2900 rpm；研究假设。",
+      "legacy_anchor": "旧10/20/40 g·mm 移至合格内对照，均非主档。",
+      "details": "一次将全精度 U 赋给站位0 m、相位0 rad；跨工况保持同一质量偏心，F1X=U·omega_actual²。L1在研究 G6.3 上限，不称超标；L2/L3相对该界限越过，不等同于传感器检出或实际损坏。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 632.2292911788394,
+    "display_unit": "g·mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "§6.3.3 式(6)；适用范围见 ISO 官方页",
+        "used_for": "G6.3/G16/G40 作为研究档位；以厂家曲线参考轴速计算总允许量",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "G16；相对 G6.3 的 2.5397 倍。"
+  },
+  {
+    "row": 24,
+    "fault_cn": "质量不平衡",
+    "level": 3,
+    "primary": {
+      "fault": "unbalance",
+      "fault_cn": "质量不平衡",
+      "variant": "primary",
+      "level": 3,
+      "parameter": "unbalance.kg_m",
+      "value": 0.0015805732279470985,
+      "unit": "kg m",
+      "basis": "ISO 21940-11 §6.3.3 式(6)，等级 G40；m=12 kg；厂家样本参考转速约2900 rpm；研究假设。",
+      "legacy_anchor": "旧10/20/40 g·mm 移至合格内对照，均非主档。",
+      "details": "一次将全精度 U 赋给站位0 m、相位0 rad；跨工况保持同一质量偏心，F1X=U·omega_actual²。L1在研究 G6.3 上限，不称超标；L2/L3相对该界限越过，不等同于传感器检出或实际损坏。",
+      "approval": "FROZEN",
+      "param_source": "demo",
+      "is_detection_threshold": false
+    },
+    "display_value": 1580.5732279470985,
+    "display_unit": "g·mm",
+    "secondary": null,
+    "sources": [
+      {
+        "id": "S01",
+        "title": "ISO 21940-11:2016",
+        "url": "https://www.iso.org/standard/54074.html",
+        "locator": "§6.3.3 式(6)；适用范围见 ISO 官方页",
+        "used_for": "G6.3/G16/G40 作为研究档位；以厂家曲线参考轴速计算总允许量",
+        "boundary": "不是故障检测阈值；不含柔性转子；未宣称本泵取得等级认证。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      },
+      {
+        "id": "S02",
+        "title": "Balance Technology: ISO 21940-11 calculator",
+        "url": "https://balancetechnology.com/resources/iso-21940-balance-tolerance-calculator/",
+        "locator": "Manufacturer technical formula Uper=9549 G m/n",
+        "used_for": "用 Uper=1000 G m/omega 计算本转子参考量",
+        "boundary": "公式可核查；G6.3 的选择是研究参照，不是本机厂家要求。",
+        "checked_date": "2026-11-05",
+        "role": "definition_reference_not_registered_validation"
+      }
+    ],
+    "additional": "G40；相对 G6.3 的 6.3492 倍。 见guard_screen.json；本窗检查不代表全域。"
+  }
+]

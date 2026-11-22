@@ -1,0 +1,13 @@
+function a=s3_loss_ledger(r)
+% One entry per loss. Structural damping/prescribed cage work excluded.
+h=r.hydraulics;
+ids={'bearing_rotational_SKF','mechanical_face_film','deembedded_hydraulic','external_throttle','ring_throttle'};
+watts=[r.bearing_W,r.seal_W,h.hydraulic_loss_W,h.external_throttle_W,h.ring_throttle_W];
+nodes={'bearing','fluid','fluid','fluid','fluid'};
+for k=1:5,rows(k)=struct('loss_id',ids{k},'W',watts(k),'thermal_node',nodes{k},'included_once',true);end
+a=struct('rows',rows,'shaft_W',r.shaft_load_W,'Pcore_W',h.core_power_W,'Pports_W',h.ports_W, ...
+ 'core_identity_W',h.core_power_W-h.ports_W-h.external_throttle_W-h.ring_throttle_W, ...
+ 'shaft_identity_W',r.shaft_load_W-h.ports_W-sum(watts), ...
+ 'shaft_equation_inertial_storage_W',0,'storage_note','steady check only; no coast claim', ...
+ 'excluded_structural_damping_reason','rotational energy source not established','param_source','demo');
+end

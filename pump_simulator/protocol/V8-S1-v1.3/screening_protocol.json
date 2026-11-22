@@ -1,0 +1,45 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "phase": "STEP5A_AFTER_STEP3_IMPLEMENTATION_AND_NUMERICAL_GATES",
+  "fixed_point": {
+    "op": "R2-OP05",
+    "ambient_C": 25,
+    "fault_severity": "L3",
+    "main_fault_count": 8
+  },
+  "design": "PB44 first 40 columns + all-nominal reference = 45",
+  "planned_runs": 405,
+  "formula_runs": "45 healthy + 8*45 L3 = 405",
+  "response": "r_jfs=abs(y_fault_jfs-y_healthy_js)/T_main_jfs; same theta. ACC_ENV keeps the previously registered min of three BPFO harmonic ratios.",
+  "formula_level_mean": "mu_jfp(sign) = sum_{s in PB44: X_sp=sign} r_jfs / 22",
+  "formula_contrast": "D_jfp=abs(mu_jfp(+1)-mu_jfp(-1))",
+  "formula_score": "S_jp=max_{f in fixed F_j} D_jfp",
+  "fixed_pools": "screening_classes.json; no use of source polarity, verdict or r>1 hit rate",
+  "parameter_levels": "original low/high only; pump_polar_J_kg_m2 = 0.023 / 0.0798; nominal 0.023. All-nominal row is excluded from both level means.",
+  "selection": {
+    "k": 3,
+    "sort": "descending round(S_jp,12), then ascending immutable registry index 0..39",
+    "all_zero": "choose first three by same rule; flag UNINFORMATIVE, do not replace",
+    "uncertainty": "report all numerical score bounds and third/fourth gap/overlap; flag RANK_UNCERTAIN without changing deterministic selection"
+  },
+  "numerical_score_bounds": "Average the numerical r bounds within each level. Contrast bounds are [mu_high_lo-mu_low_hi, mu_high_hi-mu_low_lo]; take the absolute interval (lower=0 if crossing zero). S bounds are max of D bounds over fixed F_j.",
+  "missing_rule": "Fixed F_j still requires every45 valid and numerically qualified pair. Any failure => class SCREENING_NOT_READY; null interval and INCONCLUSIVE cells. Other complete classes continue.",
+  "no_path_rule": "Pre-existing empty F_j classes TIME/FE/OIL have no ranking; retain blocked status, never infer low sensitivity.",
+  "global_gate": "Form the union from complete top3 rankings of the other pre-registered eligible output classes. Do not truncate the union or add replacement classes.",
+  "ranking_output": [
+    "all_40_scores",
+    "two_level_means",
+    "per_relation_D",
+    "counts",
+    "numeric_bounds",
+    "sorted_ids",
+    "selected_3",
+    "third_fourth_tie",
+    "sources_hashes"
+  ],
+  "lock": "Once screening completes, seal included/isolated class lists, reasons, all ranks, union, m, OA columns and scenario hashes before B. Later repair requires a new version; cannot add scores, alter this design, or revise its other class verdicts.",
+  "caution": "PB screening assumes main effects informative; no interaction screening guarantee. Three unused columns are not physical noise replicates. All-nominal is not necessarily a geometric centre and does not estimate pure error.",
+  "reference_implementation": "tools/design_reference.py",
+  "failure_isolation_file": "failure_isolation.json"
+}

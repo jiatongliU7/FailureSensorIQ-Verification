@@ -1,0 +1,6 @@
+{
+  "source": "v8/step3/closeout_20261108/PATH_MAP80.json",
+  "sha256": "c5c8f61a180d5837a5a642bca784c308f6790a1ae06fec7f3597691d5b1978a4",
+  "time_override": "protocol/V8-S1-v1.4-TIME/TIME_CELLS.json",
+  "no_original_protocol_changed": true
+}

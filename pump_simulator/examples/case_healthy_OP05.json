@@ -1,0 +1,11 @@
+{
+  "schema_version": "3.0",
+  "operation": "case",
+  "run_id": "steady_healthy_OP05",
+  "fault_type": "healthy",
+  "severity": 0,
+  "variant": "primary",
+  "op": 5,
+  "ambient_C": 25,
+  "scenario_id": "NOM"
+}

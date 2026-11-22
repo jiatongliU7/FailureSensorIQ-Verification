@@ -1,0 +1,41 @@
+{
+  "schedule": "R2",
+  "source_mat_sha256": "3b40e5300fca7dc2559a584099e6fa3d6b8d69509546599ec8870d0eaa2b02ff",
+  "total_resistances_s2_m5": [
+    100000,
+    130000,
+    225000
+  ],
+  "static_head_m": 8,
+  "settings_rad_s": [
+    240,
+    270,
+    300
+  ],
+  "method": "令u=Q/r（m³/h），r=ω/ωref。在各直线段求 Href(u)=8/r²+K(u/3600)² 的唯一正交点；另以原扬程等式的Brent求根独立复核。",
+  "slip_envelope": "参考曲线严格下降，管网扬程随u严格上升；8/r²随滑差增加而增加，故u的极值在0%和5%两端。2.5%仅作设计中心点。",
+  "read_error_envelope": "对下降曲线，取 Href(u+0.2)−0.2 及 Href(u−0.2)+0.2 作为扬程上下包络。u限制在30.2–71.8 m³/h。将两端u分别除以70.7与54.8，传播效率峰位置读图预算。",
+  "BEP_nominal_m3_h": 61.5,
+  "BEP_reading_interval_m3_h": [
+    54.80000000000002,
+    70.7
+  ],
+  "pump_curve_reference_domain_m3_h": [
+    30,
+    72
+  ],
+  "guarded_domain_m3_h": [
+    30.2,
+    71.8
+  ],
+  "research_ratio_domain": [
+    0.7,
+    1.2
+  ],
+  "retired_ids": [
+    "Rev1/OP04",
+    "Rev1/OP07"
+  ],
+  "cache_rule": "全套采用R2编号和新K总值。Rev1/OP04与Rev1/OP07作废；旧网格的运行键不可复用于R2。",
+  "screen_scope": "健康、稳态、忽略端面极小分流；按候选相似律桌面求交。实际滑差、故障工作点与载荷由未来耦合运行取得。"
+}

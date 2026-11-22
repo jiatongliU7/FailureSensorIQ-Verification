@@ -1,0 +1,25 @@
+{
+  "threshold_name": "假设传感器等级下的可检测阈值",
+  "approval": "FROZEN",
+  "protocol_frozen": true,
+  "classification": "用途检测与关系真伪分别判断；本阶段36条均为INCONCLUSIVE，validated_aspects=[]。",
+  "feature_comparison": "预注册D=|g_fault−g_healthy|，同配置/工况/特征/测点。阈值中厂家误差按两次最坏相加，不用样本数平方根降低系统误差。3倍典型RMS/重复性为工程设计系数，无置信水平承诺。",
+  "interval": "在已登记域内，以数值误差、正常工况波动、模型/参数误差以及尚未计入T的安装/采集误差形成E的独立保守上界。D区间=[max(0,D−E),D+E]。重复的误差项只入账一次。若T依赖读数则同时传播T区间，D下界>T上界才考虑支持，D上界<T下界且有排除能力才考虑收窄反证；边界相交为INCONCLUSIVE。",
+  "qualification": "正常波动由同工况无故障复测或有依据的上下界取得，参数误差由独立预算给出。任一未知即INCONCLUSIVE。E_num_pair≤0.1×T下界（研究设计），分别核对积分步长、保存间隔、转换和近零绝对误差。实现/数值/物理/用途四层须各自通过。",
+  "oil_level_aux": "ifm LK1022的5 mm分度，在0.04 m²油池对应200 mL/格。另设完整通道±10 mm/次核准，加半格2.5 mm，两次差预算25 mm（1 L）。仅作油量辅助；264 mm探杆需侧液位腔/安装验证，液位不能识别双端外漏流率。",
+  "variants": "口环内部泄漏与端面外漏分报；角度/平行不对中按同一预定测点分报。CWRU登记限已登记的试验台频率字段。",
+  "scope_note": "仅仪表可检测性，未含运行波动",
+  "normal_operating_variability": {
+    "included_in_instrument_threshold": false,
+    "data_status": "NOT_ASSESSED",
+    "bound": null
+  },
+  "result_rule": "每次科学判定输出须同时保存仪表范围限定和运行波动预算状态。在独立波动上界缺失时维持INCONCLUSIVE。",
+  "four_error_items": [
+    "传感器精度",
+    "正常工况波动",
+    "模型参数误差",
+    "数值误差"
+  ],
+  "unquantified": "未计入；对应数值null，不能以零代替。未补齐适用误差界时INCONCLUSIVE。"
+}

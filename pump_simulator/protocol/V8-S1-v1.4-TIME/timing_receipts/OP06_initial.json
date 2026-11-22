@@ -1,0 +1,245 @@
+{
+  "initial": {
+    "state": [
+      266.95238777168106,
+      0.011787091780032788,
+      66.0626284417737,
+      59.656858404857,
+      25.033318812662976
+    ],
+    "reference_C": [
+      53.598971804834754,
+      49.137532203280529,
+      25.033306371870356
+    ],
+    "reference": {
+      "T_C": [
+        53.598971804834754,
+        49.137532203280529,
+        25.033306371870356
+      ],
+      "bearing_W": 46.016609838497,
+      "seal_W": 45.904441041771292,
+      "hydraulics": {
+        "H": 39.260494841956216,
+        "P": 6213.1706406755065,
+        "branch": "catalogue",
+        "qOverBEP": 0.78492264066958883,
+        "free_dQ": 0,
+        "dQ": 0,
+        "pin": 89650.3711167897,
+        "pout": 460381.02335083473,
+        "npsha": 9.4763204404829349,
+        "npshr_upper": 2.9409710081022422,
+        "npshr_lower": 1.936636863105226,
+        "npsh_margin": 6.5353494323806931,
+        "npsh_status": "PASS",
+        "radial_valid": true,
+        "signed_reaction": -165.10338721920891,
+        "axial": {
+          "valid": true,
+          "toward_suction_N": 452.8313211918923,
+          "beta_only_interval_N": [
+            396.22740604290567,
+            509.43523634087876
+          ],
+          "alternate_sleeve_N": 217.35903417210835
+        },
+        "water": 4530.6653300310654,
+        "r": 0.87903707760098226,
+        "u": 0.013409095111438809
+      },
+      "source": "S2-v1.4 no-preload, stationary healthy catalogue coordinate",
+      "param_source": "demo"
+    },
+    "hydraulics": {
+      "H": 39.260494841956216,
+      "P": 6213.1706406755065,
+      "branch": "catalogue",
+      "qOverBEP": 0.78492264066958883,
+      "free_dQ": -1.3069545445887344E-18,
+      "dQ": 0,
+      "pin": 89650.3711167897,
+      "pout": 460381.02335083473,
+      "npsha": 9.4763204404829313,
+      "npshr_upper": 2.9409710081022422,
+      "npshr_lower": 1.936636863105226,
+      "npsh_margin": 6.5353494323806895,
+      "npsh_status": "PASS",
+      "radial_valid": true,
+      "signed_reaction": -165.10338721920891,
+      "axial": {
+        "valid": true,
+        "toward_suction_N": 452.8313211918923,
+        "beta_only_interval_N": [
+          396.22740604290567,
+          509.43523634087876
+        ],
+        "alternate_sleeve_N": 217.35903417210835
+      },
+      "water": 4530.6653300310654,
+      "r": 0.87903707760098226,
+      "u": 0.013409095111438809,
+      "hydraulic_radial_N": -212.4867744384178,
+      "gravity_N": 117.72,
+      "Fr_N": [
+        165.10338721920891,
+        165.10338721920891
+      ],
+      "Fa_N": [
+        752.83132119189236,
+        300
+      ],
+      "radial_balance_N": -2.8421709430404007E-14,
+      "axial_balance_N": 5.6843418860808015E-14,
+      "Q_m3_s": 0.011787091780032788,
+      "fluid_temperature_C": 25,
+      "mass_residual_m3_s": 0,
+      "mass_scope": "same main-flow inlet/outlet; external seal drain is not a transient network port in this QS branch"
+    },
+    "bearing": {
+      "stations": [
+        {
+          "size": "6308",
+          "Fr_N": 165.10338721920891,
+          "Frmin_N": 200.65059704794851,
+          "rpm": 2549.2075250428488,
+          "nu_cSt": 24.707769475188449,
+          "nu1_cSt": 11.054859810462197,
+          "kappa": 2.2350142741570806,
+          "H_mm": 22.405099999999997,
+          "guards": {
+            "oil_table": true,
+            "speed": true,
+            "min_load": false,
+            "viscosity": true,
+            "kappa": true,
+            "oil_level_chart": true,
+            "axial": true
+          },
+          "failed": [],
+          "valid": true,
+          "rolling_sliding_seal_drag_Nm": [
+            0.11223389560181753,
+            0.033956939309519742,
+            0,
+            0.013996575363321842
+          ],
+          "resisting_torque_Nm": 0.1601874102746591,
+          "combined": {
+            "Fa_N": 752.83132119189236,
+            "Pdyn_N": 1552.1203197308866,
+            "Pstatic_N": 475.47769292747154,
+            "argument": 0.40778363231227505,
+            "dynamic_table_in_range": true,
+            "axial_limit_ok": true,
+            "alpha_deg": 10.717459527459594,
+            "Grr": 0.15828390449371113,
+            "Gsl": 679.00214690566645
+          },
+          "drag_component_W": 3.7364192138650503,
+          "below_SKF_min_load": true,
+          "radial_reference_satisfied": false,
+          "skf_reference_qualified": false,
+          "preload_verified": false,
+          "friction_multiplier": 1,
+          "warning": "below_SKF_min_load",
+          "below_SKF_kappa": false
+        },
+        {
+          "size": "6208",
+          "Fr_N": 165.10338721920891,
+          "Frmin_N": 142.47379672043681,
+          "rpm": 2549.2075250428488,
+          "nu_cSt": 24.707769475188449,
+          "nu1_cSt": 11.506262898151887,
+          "kappa": 2.1473322566927409,
+          "H_mm": 17.930100000000003,
+          "guards": {
+            "oil_table": true,
+            "speed": true,
+            "min_load": true,
+            "viscosity": true,
+            "kappa": true,
+            "oil_level_chart": true,
+            "axial": true
+          },
+          "failed": [],
+          "valid": true,
+          "rolling_sliding_seal_drag_Nm": [
+            0.068580102989496378,
+            0.0085179680926461467,
+            0,
+            0.010218286814911846
+          ],
+          "resisting_torque_Nm": 0.087316357897054359,
+          "combined": {
+            "Fa_N": 300,
+            "Pdyn_N": 756.08856310378519,
+            "Pstatic_N": 249.06203233152536,
+            "argument": 0.22105263157894736,
+            "dynamic_table_in_range": true,
+            "axial_limit_ok": true,
+            "alpha_deg": 9.0895701141662411,
+            "Grr": 0.096113325702644858,
+            "Gsl": 170.29168051890193
+          },
+          "drag_component_W": 2.7277960641766028,
+          "below_SKF_min_load": false,
+          "radial_reference_satisfied": true,
+          "skf_reference_qualified": true,
+          "preload_verified": false,
+          "friction_multiplier": 1,
+          "warning": "",
+          "below_SKF_kappa": false
+        }
+      ],
+      "valid": true,
+      "bearing_W": 66.07172189592751,
+      "torque_Nm": 0.24750376817171346
+    },
+    "seal": {
+      "flow_m3_s": 1.1845565726431372E-10,
+      "conductance_m3_sPa": 3.2990856457119043E-16,
+      "filmTorque_Nm": 0.17195736064969794,
+      "filmHeat_W": 45.904428020352974,
+      "restrictionDissipation_W": 4.2532217240733905E-5,
+      "waterViscosity_Pas": 0.00088905924950450081,
+      "radialReynolds": 0.0021162929011221123,
+      "gapRatio": 9.9999999999999978E-5
+    },
+    "hydraulic_loss_W": 1590.5842597641727,
+    "load_W": 6233.2257397115181,
+    "motor": {
+      "slip": 0.011287452697477555,
+      "current_A": 14.924158978514601,
+      "input_W": 6903.9603470297889,
+      "statorCu_W": 125.05055681706307,
+      "core_W": 414.30711090941287,
+      "rotorCu_W": 71.840151680875024,
+      "mechLoss_W": 59.536787911029428,
+      "Te_Nm": 23.572602515938186,
+      "netTorque_Nm": 23.349578521255097,
+      "loss_W": 670.73460731838043
+    },
+    "power_residual_W": -1.1186784831807017E-10,
+    "thermal_derivative_K_s": [
+      -8.659739592076221E-18,
+      8.3593263030600015E-18,
+      9.333917097269536E-15
+    ],
+    "heat": {
+      "bo": 64.057700369167,
+      "bf": 2.0140215267605504,
+      "of": 0,
+      "ba": 0,
+      "oa": 64.057700369166966,
+      "fa": 0.16659406331488213,
+      "advection": 1638.3361152478155,
+      "fluidCapacity": 16686.56
+    },
+    "quasistatic_approximation": true,
+    "preload_N": 300
+  },
+  "wall_s": 0.40757345833333336
+}

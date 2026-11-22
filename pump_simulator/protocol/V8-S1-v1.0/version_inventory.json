@@ -1,0 +1,145 @@
+[
+  {
+    "version": "V1",
+    "identity": "未找到带独立V1标识的发布配置；早期基础档案可追溯，但不能擅自认定版本号",
+    "modules": [
+      "M01"
+    ],
+    "evidence": [
+      "/Users/k.y/Desktop/泵/01_离心泵/01_baseline/code/centrifugal_pump_rhs.m"
+    ],
+    "status": "VERSION_ID_UNRESOLVED"
+  },
+  {
+    "version": "V2 / 早期扩展",
+    "identity": "V3回归明确称基础档案为v2_baseline；桌面另有NPSH扩展，二者均列出，不把文件夹顺序当版本号",
+    "modules": [
+      "M01",
+      "M02"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/provenance/v2_baseline/centrifugal_pump_rhs.m",
+      "/Users/k.y/Desktop/泵/01_离心泵/02_NPSH_cavitation/code/pump_npsh_rhs.m"
+    ],
+    "status": "LEGACY_CODE_PRESENT"
+  },
+  {
+    "version": "V3",
+    "identity": "7状态水力/有限增益比例驱动/三节点热/端面薄膜密封",
+    "modules": [
+      "M03",
+      "M04",
+      "M05",
+      "M06"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/code/p3_defaults.m"
+    ],
+    "status": "IMPLEMENTED_WITH_LIMITS"
+  },
+  {
+    "version": "V4",
+    "identity": "6状态自由滑行、理想止回阀、5%初速事件",
+    "modules": [
+      "M07"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/code/p4_defaults.m"
+    ],
+    "status": "IMPLEMENTED_WITH_LIMITS"
+  },
+  {
+    "version": "V5",
+    "identity": "4位移自由度等效转子/轴承座，冻结工况不平衡窗口",
+    "modules": [
+      "M08"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/code/p5_defaults.m"
+    ],
+    "status": "IMPLEMENTED_WITH_LIMITS"
+  },
+  {
+    "version": "V6",
+    "identity": "8位移自由度；五种独立机械路径、条件摩擦参考、可信度层",
+    "modules": [
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/code/p6_defaults.m"
+    ],
+    "status": "IMPLEMENTED_WITH_LIMITS"
+  },
+  {
+    "version": "V7",
+    "identity": "用户本轮补充目标规格：油量、油封、磨损产生、颗粒输运和浓度；仓库没有对应独立实现",
+    "modules": [
+      "P07",
+      "P08"
+    ],
+    "evidence": [],
+    "status": "SPECIFIED_NOT_IMPLEMENTED"
+  },
+  {
+    "version": "Kaggle",
+    "identity": "数据审计、事件探索及采样分辨率检查；0条真实故障关系验证",
+    "modules": [
+      "E01"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V4_Kaggle_Validation/results/validation_summary.json"
+    ],
+    "status": "EXPLORATORY_ONLY"
+  },
+  {
+    "version": "CWRU R1",
+    "identity": "130/97，原始频差未通过；无登记",
+    "modules": [
+      "E02"
+    ],
+    "evidence": [
+      "outputs/PumpSimulator_V6/results/cwru_external_20261031/protocol.json"
+    ],
+    "status": "FREQUENCY_FAILED"
+  },
+  {
+    "version": "CWRU R2",
+    "identity": "131/132/133与98/99/100；A inconclusive；B仅参考",
+    "modules": [
+      "E02"
+    ],
+    "evidence": [
+      "outputs/CWRU_Round2_20261105/analysis_completion.json"
+    ],
+    "status": "INCONCLUSIVE"
+  },
+  {
+    "version": "CWRU R3 initial",
+    "identity": "估速合成自检失败后停止，没有读取新缺陷数据",
+    "modules": [
+      "E02"
+    ],
+    "evidence": [
+      "outputs/CWRU_Round3_20261105/protocol.json"
+    ],
+    "status": "QUALIFICATION_FAILED"
+  },
+  {
+    "version": "CWRU R3 revision1",
+    "identity": "一次修订后资格通过；OR021@6 235/236/237的9条仿真峰频限定登记",
+    "modules": [
+      "E02"
+    ],
+    "evidence": [
+      "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+      "outputs/CWRU_Round3_Revision1_20261105/experiment_audit.json"
+    ],
+    "status": "SCOPED_FREQUENCY_EVIDENCE_ONLY"
+  }
+]

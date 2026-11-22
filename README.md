@@ -100,7 +100,15 @@ Each target output is either a **direct** virtual measurement, a quantity **deri
 
 After screening many candidate asset models, we focus simulation effort on **pumps** (simple workflow testbed) and **power transformers** (condition monitoring relevance). Transformer thermal/electrical cases are in progress; their code and device-validated numbers are not published in this Git tree yet. Reported transformer temperature deltas from internal runs still need real-data checks.
 
-#### Recorded MATLAB pump re-run (2026-10-30)
+#### Current V8 runtime
+
+The accepted runtime is in [`pump_simulator/`](pump_simulator/), with a MATLAB quickstart and a versioned JSON `case` interface. `case` balances speed, flow, temperature, viscosity and friction at joint steady state, then returns actual formal-window vibration/displacement waveforms; it does not fabricate a slow-variable time series or run the historical 1800 s pilot. Ten output classes carry trust metadata, and unavailable outputs remain null.
+
+Parameters remain `demo` and `realPumpValidated=false`. Step 5 PB/OA screening and sensor-relation verdicts have not run. Oil leakage/debris and housing Z acceleration remain unmodeled; the Z cross-sensitivity bound is only a design assumption. Existing CWRU evidence stays within its registered bearing-rig frequency scope.
+
+See the [runtime README](pump_simulator/README.md) and [case acceptance report](pump_simulator/CASE_ACCEPTANCE.md). The package preserves the audited delivery snapshot byte for byte, including its pre-publication status note and three frozen protocol directories; this PR publishes that snapshot.
+
+#### Historical MATLAB pump re-run (2026-10-30)
 
 - MATLAB R2026b (`26.2.0.3386108`), macOS ARM, base `ode45`, **1800 s** per case.
 - Explicit log disclaimer: *“Model coefficients are illustrative; no measured-device validation. Inputs include prescribed fault parameters, not agent observations.”*
@@ -112,7 +120,7 @@ After screening many candidate asset models, we focus simulation effort on **pum
 
 Under those illustrative settings, examples include impeller loss cutting final flow by about **16%**, a healthy **10%** speed-command reduction cutting flow by about **13%**, and severe NPSH deficit producing cavitation head loss on the order of **19%**. Operating conditions matter: the same relation can look different when speed or suction pressure changes.
 
-Pump MATLAB sources and result archives are **not** checked into `main` yet. Reproduction uses our team MATLAB project together with the pump simulator requirements (outputs, modules, acceptance checklist).
+The figures above describe the historical 2026-10-30 pilot, not the current V8 runtime. The compact current runtime is in `pump_simulator/`; historical result archives and raw external datasets are not included.
 
 ---
 
@@ -121,6 +129,7 @@ Pump MATLAB sources and result archives are **not** checked into `main` yet. Rep
 ```text
 FailureSensorIQ-Verification/
 ├── README.md                 ← this file
+├── pump_simulator/           ← accepted V8 runtime, examples, tests and frozen protocols
 └── literature_agent/         ← literature verification prototype
     ├── literature_agent/     ← Python package
     ├── examples/             ← configs, demo corpus, sample claims
@@ -189,14 +198,14 @@ Download SciFact data separately (not in Git): [`literature_agent/docs/SCIFACT_P
 
 ### Pump simulation
 
-There is no pump MATLAB tree on `main` to install via pip yet. Practical workflow:
+In MATLAB, from this repository root:
 
-1. Follow the pump simulator requirements (8 faults × 10 outputs, module split, acceptance checklist).
-2. Re-run the team MATLAB centrifugal-pump project (MATLAB R2026b or the version in the console log).
-3. Treat “validation passed” in that log as **solver / archive checks**, not measured-device validation.
-4. When bridging from the literature agent, map retrieved evidence into the simulator’s top-level config without silently filling missing coefficients.
+```matlab
+cd('pump_simulator');
+r = quickstart();
+```
 
----
+Validated on macOS with MATLAB R2026b. The quickstart runs healthy OP06 quasistatic coast-down and numerical checks in about 7.5 s on the acceptance machine; it needs no Python or Simulink. A full `operation="case"` additionally uses an existing NumPy/SciPy Python environment and took approximately 990 s for healthy OP05 and 1053 s for unbalance L1 OP05. Follow the [runtime README](pump_simulator/README.md) for exact requests and prerequisites. This is numerical/software acceptance, not real-pump or vibration-amplitude validation. The JSON entry point is available; a pump MCP server and automatic literature-to-MATLAB coupling are not implemented.
 
 ## Data and artifacts
 
@@ -207,8 +216,9 @@ There is no pump MATLAB tree on `main` to install via pip yet. Practical workflo
 | SciFact `corpus.jsonl` / claims | No | Download from AllenAI release |
 | FailureSensorIQ industrial gold set | No | Human-curated evaluation still required for industrial claims |
 | Model API keys / `.venv` / local `runs/` | No | Keep private; gitignored |
-| Pump MATLAB project + result archives | Not on `main` | 2026-10-30 console re-run: 5 baseline + 7 NPSH cases; illustrative coefficients |
-| Pump simulator requirements / meeting notes | Kept with project materials | Define scope and literature→simulator interface |
+| V8 pump runtime, tests, example summaries and frozen protocols | Yes, `pump_simulator/` | Accepted compact snapshot; raw datasets and large trajectories excluded |
+| Historical pump result archives | No | Historical 2026-10-30 pilot is described above |
+| Pump simulator requirements / meeting notes | Requirements retained in frozen V8-S1-v1.0; meeting notes external | Define scope and literature→simulator interface |
 
 ---
 
@@ -221,7 +231,7 @@ There is no pump MATLAB tree on `main` to install via pip yet. Practical workflo
 - FailureSensorIQ dataset / software: [IBM/FailureSensorIQ](https://github.com/IBM/FailureSensorIQ)
 - Hugging Face dataset card: [ibm-research/FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)
 
-Shared planning docs, pump requirements, and MATLAB logs are maintained with the project materials outside this Git tree unless we later check them in.
+The compact V8 package includes the frozen requirements and final acceptance reports. Shared planning notes, historical logs and large result archives remain outside this Git tree.
 
 ---
 

@@ -1,0 +1,246 @@
+{
+  "manufacturer": "EBARA Pumps Europe",
+  "model": "3D 50-200/11",
+  "source_url": "https://www.ebara.co.th/wp-content/uploads/2019/06/Model-3D-SERIES_2-poles.pdf",
+  "pdf_page_one_based": 17,
+  "printed_page": 214,
+  "chart_revision": "G",
+  "impeller_diameter_mm": 200,
+  "reference_speed_rpm": 2900,
+  "catalogue_pdf_sha256": "27b9c1c9919105d73445d3e65afbe5eba6be7cd6acd3ddd692104b3feca3f452",
+  "curve_sha256": "16e7156041f52f902ae5b3dad114f50ca302439fe32fb407e87bf4bb1c4fec5b",
+  "digitization": "独立读取 H、P₂、η 三条标注200/11的曲线，P₂为泵轴总输入功率。流量每25 L/min采一行。",
+  "points": 29,
+  "water_density_for_check_kg_m3": 1000,
+  "common_Q_range_m3_h": [
+    30.0,
+    72.0
+  ],
+  "interpolation": "分段线性，拒绝外推，只用共同实线范围",
+  "read_allowance": {
+    "Q_m3_h": 0.2,
+    "H_m": 0.2,
+    "P2_kW": 0.1,
+    "eta_percentage_points": 0.3,
+    "basis": "原图读线宽、相交及网格的保守人工预算，非ISO 9906产品公差或统计置信区间"
+  },
+  "peak_eta_percent": 75.0,
+  "flat_top_Q_m3_h": [
+    60.0,
+    63.0
+  ],
+  "nominal_Q_BEP_m3_h": 61.5,
+  "possible_Q_BEP_m3_h": [
+    54.80000000000002,
+    70.7
+  ],
+  "peak_rule": "按0.1个百分点读取的最高节点平台取中心。可能峰区按独立±0.3个百分点和±0.2 m³/h读图预算，再用分段线性包络。",
+  "max_energy_mismatch_pp": 0.3562999999999903,
+  "closure_all_intervals_overlap": true,
+  "closure": [
+    {
+      "q_m3_h": 30.0,
+      "eta_read_pct": 63.5,
+      "eta_from_H_P_pct": 63.5234681372549,
+      "difference_percentage_points": 0.023468137254901933,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 31.500000000000004,
+      "eta_read_pct": 64.8,
+      "eta_from_H_P_pct": 64.4437,
+      "difference_percentage_points": -0.3562999999999903,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 33.0,
+      "eta_read_pct": 65.9,
+      "eta_from_H_P_pct": 65.62761452792553,
+      "difference_percentage_points": -0.2723854720744754,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 34.5,
+      "eta_read_pct": 66.9,
+      "eta_from_H_P_pct": 66.72730315344603,
+      "difference_percentage_points": -0.17269684655397555,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 36.0,
+      "eta_read_pct": 67.8,
+      "eta_from_H_P_pct": 67.66214675984752,
+      "difference_percentage_points": -0.1378532401524808,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 37.5,
+      "eta_read_pct": 68.7,
+      "eta_from_H_P_pct": 68.56818635844749,
+      "difference_percentage_points": -0.13181364155251174,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 39.0,
+      "eta_read_pct": 69.5,
+      "eta_from_H_P_pct": 69.39891203703705,
+      "difference_percentage_points": -0.10108796296294997,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 40.5,
+      "eta_read_pct": 70.3,
+      "eta_from_H_P_pct": 70.15865321856286,
+      "difference_percentage_points": -0.14134678143713586,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 42.0,
+      "eta_read_pct": 70.9,
+      "eta_from_H_P_pct": 70.68529083626417,
+      "difference_percentage_points": -0.21470916373583293,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 43.5,
+      "eta_read_pct": 71.5,
+      "eta_from_H_P_pct": 71.34422707612458,
+      "difference_percentage_points": -0.15577292387541775,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 45.0,
+      "eta_read_pct": 72.1,
+      "eta_from_H_P_pct": 71.91173131370329,
+      "difference_percentage_points": -0.18826868629670912,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 46.5,
+      "eta_read_pct": 72.6,
+      "eta_from_H_P_pct": 72.36226565979956,
+      "difference_percentage_points": -0.23773434020043283,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 48.0,
+      "eta_read_pct": 73.0,
+      "eta_from_H_P_pct": 72.97638669590644,
+      "difference_percentage_points": -0.02361330409355844,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 49.5,
+      "eta_read_pct": 73.4,
+      "eta_from_H_P_pct": 73.31184951456311,
+      "difference_percentage_points": -0.08815048543689841,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 51.0,
+      "eta_read_pct": 73.6,
+      "eta_from_H_P_pct": 73.5152102774832,
+      "difference_percentage_points": -0.0847897225167884,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 52.5,
+      "eta_read_pct": 73.9,
+      "eta_from_H_P_pct": 73.81830520072992,
+      "difference_percentage_points": -0.08169479927008183,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 54.0,
+      "eta_read_pct": 74.2,
+      "eta_from_H_P_pct": 74.07901079136691,
+      "difference_percentage_points": -0.12098920863309104,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 55.5,
+      "eta_read_pct": 74.5,
+      "eta_from_H_P_pct": 74.36626700895876,
+      "difference_percentage_points": -0.13373299104124214,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 57.00000000000001,
+      "eta_read_pct": 74.8,
+      "eta_from_H_P_pct": 74.59906523737881,
+      "difference_percentage_points": -0.2009347626211877,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 58.5,
+      "eta_read_pct": 74.9,
+      "eta_from_H_P_pct": 74.8619639494549,
+      "difference_percentage_points": -0.038036050545102285,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 60.0,
+      "eta_read_pct": 75.0,
+      "eta_from_H_P_pct": 75.00519977168949,
+      "difference_percentage_points": 0.005199771689490262,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 61.49999999999999,
+      "eta_read_pct": 75.0,
+      "eta_from_H_P_pct": 75.01597233639586,
+      "difference_percentage_points": 0.01597233639586193,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 63.00000000000001,
+      "eta_read_pct": 75.0,
+      "eta_from_H_P_pct": 74.90800704393506,
+      "difference_percentage_points": -0.09199295606494218,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 64.5,
+      "eta_read_pct": 74.9,
+      "eta_from_H_P_pct": 74.8515745366007,
+      "difference_percentage_points": -0.04842546339931175,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 66.0,
+      "eta_read_pct": 74.9,
+      "eta_from_H_P_pct": 74.59135643410853,
+      "difference_percentage_points": -0.30864356589147235,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 67.5,
+      "eta_read_pct": 74.6,
+      "eta_from_H_P_pct": 74.4980317679558,
+      "difference_percentage_points": -0.10196823204420014,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 69.0,
+      "eta_read_pct": 74.5,
+      "eta_from_H_P_pct": 74.32604821156774,
+      "difference_percentage_points": -0.17395178843226233,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 70.5,
+      "eta_read_pct": 74.4,
+      "eta_from_H_P_pct": 74.27900771814613,
+      "difference_percentage_points": -0.1209922818538729,
+      "read_intervals_overlap": true
+    },
+    {
+      "q_m3_h": 72.0,
+      "eta_read_pct": 74.3,
+      "eta_from_H_P_pct": 74.2553893884892,
+      "difference_percentage_points": -0.04461061151079093,
+      "read_intervals_overlap": true
+    }
+  ],
+  "interface": "单独导入研究参考表。旧p3_with_curve要求排除另算轴承/密封损耗的impeller_shaft_power_W，因此不得将P₂改名传入；未来需定义总轴功率边界或独立分解。η曲线用于BEP与能量交叉核对。"
+}

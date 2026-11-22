@@ -1,0 +1,705 @@
+{
+  "pump": {
+    "type": "单级端吸离心泵",
+    "casing": "单蜗壳",
+    "lubrication": "油浴",
+    "process_seal": "均匀端面开隙，工艺液侧",
+    "isolation": "水侧至油浴设对外泄放隔离腔"
+  },
+  "operating": {
+    "synchronous_settings": [
+      240,
+      270,
+      300
+    ],
+    "K_total": [
+      100000,
+      130000,
+      225000
+    ],
+    "static_head": 8,
+    "screen_slip_bounds": [
+      0,
+      0.05
+    ],
+    "scope": "R2 健康条件筛查",
+    "ambient_baseline": 25,
+    "inlet_fluid_baseline": 25,
+    "ambient_scan": [
+      15,
+      25,
+      35
+    ]
+  },
+  "modules": {
+    "hydraulic": {
+      "fluid": {
+        "rho_kg_m3": 998,
+        "cp_J_kgK": 4180,
+        "viscosityScale": 1
+      },
+      "network": {
+        "suctionPressure_Pa": 101325,
+        "dischargePressure_Pa": 101325,
+        "suctionElevation_m": 1,
+        "dischargeElevation_m": 9,
+        "equivalentInertanceLength_m": 80,
+        "area_m2": 0.003,
+        "g_m_s2": 9.81
+      },
+      "catalogue": {
+        "model": "EBARA 3D 50-200/11",
+        "diameter": 0.2,
+        "reference_speed": 2900,
+        "reference_BEP": 61.5,
+        "BEP_read_interval": [
+          54.8,
+          70.7
+        ],
+        "flow_domain": [
+          30,
+          72
+        ],
+        "curve_table": "pump_curve.mat#curve",
+        "power_boundary": "总泵轴输入P₂",
+        "flow_m3_s": [
+          0.008333333333333333,
+          0.00875,
+          0.009166666666666667,
+          0.009583333333333333,
+          0.01,
+          0.010416666666666666,
+          0.010833333333333334,
+          0.01125,
+          0.011666666666666667,
+          0.012083333333333333,
+          0.0125,
+          0.012916666666666667,
+          0.013333333333333334,
+          0.01375,
+          0.014166666666666666,
+          0.014583333333333334,
+          0.015,
+          0.015416666666666667,
+          0.015833333333333335,
+          0.01625,
+          0.016666666666666666,
+          0.017083333333333332,
+          0.0175,
+          0.017916666666666668,
+          0.018333333333333333,
+          0.01875,
+          0.019166666666666665,
+          0.019583333333333335,
+          0.02
+        ],
+        "head_m": [
+          55.5,
+          55.2,
+          54.9,
+          54.6,
+          54.3,
+          53.9,
+          53.5,
+          53.1,
+          52.7,
+          52.2,
+          51.8,
+          51.3,
+          50.9,
+          50.4,
+          49.9,
+          49.5,
+          49.0,
+          48.5,
+          47.9,
+          47.4,
+          46.9,
+          46.3,
+          45.7,
+          45.2,
+          44.6,
+          44.0,
+          43.3,
+          42.7,
+          42.1
+        ],
+        "pump_total_shaft_power_W": [
+          7140.0,
+          7350.0,
+          7520.0,
+          7690.0,
+          7870.0,
+          8029.999999999999,
+          8189.999999999999,
+          8350.0,
+          8530.0,
+          8670.0,
+          8830.0,
+          8980.0,
+          9120.0,
+          9270.0,
+          9430.0,
+          9590.0,
+          9730.0,
+          9860.0,
+          9970.0,
+          10090.0,
+          10220.0,
+          10340.0,
+          10470.0,
+          10610.0,
+          10750.0,
+          10860.0,
+          10950.0,
+          11040.0,
+          11120.0
+        ],
+        "efficiency_curve_fraction": [
+          0.635,
+          0.648,
+          0.659,
+          0.669,
+          0.6779999999999999,
+          0.687,
+          0.695,
+          0.703,
+          0.7090000000000001,
+          0.715,
+          0.721,
+          0.726,
+          0.73,
+          0.7340000000000001,
+          0.736,
+          0.7390000000000001,
+          0.742,
+          0.745,
+          0.748,
+          0.7490000000000001,
+          0.75,
+          0.75,
+          0.75,
+          0.7490000000000001,
+          0.7490000000000001,
+          0.746,
+          0.745,
+          0.7440000000000001,
+          0.743
+        ]
+      },
+      "drive": {
+        "pole_pairs": 1,
+        "base_frequency": 50,
+        "base_line_voltage": 400,
+        "stator_R": 0.8,
+        "rotor_R_referred": 0.6,
+        "stator_Xsigma": 0.8,
+        "rotor_Xsigma": 0.8,
+        "magnetizing_X": 25,
+        "inertia_total": 0.5,
+        "inertia_motor_and_coupling": 0.38,
+        "inertia_pump": 0.12
+      },
+      "radial_force": {
+        "exit_width": 0.02,
+        "K_coefficient": 0.36,
+        "research_q_domain": [
+          0.7,
+          1.2
+        ],
+        "angle_below_above_BEP": [
+          -1.5707963267948966,
+          1.5707963267948966
+        ]
+      },
+      "blade": {
+        "blade_count": 6,
+        "damaged_count": 1,
+        "radius": 0.1,
+        "width": 0.02,
+        "thickness": 0.003,
+        "material_density": 7800,
+        "damage_azimuth": 0,
+        "maximum_l_over_R": 0.04
+      },
+      "pressure_taps": {
+        "inlet_effective_area": null,
+        "outlet_effective_area": null,
+        "inlet_tap_elevation": null,
+        "outlet_tap_elevation": null
+      }
+    },
+    "thermal": {
+      "nodes": {
+        "bearingCapacity_J_K": 4000,
+        "oilCapacity_J_K": 3400,
+        "fluidVolume_m3": 0.004,
+        "G_bo_W_K": 10,
+        "G_bf_W_K": 2,
+        "G_ba_W_K": 8,
+        "G_of_W_K": 2,
+        "G_oa_W_K": 10,
+        "G_fa_W_K": 5
+      },
+      "oil_properties": {
+        "temperature_C": [
+          0,
+          40,
+          100
+        ],
+        "viscosity_cSt": [
+          580,
+          46,
+          6.9
+        ],
+        "referenceTemperature_C": 40,
+        "propertySource": "Shell Tellus S2 MX 46, 2016 TDS; property example only"
+      },
+      "fault_heat_fraction_bearing": null,
+      "fault_heat_fraction_oil": null,
+      "fault_heat_fraction_fluid": null
+    },
+    "seals": {
+      "face": {
+        "enabled": true,
+        "innerRadius_m": 0.02,
+        "outerRadius_m": 0.025,
+        "healthyGap_m": 5e-07,
+        "backPressure_Pa": 101325,
+        "filmFrictionEnabled": true,
+        "maximumRadialReynolds": 100,
+        "maximumGapRatio": 0.005
+      },
+      "ring": {
+        "healthy_radial_clearance": 0.00015,
+        "axial_length": 0.005,
+        "seal_diameter": 0.05,
+        "flow_coefficient": null
+      },
+      "oil_bath": {
+        "initial_volume": 0.002,
+        "oil_density": 850,
+        "oil_cp": 2000,
+        "cross_section": 0.04,
+        "initial_depth": 0.05,
+        "free_surface_initial": -0.0195199,
+        "volume_range": [
+          0.0015,
+          0.0025
+        ],
+        "lip_stations": [
+          -0.18,
+          0.18
+        ],
+        "shaft_diameter": 0.025,
+        "outside_pressure": [
+          101325,
+          101325
+        ],
+        "gas_pressure": 101325,
+        "splash_coefficient": 0.01,
+        "lip_tracking_tau": 0.001,
+        "interference": 2e-05,
+        "effective_channel_length": 0.0005,
+        "background_film": 1e-07,
+        "makeup_flow": 0,
+        "base_sampling_flow": 0,
+        "minimum_pickup_geom_volume": 0.0018412
+      }
+    },
+    "rotor": {
+      "structure": {
+        "rotorMass_kg": 12,
+        "housingMass_kg": 35,
+        "rotorTransverseInertia_kg_m2": 0.08,
+        "rotorPolarInertia_kg_m2": 0.12,
+        "housingTransverseInertia_kg_m2": 0.6,
+        "bearingStations_m": [
+          -0.15,
+          0.15
+        ],
+        "supportStations_m": [
+          -0.15,
+          0.15
+        ],
+        "bearingStiffnessTotal_N_m": [
+          [
+            1800000.0,
+            0
+          ],
+          [
+            0,
+            2200000.0
+          ]
+        ],
+        "bearingDampingTotal_Ns_m": [
+          [
+            180,
+            0
+          ],
+          [
+            0,
+            210
+          ]
+        ],
+        "supportStiffnessTotal_N_m": [
+          [
+            4000000.0,
+            0
+          ],
+          [
+            0,
+            5000000.0
+          ]
+        ],
+        "supportDampingTotal_Ns_m": [
+          [
+            550,
+            0
+          ],
+          [
+            0,
+            620
+          ]
+        ],
+        "displacementLimit_m": 0.001,
+        "tiltLimit_rad": 0.01,
+        "contactIndentationLimit_m": 0.0001,
+        "parameterSet": "illustrative_not_calibrated"
+      },
+      "bearing": {
+        "ballCount": 9,
+        "ballDiameter_m": 0.007940039999999999,
+        "pitchDiameter_m": 0.0390398,
+        "boreDiameter_m": 0.025001219999999998,
+        "contactAngle_rad": 0,
+        "diametralClearance_m": [
+          1e-05,
+          1e-05
+        ],
+        "hertz_N_m_1p5": 1000000000.0,
+        "compressionDamping_Ns_m_1p5": 40000,
+        "cagePhase_rad": [
+          0,
+          0.17
+        ],
+        "contactModel": "massless_ball_Hertz_compression_only_damper"
+      },
+      "coupling": {
+        "station_m": -0.2,
+        "parallelOffset_m": [
+          0,
+          0
+        ],
+        "angularOffset_rad": [
+          0,
+          0
+        ],
+        "rotatingStiffness": [
+          [
+            20000,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            50000,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            250
+          ]
+        ],
+        "damping": [
+          [
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0.1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0.1
+          ]
+        ],
+        "phase_rad": 0,
+        "model": "rotating_anisotropic_elastic_coupling_fixed_driver",
+        "enabled": true
+      },
+      "impeller": {
+        "station_m": 0,
+        "mass_kg": 3,
+        "geometricOffsetBody_m": [
+          0,
+          0
+        ],
+        "phase_rad": 0,
+        "fluidStiffness_N_m": [
+          [
+            20000,
+            0
+          ],
+          [
+            0,
+            20000
+          ]
+        ],
+        "fluidDamping_Ns_m": [
+          [
+            10,
+            0
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        "coefficientSource": "illustrative_requires_operating_point_identification",
+        "fluidInertiaImplemented": false,
+        "pressureHeadChangeImplemented": false,
+        "hydraulicEnabled": true,
+        "massCenterFraction": 0
+      },
+      "mount": {
+        "type": "support_stiffness_reduction",
+        "stiffnessReduction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "unbalance": {
+        "phase_rad": 0,
+        "station_m": 0,
+        "kg_m": 0
+      },
+      "damage": {
+        "type": "outer_race_local_depression",
+        "bearingIndex": 1,
+        "centerAngle_rad": -1.5707963267948966,
+        "depth_m": 0,
+        "profile": "raised_cosine_sagitta_limited",
+        "width_m": null
+      },
+      "wear": {
+        "type": "uniform_radial_clearance_growth",
+        "radialIncrease_m": [
+          0,
+          0
+        ]
+      },
+      "friction": {
+        "enabled": false,
+        "model": "EZO_normal_load_oil_reference",
+        "coefficient": 0.0013,
+        "dynamicRating_N": 14000,
+        "oilLubricated": true,
+        "axialLoad_N": 0,
+        "feedbackEnabled": false
+      },
+      "branch": "rolling_contact",
+      "sensor_station": -0.15
+    },
+    "particles": {
+      "initial_suspended_mass": 0,
+      "initial_concentration": 0,
+      "equivalent_diameter": 1e-05,
+      "density": 7800,
+      "active_filter_flow": 0,
+      "wear_coefficient": 1e-08,
+      "hardness": 7000000000.0,
+      "capture_fraction": 0.5,
+      "ferrous_fraction": null,
+      "sample_volume": 1.5e-06,
+      "sample_window": 300,
+      "sample_rate_if_enabled": 5e-09,
+      "slip_law": null,
+      "spall_growth_law": null
+    }
+  },
+  "simulation": {
+    "macro_stop": 1800,
+    "macro_analysis_window": [
+      1500,
+      1800
+    ],
+    "vibration_window": 5,
+    "vibration_sampling": 192000,
+    "vibration_max_step_candidate": 2.0833333333333334e-06,
+    "macro_solver": "ode15s",
+    "window_solver": "ode45",
+    "communication_step": null,
+    "quasi_steady_limit": null,
+    "coupled_abs_tolerance": null,
+    "healthy_initialization": "同工况健康稳态；故障t=0前预置",
+    "coast_endpoint_fraction": 0.05,
+    "coast_timeout": 600,
+    "coast_release_speed_each_pair": null,
+    "coast_release_temperatures_each_pair": null,
+    "seed_policy": "匹配并记录；噪声变体另报",
+    "noise_seed": null,
+    "legacy_domain_guards": {
+      "minSpeed_rad_s": 150,
+      "maxSpeed_rad_s": 360,
+      "minFlow_m3_s": 1e-05,
+      "maxBearing_C": 150,
+      "minTemperature_C": 5,
+      "maxOil_C": 95,
+      "maxFluid_C": 60,
+      "minVaporMargin_Pa": 500
+    },
+    "vibration_analysis": {
+      "orders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "maximumFrequency_Hz": 1500,
+      "minimumRevolutions": 20,
+      "maximumBinSpacing_Hz": 2,
+      "minimumDefectSamples": 8,
+      "minimumDefectIntegrationSteps": 20
+    },
+    "measurements": {
+      "catalogue": "measurement_profiles.json",
+      "envelope_carrier_band": [
+        2250,
+        3750
+      ],
+      "probe_station": -0.15,
+      "macro_sensor_profiles": [
+        "P",
+        "N",
+        "POWER",
+        "TEMP_BEARING",
+        "TEMP_FLUID",
+        "WATER",
+        "OIL",
+        "FE",
+        "TIME"
+      ],
+      "temperature": {
+        "class_A_intercept": 0.15,
+        "class_A_slope": 0.002,
+        "reader_error": 0.1,
+        "bearing_valid_open_interval": [
+          5,
+          150
+        ],
+        "fluid_valid_open_interval": [
+          5,
+          60
+        ]
+      }
+    }
+  },
+  "fault": {
+    "selected_fault": null,
+    "selected_variant": null,
+    "selected_level": null,
+    "levels": {
+      "bearing_damage": {
+        "primary": {
+          "L1": 0.0001778,
+          "L2": 0.0003556,
+          "L3": 0.0005334
+        }
+      },
+      "bearing_wear": {
+        "primary": {
+          "L1": 7.5e-06,
+          "L2": 1e-05,
+          "L3": 1.5e-05
+        }
+      },
+      "damaged_impeller": {
+        "primary": {
+          "L1": 0.001,
+          "L2": 0.002,
+          "L3": 0.004
+        }
+      },
+      "damaged_seals": {
+        "primary": {
+          "L1": 1.5e-06,
+          "L2": 3e-06,
+          "L3": 6e-06
+        },
+        "wear_ring": {
+          "L1": 0.0002,
+          "L2": 0.0003,
+          "L3": 0.00045
+        }
+      },
+      "eccentric_impeller": {
+        "primary": {
+          "L1": 1.5e-05,
+          "L2": 3.75e-05,
+          "L3": 7.5e-05
+        }
+      },
+      "misalignment": {
+        "primary": {
+          "L1": 7e-05,
+          "L2": 0.00014,
+          "L3": 0.00028
+        },
+        "angular_only": {
+          "L1": 0.0007,
+          "L2": 0.0014,
+          "L3": 0.0028
+        }
+      },
+      "mounting_fault": {
+        "primary": {
+          "L1": 0.25,
+          "L2": 0.5,
+          "L3": 0.75
+        }
+      },
+      "unbalance": {
+        "primary": {
+          "L1": 0.000248940283401668,
+          "L2": 0.0006322292911788394,
+          "L3": 0.0015805732279470985
+        },
+        "within_G6_3_control": {
+          "L1": 1e-05,
+          "L2": 2e-05,
+          "L3": 4e-05
+        }
+      }
+    }
+  }
+}

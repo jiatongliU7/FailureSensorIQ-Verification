@@ -1,0 +1,723 @@
+{
+  "P": {
+    "title": "两只法兰绝压变送器的差压",
+    "source_ids": [
+      "PRESS"
+    ],
+    "unit": "Pa",
+    "threshold_type": "FIXED",
+    "instrument_floor": 4500,
+    "value": 4500,
+    "formula": "T=4500 Pa",
+    "basis": "进口0–30 psia、出口0–100 psia。健康和故障各读两通道，2×0.0025×(30+100)×6894.757=4481.6 Pa，向上取整。",
+    "conditions": "同测高，分别校准整个通道达到该误差，覆盖零偏、温漂、采集误差。绝压或量程越界即不可判。泵扬程是总扬程，新测压截面须补速度头/高差。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 4500,
+        "unit": "Pa",
+        "formula": "T=4500 Pa",
+        "source_ids": [
+          "PRESS"
+        ],
+        "reason": "进口0–30 psia、出口0–100 psia。健康和故障各读两通道，2×0.0025×(30+100)×6894.757=4481.6 Pa，向上取整。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "TEMP": {
+    "title": "轴承热节点的四线 Pt100 A级",
+    "source_ids": [
+      "RTD"
+    ],
+    "unit": "K",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.52,
+    "value": null,
+    "formula": "T_inst = [0.50 + 0.004 × max(|T_h|, |T_f|)] K，温度以°C代入。",
+    "basis": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。",
+    "conditions": "须有双方评价窗内有效的实际测点温度。温度保护范围仍单独检查；0.52 K是从5°C下界得到的理论底限。缺少任一温度或温度越域则阈值返回null，保留INCONCLUSIVE。原热节点代表性和读出链校准条件继续适用。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "examples": [
+      {
+        "healthy_window_max_C": 45,
+        "fault_window_max_C": 50,
+        "threshold_K": 0.7
+      },
+      {
+        "healthy_window_max_C": 50,
+        "fault_window_max_C": 80,
+        "threshold_K": 0.8200000000000001
+      }
+    ],
+    "role": "温度类别的共同公式，测点实际使用两个独立子条目",
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "K",
+        "formula": "T_inst = [0.50 + 0.004 × max(|T_h|, |T_f|)] K，温度以°C代入。",
+        "source_ids": [
+          "RTD"
+        ],
+        "reason": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "N": {
+    "title": "实际泵轴的光学转速计",
+    "source_ids": [
+      "RPM"
+    ],
+    "unit": "rpm",
+    "threshold_type": "FIXED",
+    "instrument_floor": 3.4,
+    "value": 3.4,
+    "formula": "T=3.4 rpm",
+    "basis": "1000–3450 rpm 使用1 rpm分辨率。2×(0.0002×3450+1)=3.38 rpm，向上取整。",
+    "conditions": "同一反光标记，无遮挡/误计脉冲，两次测量均处于上述档位；低速滑行使用单独的事件协议。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 3.4,
+        "unit": "rpm",
+        "formula": "T=3.4 rpm",
+        "source_ids": [
+          "RPM"
+        ],
+        "reason": "1000–3450 rpm 使用1 rpm分辨率。2×(0.0002×3450+1)=3.38 rpm，向上取整。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "POWER": {
+    "title": "同一泵轴截面的转矩与转速",
+    "source_ids": [
+      "TORQUE",
+      "RPM"
+    ],
+    "unit": "W",
+    "threshold_type": "FIXED",
+    "instrument_floor": 108,
+    "value": 108,
+    "formula": "T=108 W",
+    "basis": "100 N·m档；完整转矩链单次≤0.10 N·m（设计验收值）。eω=(1+0.0002×3450)2π/60。两次最坏传播2×(360×0.1+100×eω+0.1×eω)=107.44 W，向上取整。",
+    "conditions": "1000–3450 rpm、|ω|≤360 rad/s、|τ|≤100 N·m。同步采样取τ(t)ω(t)的均值，温漂、扭转动态及转矩链认证需独立核准。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 108,
+        "unit": "W",
+        "formula": "T=108 W",
+        "source_ids": [
+          "TORQUE",
+          "RPM"
+        ],
+        "reason": "100 N·m档；完整转矩链单次≤0.10 N·m（设计验收值）。eω=(1+0.0002×3450)2π/60。两次最坏传播2×(360×0.1+100×eω+0.1×eω)=107.44 W，向上取整。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "WATER": {
+    "title": "工艺液体外泄收集称重",
+    "source_ids": [
+      "MASS"
+    ],
+    "unit": "mL/min",
+    "threshold_type": "FIXED",
+    "instrument_floor": 0.045,
+    "value": 0.045,
+    "formula": "T=0.045 mL/min",
+    "basis": "EX2202 每次称量设计预算0.02+0.005+3×0.01=0.055 g。5 min收集，一个杯子前后称重，健康和故障共4次。4×0.055/(0.998×5)=0.0441 mL/min。",
+    "conditions": "水密度0.998 g/mL为参考条件。空白蒸发/飞溅、密度与时间误差单列。容器、采集路径与空白须合格，低于检出限时以删失区间报告。口环内部回流单列。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 0.045,
+        "unit": "mL/min",
+        "formula": "T=0.045 mL/min",
+        "source_ids": [
+          "MASS"
+        ],
+        "reason": "EX2202 每次称量设计预算0.02+0.005+3×0.01=0.055 g。5 min收集，一个杯子前后称重，健康和故障共4次。4×0.055/(0.998×5)=0.0441 mL/min。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "OIL": {
+    "title": "两端唇封分别收集、报告外泄之和",
+    "source_ids": [
+      "MASS",
+      "LEVEL"
+    ],
+    "unit": "mL/min",
+    "threshold_type": "FIXED",
+    "instrument_floor": 0.104,
+    "value": 0.104,
+    "formula": "T=0.104 mL/min",
+    "basis": "每杯同上，5 min，两个独立杯，健康/故障共8次称量。8×0.055/(0.850×5)=0.1035 mL/min。",
+    "conditions": "仅计对外漏油，排除取样与补油。现场油密度须核对，两杯收集完整且分开称重。油位是辅助观测。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 0.104,
+        "unit": "mL/min",
+        "formula": "T=0.104 mL/min",
+        "source_ids": [
+          "MASS",
+          "LEVEL"
+        ],
+        "reason": "每杯同上，5 min，两个独立杯，健康/故障共8次称量。8×0.055/(0.850×5)=0.1035 mL/min。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "FE": {
+    "title": "代表性油池取样，铁磁性磨屑质量浓度",
+    "source_ids": [
+      "DEBRIS"
+    ],
+    "unit": "mg/L",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 5.1,
+    "value": null,
+    "formula": "T=5.10+0.09×(C_h+C_f) mg/L，其中C以mg/L计，代表铁磁性部分。",
+    "basis": "单样检出限3 mg/kg，ρ=0.850 kg/L，双样基准2×3×0.850=5.10 mg/L。按3倍典型3%重复性另计与读数相关的预算。这个检出规则需要实验空白与标样确认。",
+    "conditions": "总质量浓度仅在全为已验证铁磁性组分或已知组分比例时可以映射。低于LOD作区间删失，两样均删失不能证明无差。末300s等流量留取1.5 mL混合样，体积和颗粒账本扣除该取样；需验证混合、回收、代表性和密度。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "mg/L",
+        "formula": "T=5.10+0.09×(C_h+C_f) mg/L，其中C以mg/L计，代表铁磁性部分。",
+        "source_ids": [
+          "DEBRIS"
+        ],
+        "reason": "单样检出限3 mg/kg，ρ=0.850 kg/L，双样基准2×3×0.850=5.10 mg/L。按3倍典型3%重复性另计与读数相关的预算。这个检出规则需要实验空白与标样确认。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "DISP": {
+    "title": "座装电涡流位移探头，钢靶1 mm档",
+    "source_ids": [
+      "PROBE"
+    ],
+    "unit": "µm",
+    "threshold_type": "FIXED",
+    "instrument_floor": 10,
+    "value": 10,
+    "formula": "T=10 µm",
+    "basis": "每次预算2.5+3×0.5+0.5+0.25×1+0.25×1=5 µm，健康/故障两次共10 µm。包括线性、典型噪声、重复性和±1 K残余温差。",
+    "conditions": "0.1–1.1 mm有效间距，接近中量程。25 mm圆轴及实际材质须用匹配曲面靶现场标定，确认达到上述预算。另核对架体热漂、轴跳动、控制器/探头温差、相位、量程和安装空间。油温标签不能代替探头温度。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": 10,
+        "unit": "µm",
+        "formula": "T=10 µm",
+        "source_ids": [
+          "PROBE"
+        ],
+        "reason": "每次预算2.5+3×0.5+0.5+0.25×1+0.25×1=5 µm，健康/故障两次共10 µm。包括线性、典型噪声、重复性和±1 K残余温差。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "ACC_RMS": {
+    "title": "去均值加速度 RMS",
+    "source_ids": [
+      "ACC"
+    ],
+    "unit": "m/s²",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.009,
+    "value": null,
+    "formula": "T=0.009+1×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+    "basis": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。RMS映射增益≤1。",
+    "conditions": "实际安装噪声、校准和带限算子增益须核对；按仪表频响做共同校正，残余频响/相位不满足预算时扩大独立误差区间。±50g量程，0.5–10000Hz以外先滤除。未测Z向须给交叉灵敏度上界，无界则INCONCLUSIVE。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "m/s²",
+        "formula": "T=0.009+1×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+        "source_ids": [
+          "ACC"
+        ],
+        "reason": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。RMS映射增益≤1。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "ACC_ORD": {
+    "title": "1X/2X 同步拟合峰值",
+    "source_ids": [
+      "ACC"
+    ],
+    "unit": "m/s²",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.0128,
+    "value": null,
+    "formula": "T=0.0128+1.42×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+    "basis": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。恒速完整转数均匀相位拟合；峰值相对输入RMS的算子增益须实查≤1.42。",
+    "conditions": "实际安装噪声、校准和带限算子增益须核对；按仪表频响做共同校正，残余频响/相位不满足预算时扩大独立误差区间。±50g量程，0.5–10000Hz以外先滤除。未测Z向须给交叉灵敏度上界，无界则INCONCLUSIVE。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "m/s²",
+        "formula": "T=0.0128+1.42×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+        "source_ids": [
+          "ACC"
+        ],
+        "reason": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。恒速完整转数均匀相位拟合；峰值相对输入RMS的算子增益须实查≤1.42。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "ACC_ENV": {
+    "title": "BPFO三条包络谱峰幅",
+    "source_ids": [
+      "ACC"
+    ],
+    "unit": "m/s²",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.0312,
+    "value": null,
+    "formula": "T=0.0312+3.4641×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+    "basis": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。同一2250–3750 Hz单位增益带通，Hilbert模、周期Hann单边相干增益校正。点态模是1-Lipschitz，解析信号RMS因子≤√2，窗谱系数≤2√(3/2)，合计2√3。",
+    "conditions": "实际安装噪声、校准和带限算子增益须核对；按仪表频响做共同校正，残余频响/相位不满足预算时扩大独立误差区间。±50g量程，0.5–10000Hz以外先滤除。未测Z向须给交叉灵敏度上界，无界则INCONCLUSIVE。 三条频带预定以理论h·BPFO为中心，半宽max(5 Hz,3%×h·BPFO)，计算各带内最大绝对峰幅；三条均须达到各自阈值。频率证据单独处理。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "m/s²",
+        "formula": "T=0.0312+3.4641×(0.155×(R_h+R_f)+0.05×(Rperp_h+Rperp_f)) m/s²",
+        "source_ids": [
+          "ACC"
+        ],
+        "reason": "同一已校准352C33，带限0.5–10000 Hz。典型底噪取3×0.0015 m/s² RMS/次，另计通带/灵敏度复合偏差上界1.10×1.05−1=0.155和横向灵敏度。R为各次输入带内主轴RMS，Rperp为两个横向分量RMS之和。同一2250–3750 Hz单位增益带通，Hilbert模、周期Hann单边相干增益校正。点态模是1-Lipschitz，解析信号RMS因子≤√2，窗谱系数≤2√(3/2)，合计2√3。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "TIME": {
+    "title": "停机5%实际转速事件计时",
+    "source_ids": [
+      "ENC",
+      "CLOCK"
+    ],
+    "unit": "s",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.162002,
+    "value": null,
+    "formula": "T_inst = 0.162002 s + Σ_{i=h,f}[e(n5_i)+0.05 e(n0_i)]/m_i，最终单位 s。",
+    "basis": "编码器1024 P/R、单边沿，候选1 MHz数字时钟、100 ms计数窗、中心时刻每1 ms更新，0.586 rpm/计数。每次0.05s窗定位+0.001s更新+600s×50ppm+0.000001s断电标记。两次时间项合计0.162002 s。 e(n)为转速误差，m_i>0为事件带内减速度绝对值下界。每个比值的单位为 rpm/(rpm/s)=s，可以和0.162002 s相加。",
+    "conditions": "m_i是事件不确定带内独立确认的减速度绝对值下界(rpm/s)。单调首次穿越，需足够采样带宽、脉冲间距误差与边沿校准。斜率无界、重穿越或事件未到则INCONCLUSIVE。只用于相同实际释放条件的停机实验。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "units": {
+      "T_inst": "s",
+      "e(n)": "rpm",
+      "m_i": "rpm/s",
+      "n0_i": "rpm",
+      "n5_i": "rpm",
+      "0.05": "无量纲"
+    },
+    "speed_error": "e(n) = 0.5859375 rpm + (50×10⁻⁶) n，n以rpm计。",
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "s",
+        "formula": "T_inst = 0.162002 s + Σ_{i=h,f}[e(n5_i)+0.05 e(n0_i)]/m_i，最终单位 s。",
+        "source_ids": [
+          "ENC",
+          "CLOCK"
+        ],
+        "reason": "编码器1024 P/R、单边沿，候选1 MHz数字时钟、100 ms计数窗、中心时刻每1 ms更新，0.586 rpm/计数。每次0.05s窗定位+0.001s更新+600s×50ppm+0.000001s断电标记。两次时间项合计0.162002 s。 e(n)为转速误差，m_i>0为事件带内减速度绝对值下界。每个比值的单位为 rpm/(rpm/s)=s，可以和0.162002 s相加。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "ECHO": {
+    "title": "故障设定确认",
+    "threshold_type": "AUDIT_ONLY",
+    "value": null,
+    "instrument_floor": null,
+    "unit": null,
+    "formula": "仅核对注入尺寸、单位和输入来源。因果检测阈值不适用。",
+    "basis": "量具读数若直接等于注入量，只能确认设定。",
+    "source_ids": [],
+    "conditions": "禁用于支持、反证和可信覆盖。",
+    "frozen": true,
+    "status": "AUDIT_ONLY",
+    "label": "故障设定确认",
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "error_budget": {
+      "传感器精度": {
+        "status": "未计入",
+        "bound": null,
+        "unit": null,
+        "formula": "仅核对注入尺寸、单位和输入来源。因果检测阈值不适用。",
+        "source_ids": [],
+        "reason": "仅设定审计，无检测阈值。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "TEMP_BEARING": {
+    "title": "聚合轴承热节点，相应轴承测温点，须校验探头安装热阻",
+    "source_ids": [
+      "RTD"
+    ],
+    "unit": "K",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.52,
+    "value": null,
+    "formula": "T_inst,j = [0.50+0.004×max(max_t|T_h,j(t)|,max_t|T_f,j(t)|)] K，各窗温度按°C代入。",
+    "basis": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。",
+    "conditions": "该通道两窗均须满足 5<T_j<150 °C 并有有效实际读数，缺失或越域时本通道阈值及效应为null。独立四线A级Pt100及±0.10 K/次读出链预算是假设；完整安装误差另需核验。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "examples": [
+      {
+        "healthy_window_max_C": 40,
+        "fault_window_max_C": 50,
+        "threshold_K": 0.7
+      }
+    ],
+    "field": "truth.bearing_temperature_C",
+    "series_unit": "°C",
+    "role": "主判定",
+    "feature": "|mean(T_fault,j)−mean(T_healthy,j)|，各取[1500,1800] s，以K计。",
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "K",
+        "formula": "T_inst,j = [0.50+0.004×max(max_t|T_h,j(t)|,max_t|T_f,j(t)|)] K，各窗温度按°C代入。",
+        "source_ids": [
+          "RTD"
+        ],
+        "reason": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  },
+  "TEMP_FLUID": {
+    "title": "泵内输送液体充分混合热节点（候选测点为近出口液体；现场须验证代表性）",
+    "source_ids": [
+      "RTD"
+    ],
+    "unit": "K",
+    "threshold_type": "FORMULA",
+    "instrument_floor": 0.52,
+    "value": null,
+    "formula": "T_inst,j = [0.50+0.004×max(max_t|T_h,j(t)|,max_t|T_f,j(t)|)] K，各窗温度按°C代入。",
+    "basis": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。",
+    "conditions": "该通道两窗均须满足 5<T_j<60 °C 并有有效实际读数，缺失或越域时本通道阈值及效应为null。独立四线A级Pt100及±0.10 K/次读出链预算是假设；完整安装误差另需核验。",
+    "label": "假设传感器等级下的可检测阈值",
+    "status": "PROTOCOL_FROZEN_PURPOSE_NOT_VALIDATED",
+    "frozen": true,
+    "scope_note": "仅仪表可检测性，未含运行波动",
+    "includes_operating_variability": false,
+    "examples": [
+      {
+        "healthy_window_max_C": 25,
+        "fault_window_max_C": 35,
+        "threshold_K": 0.64
+      }
+    ],
+    "field": "truth.fluid_temperature_C",
+    "series_unit": "°C",
+    "role": "单列报告",
+    "feature": "|mean(T_fault,j)−mean(T_healthy,j)|，各取[1500,1800] s，以K计。",
+    "error_budget": {
+      "传感器精度": {
+        "status": "已计入（假设仪表等级）",
+        "bound": null,
+        "unit": "K",
+        "formula": "T_inst,j = [0.50+0.004×max(max_t|T_h,j(t)|,max_t|T_f,j(t)|)] K，各窗温度按°C代入。",
+        "source_ids": [
+          "RTD"
+        ],
+        "reason": "每次Pt100 A级元件允差为 ±(0.15+0.002|T|) °C，读出链另计 ±0.10 K。配对两次均按较高温度预算。T_h、T_f分别取健康、故障测点在评价窗内的最大绝对温度，形成窗口均值误差的保守上界。"
+      },
+      "正常工况波动": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "同工况的健康复测或独立上界尚缺。"
+      },
+      "模型参数误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "缺少该关系的参数误差传播。厂家曲线读图包络仅用于工况筛查。"
+      },
+      "数值误差": {
+        "status": "未计入",
+        "bound": null,
+        "reason": "新配置/特征的积分、保存、转换、通信或事件定位误差未量化。0.1×仪表阈值是冻结的数值准入条件，不能充当实测误差。"
+      }
+    }
+  }
+}

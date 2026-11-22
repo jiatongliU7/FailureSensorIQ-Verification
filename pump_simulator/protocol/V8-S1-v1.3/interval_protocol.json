@@ -1,0 +1,45 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "phase": "STEP5B_ONE_COMMON_SCENARIO_SET",
+  "union": "union complete top3 rankings from screening-ready classes only, deduplicate in original registry order; isolate failed classes per failure_isolation.json",
+  "currently_possible_m": [
+    3,
+    30
+  ],
+  "guard_m": "m>31 STOP_M_GT_31; m=0 NO_RANKED_CLASSES; a failed class does not stop other classes.",
+  "branch": [
+    {
+      "m_min": 3,
+      "m_max": 15,
+      "OA_rows": 16,
+      "with_nominal": 17
+    },
+    {
+      "m_min": 16,
+      "m_max": 31,
+      "OA_rows": 32,
+      "with_nominal": 33
+    }
+  ],
+  "design_files": [
+    "interval_OA16_template.json",
+    "interval_OA32_template.json"
+  ],
+  "other_parameters": "all 40-m unselected parameters at registered nominal values",
+  "conditions": "all nine R2 OP, 25C only, healthy + each of eight main faults L3",
+  "outputs": "one global measurement/analysis pack; each physical case exports all implemented observables; no per-output reruns",
+  "interval_formula": "r_lo=min over every OA row plus nominal; r_hi=max over every OA row plus nominal. Screening PB rows are not added.",
+  "validity": "all 17 or 33 row-pairs valid and numerically qualified for that output. Duplicate row IDs may alias exactly identical valid run hashes. Incomplete interval => INTERVAL_INCOMPLETE, no case vote; never use the valid subset extrema.",
+  "nominal_low_severity": "L1/L2, nine OP, 25C, nominal only: 144 faults; healthy nominal reused; descriptive only",
+  "nominal_ambient": "15/35C, nine OP, healthy + eight L3, nominal only: 162 cases; see environment_protocol.json",
+  "uncertainty_scope": "仅代表所选参数在该正交设计下的离散组合，可能低估不确定性；不是全参数空间包络或概率置信区间。",
+  "aliasing": "Resolution >=III: interactions may alias with main effects; unsampled corners/intermediate values can have more extreme responses. Unselected parameters can matter away from OP05.",
+  "reuse": "Only identical full physical/initial/solver/global analysis configuration hashes; stage and row IDs are provenance, not physics. Preserve every row-to-run alias. Never reuse only on a projected parameter subset.",
+  "m3_note": "Basis-first OA16 projected to m=3 has eight unique endpoint configurations repeated twice. Retain all 16 rows, reuse exact duplicate run hashes (9 unique configs including nominal). m>=4 gives all endpoint rows unique.",
+  "separate_coast": "TIME stays blocked under the accepted final coast attempt; no new coast runs in this budget.",
+  "separate_variants": "ring/angular remain separate NOT_RUN and do not substitute primary variants; not included in this budget",
+  "future_global": "Global sensitivity including surrogates is separate; cannot retroactively change this version verdicts.",
+  "failed_class_interval": "r_lo/r_hi=null and INCONCLUSIVE; later available raw data cannot recover that class in this version.",
+  "selection_lock": "includes isolated classes/reasons; immutable after A before B, repairs require new version"
+}

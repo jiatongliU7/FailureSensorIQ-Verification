@@ -1,0 +1,122 @@
+[
+  {
+    "name": "时间轴",
+    "field": "time_axes",
+    "unit": "s",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+      "field": "r.time_s / r.numerics.solverMesh_s / savedInterval_s",
+      "type": "已有代码/材料"
+    },
+    "gap": "每个活动模块保存本地时间、全局起点、父快照ID与时间基准。",
+    "record_required": true
+  },
+  {
+    "name": "分析窗口",
+    "field": "analysis_windows",
+    "unit": "s",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+      "field": "windowDuration_s / sampleCount / spectralBinSpacing_Hz",
+      "type": "已有代码/材料"
+    },
+    "gap": "每个特征绑定时间轴ID、起止、采样率、预热剔除和转换版本。",
+    "record_required": true
+  },
+  {
+    "name": "主通道流量",
+    "field": "main_flow",
+    "unit": "m³/s",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+      "field": "pump_flow_m3_s / delivery_flow_m3_s",
+      "type": "已有代码/材料"
+    },
+    "gap": "主通道明确取通过叶轮的流量，外送流量另列；机械快照引用父run与时间。",
+    "record_required": true
+  },
+  {
+    "name": "扬程",
+    "field": "head",
+    "unit": "m",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+      "field": "head_m",
+      "type": "已有代码/材料"
+    },
+    "gap": "实际工作点扬程；禁止用曲线样本或储罐静扬程代替时序。",
+    "record_required": true
+  },
+  {
+    "name": "物性",
+    "field": "properties",
+    "unit": "逐项SI",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+      "field": "fluid.rho_kg_m3 / water_viscosity_Pas / oil_viscosity_cSt / vapor_pressure_Pa",
+      "type": "已有代码/材料"
+    },
+    "gap": "常量与变温物性分列，含ρ、cp、μ/ν、参考温度、来源。cSt×10⁻⁶转换为m²/s。",
+    "record_required": true
+  },
+  {
+    "name": "环境温度",
+    "field": "ambient_temperature",
+    "unit": "°C",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+      "field": "u.ambient_C",
+      "type": "已有代码/材料"
+    },
+    "gap": "完整时序或常量与有效区间；入口液温单列。",
+    "record_required": true
+  },
+  {
+    "name": "控制设定",
+    "field": "control_settings",
+    "unit": "rad/s, Hz, V；K为s²/m⁵",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+      "field": "u.speed_rad_s / u.loadScale（仅旧比例驱动）",
+      "type": "已有代码/材料"
+    },
+    "gap": "同步设定、电源频率、V/f、管阻与切电时刻；实际轴速单列。",
+    "record_required": true
+  },
+  {
+    "name": "故障参数",
+    "field": "fault_parameters",
+    "unit": "逐项SI",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/p6_case.m",
+      "field": "c.damage / c.wear / c.coupling / c.mount / c.impeller / c.unbalance",
+      "type": "已有代码/材料"
+    },
+    "gap": "变体、档位、几何原值、注入时刻及配置哈希。",
+    "record_required": true
+  },
+  {
+    "name": "模型版本",
+    "field": "model_versions",
+    "unit": "标识",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+      "field": "candidate.version / r.config",
+      "type": "已有代码/材料"
+    },
+    "gap": "分别保存入口、模块、转换、证据范围及代码哈希。",
+    "record_required": true
+  },
+  {
+    "name": "求解设置",
+    "field": "solver_settings",
+    "unit": "s及状态单位",
+    "legacy": {
+      "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+      "field": "r.numerics.solver / solverMesh_s / maximumAcceptedStep_s / savedInterval_s",
+      "type": "已有代码/材料"
+    },
+    "gap": "各模块方法、绝/相对容差、最大步长、保存间隔、通信步长及单位分别存储。",
+    "record_required": true
+  }
+]

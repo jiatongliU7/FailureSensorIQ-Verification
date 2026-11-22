@@ -1,0 +1,21 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "temperatures_C": [
+    15,
+    35
+  ],
+  "scenario": "all nominal only",
+  "cases": 162,
+  "comparison": "at the same OP, same temperature observable and same threshold system; compare nominal environmental category with that OP 25C complete-interval category",
+  "nominal_category": "r_nom>1 or r_nom<1 only when numerical bounds stay on that side. Equality/crossing => uncertain. These are numerical error bounds, not parameter-sensitivity intervals.",
+  "veto": "If any matched valid OP has opposite reliable categories at 15C or 35C, final temperature cell becomes INCONCLUSIVE, reason 环境依赖. Preserve original 25C result.",
+  "missing": "For a required valid 25C OP, missing/invalid/numerically unresolved environmental observation keeps final temperature result INCONCLUSIVE with missing/uncertain reason, not false 环境依赖.",
+  "count_rule": "25C L3 cell vote uses nine OP only. The 18 nominal environmental pairs do not add robust votes or enlarge N_valid.",
+  "primary": "TEMP_BEARING remains the primary cell observation; TEMP_FLUID is a separate auxiliary table with its own environment check, not an alternative to select a verdict.",
+  "no_upgrade": "Never upgrade an INCONCLUSIVE, NO_MODELED_PATH or mechanism-proxy result; no sign reversal from DETECTABLE to NOT_DETECTABLE.",
+  "comparator": "Repeat same logic using original absolute thresholds and same scenarios/selection; do not re-screen.",
+  "scope": "15/35C nominal environmental check only; no parameter-robust claim at 15/35C.",
+  "required_validity": "healthy and fault both valid with identical condition and theta; no zero imputation",
+  "reference_implementation": "tools/design_reference.py:environment_veto"
+}

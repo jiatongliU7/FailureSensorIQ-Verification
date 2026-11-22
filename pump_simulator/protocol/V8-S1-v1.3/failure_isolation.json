@@ -1,0 +1,30 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "frozen_UTC": "2026-11-07T14:55:04.055175+00:00",
+  "causes": [
+    "missing_case",
+    "out_of_domain",
+    "solver_failed",
+    "numerically_unqualified",
+    "missing_or_invalid_ranking"
+  ],
+  "class_status": "SCREENING_NOT_READY",
+  "interval_values": {
+    "r_lo": null,
+    "r_hi": null
+  },
+  "interval_status": "INCONCLUSIVE",
+  "physical_result": "INCONCLUSIVE",
+  "scientific_verdict": "INCONCLUSIVE",
+  "class_rule": "Any required screening pair failure blocks that output class only. Preserve all missing run IDs and reasons; never average only successful screening cases.",
+  "continuation": "Form the union from complete top3 rankings of the other pre-registered eligible output classes. Do not truncate the union or add replacement classes.",
+  "known_blocked": "TIME/FE/OIL remain their previously registered no-path/not-ready classes. They are not zero-sensitivity classes.",
+  "results_scope": "Apply failure to the affected threshold-profile observations and related cells; TEMP_FLUID auxiliary failure does not replace or invalidate an independently qualified TEMP_BEARING primary result.",
+  "after_lock": "Once screening completes, seal included/isolated class lists, reasons, all ranks, union, m, OA columns and scenario hashes before B. Later repair requires a new version; cannot add scores, alter this design, or revise its other class verdicts.",
+  "later_available_data": "Even if shared runs happen to produce a usable failed-class output, no interval/verdict recovery in this frozen version.",
+  "all_failed": "If no class is RANKED: m=0, NO_RANKED_CLASSES, no interval design; do not automatically run B/ambient/L1L2. Save screening attempts and all INCONCLUSIVE causes.",
+  "m_guard": "m>31 still stops design generation; never truncate. A surviving class has exactly3 IDs so nonempty union has m>=3.",
+  "budget": "For any nonempty union, retain all8 faults+healthy in B and all declared ambient/L1L2 rows; no output-class multiplier or post-result removal of fault families.",
+  "execution_gate": "No screening now. Step3 must finish all required implementation checks before Step5; documented intentionally unimplemented paths remain INCONCLUSIVE and are not fabricated."
+}

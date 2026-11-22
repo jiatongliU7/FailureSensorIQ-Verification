@@ -1,0 +1,12 @@
+{
+  "version": "V8-S1-v1.4-TIME",
+  "at_UTC": "2026-11-08T17:45:54.643507+00:00",
+  "tests": 32,
+  "passed": 32,
+  "failed": 0,
+  "scope": "Protocol tests with synthetic ratios; no physical simulation or historical MATLAB regression rerun",
+  "physical_source_modified": false,
+  "simulation_executed": false,
+  "test_source": "v8/release_tools/test_time_registration.py",
+  "test_source_sha256": "41a77c77f71137d65be3b7209956a38356392dce25dd3440e64c2a0c497eb70c"
+}

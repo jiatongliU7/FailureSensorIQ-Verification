@@ -1,0 +1,367 @@
+{
+  "schema_id": "v8_research_record_REVIEW_REV3",
+  "approval_status": "FROZEN",
+  "existing_trust_schema_modified": false,
+  "execution": {
+    "execution_phase_enum": [
+      "NOT_RUN",
+      "RUNNING",
+      "FINISHED"
+    ],
+    "run_status_enum": [
+      "SUCCESS",
+      "SOLVER_FAILED",
+      "PARAMETER_OUT_OF_RANGE",
+      "STRUCTURE_NOT_APPLICABLE"
+    ],
+    "run_status_before_execution": null,
+    "reason_codes_required": true,
+    "legacy_mapping": {
+      "completed": "SUCCESS",
+      "solver_failed": "SOLVER_FAILED",
+      "invalid_config": "PARAMETER_OUT_OF_RANGE (保留原错误类型)",
+      "out_of_domain": "PARAMETER_OUT_OF_RANGE",
+      "timeout": "若求解数值成功，run_status=SUCCESS但completion_state=EVENT_NOT_REACHED、censored=true、事件值null；科学INCONCLUSIVE"
+    },
+    "not_a_verdict": "运行成功绝不直接设科学SUPPORTED；结构不适用不等于REFUTED"
+  },
+  "science": {
+    "verdict_enum": [
+      "SUPPORTED_WITHIN_DOMAIN",
+      "INCONCLUSIVE",
+      "REFUTED_WITHIN_DOMAIN"
+    ],
+    "mandatory_fields": [
+      "relation_id",
+      "narrow_claim_id",
+      "variant_id",
+      "domain_hash",
+      "threshold_protocol_sha256",
+      "reasons",
+      "four_layers",
+      "evidence_scope",
+      "threshold_scope_note",
+      "includes_operating_variability",
+      "operating_variability_status",
+      "operating_variability_bound",
+      "coverage_class",
+      "error_budget"
+    ],
+    "default": "INCONCLUSIVE",
+    "inconclusive_in_trusted_coverage": false,
+    "support_rule": "所有独立四层前提通过、无echo/代理污染、阈值冻结；观测效应下界超过T，仅支持声明域/用途。",
+    "refute_rule": "前提同上、具备排除最小效应能力；效应上界小于T仅反证收窄命题。缺失/无事件/无反馈/结构不适用不可反证。",
+    "boundary_rule": "误差区间与T相交时INCONCLUSIVE；不能靠数值差恰好非零宣称支持；多特征聚合规则预注册。",
+    "threshold_policy": "threshold_policy.json",
+    "input_dependent_length": "PA013/PA053受载响应单列，低于独立物理观测的证据等级。几何回传始终禁止作为证据。",
+    "threshold_scope_note": "仅仪表可检测性，未含运行波动",
+    "missing_variability_rule": "波动数据缺失，bound=null，INCONCLUSIVE；仪表检出门槛单独保留。",
+    "per_fault_conclusion_scope": {
+      "damaged impeller": "上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+      "unbalance": "级别取决于声明的轴速；只报告实际通过守卫的工况。合格内对照不算故障。"
+    }
+  },
+  "layers": {
+    "implementation": {
+      "status": "NOT_ASSESSED",
+      "reasons": [],
+      "evidence_refs": [],
+      "scope": null
+    },
+    "numerical": {
+      "status": "NOT_ASSESSED",
+      "reasons": [],
+      "evidence_refs": [],
+      "scope": null
+    },
+    "physical": {
+      "status": "NOT_ASSESSED",
+      "reasons": [],
+      "evidence_refs": [],
+      "scope": null
+    },
+    "purpose": {
+      "status": "NOT_ASSESSED",
+      "reasons": [],
+      "evidence_refs": [],
+      "scope": null
+    }
+  },
+  "numeric_error": {
+    "components": [
+      "integration_step_error",
+      "saved_interval_error",
+      "window_length_error",
+      "transformation_error",
+      "event_locator_error_if_applicable"
+    ],
+    "paired_bound": "E_num_pair=E_num_healthy+E_num_fault（保守相加，不默认独立抵消）",
+    "proposal_gate": "E_num_pair <= 0.1*T（10:1研究审计规则，已冻结，不是行业标准）；如T待定则不能通过",
+    "near_zero": "报告有单位绝对误差；物理尺度见每条observation.scale。不以eps、健康零值或任意max(1,abs(y))生成百分误差。",
+    "no_auto_inheritance": "历史收敛检查只覆盖原配置/字段/阶次；修改步长、保存率、窗口和分支需独立检查。"
+  },
+  "trust_passthrough": {
+    "source": "unchanged outputs.entries",
+    "required": [
+      "value",
+      "unit",
+      "path_implemented",
+      "in_valid_range",
+      "valid_range_reason",
+      "param_source",
+      "validated_aspects",
+      "evidence",
+      "value_kind",
+      "branch"
+    ],
+    "legacy_fields": "只保留兼容，不用于V8报告/判定；V3/V4未来外层适配不改旧值",
+    "input_echo": "永远不能支持关系；derived_from_input不授予独立外部验证",
+    "partial_applicability": "保存total/valid/invalid样本数、valid_fraction与原因分布；部分适用整窗均值null，条件均值显式命名"
+  },
+  "provenance_required": [
+    "full_resolved_config",
+    "physical_config_sha256",
+    "solver_config_sha256",
+    "source_code_sha256",
+    "initial_condition_protocol_sha256",
+    "actual_initial_state",
+    "input_schedule",
+    "raw_states",
+    "raw_solver_mesh",
+    "saved_time_grid",
+    "conversion_trace",
+    "analysis_config_sha256",
+    "noise_seed",
+    "runtime_log",
+    "source_and_output_units",
+    "catalogue_pdf_sha256",
+    "curve_csv_sha256",
+    "instrument_profile_id",
+    "T_formula_inputs_and_interval",
+    "audited_echo_fields_separate_from_measurement",
+    "public_auxiliary",
+    "per_output_trace"
+  ],
+  "healthy_reuse": {
+    "key_components": [
+      "fixed_physical_configuration",
+      "drive_and_control",
+      "hydraulic_boundaries",
+      "operating_schedule",
+      "hardware_branches",
+      "initial_condition_protocol",
+      "initial_state_or_equilibration_spec",
+      "sample_and_solver_settings",
+      "analysis_settings",
+      "noise_protocol_and_seed",
+      "code_and_conversion_hashes",
+      "schedule_revision",
+      "K_total_s2_m5",
+      "reference_curve_sha256",
+      "ambient_temperature_C",
+      "inlet_liquid_temperature_C",
+      "ambient_scan_design_id_if_applicable"
+    ],
+    "excluded_only": [
+      "run_name",
+      "explicit_fault_injection_value"
+    ],
+    "rules": "仅相同键可复用；不同原V6硬件不能混用；同初始化算法不冒充同数值初态；断电实验单独缓存。"
+  },
+  "sensitivity_and_uncertainty": {
+    "status": "INTERFACE_ONLY_NOT_EXECUTED",
+    "fields": [
+      "parameter_path",
+      "basis",
+      "nominal",
+      "range_or_distribution",
+      "sample_design",
+      "seed",
+      "dependent_constraints",
+      "response_features",
+      "configuration_hash"
+    ],
+    "candidate_parameters": [
+      "D2,B2,Q_BEP,K(q),phi(q)",
+      "motor equivalent circuit and inertia split",
+      "blade thickness,density,local hydraulic mapping",
+      "oil pool geometry,splash/wetting,lip dynamics",
+      "wear coefficient,hardness,capture fraction,slip model",
+      "particle size,settling/re-entrainment",
+      "all demo structural/contact/thermal coefficients"
+    ],
+    "warning": "用户要求的demo参数敏感性登记在此；按本阶段约束不执行，待模块补齐和第二步审批。"
+  },
+  "experiment_accounting": {
+    "primary_requested_total": 225,
+    "healthy": 9,
+    "fault": 216,
+    "definition": "225是主变体9健康+8×3×9故障场景数，不等于所有数值子调用或所有关系有效样本数。",
+    "primary_variants": {
+      "damaged seals": "face_opening",
+      "misalignment": "parallel_only"
+    },
+    "additional_prespecified_variants": [
+      "wear_ring",
+      "angular_only"
+    ],
+    "additional_count": "两个第二变体各3×9=27故障场景，共54，健康仅完全同配置才复用；不挤占/偷换主225、不择优。",
+    "coast": "独立实验组、初态/缓存/次数单报；不得把通电稳态与停机叫同一次运行。当前未授权执行任何一个。",
+    "unavailable_cases": "可生成明确的未运行/结构不适用记录，但不能把未运行占位计入完成225次或可信覆盖。",
+    "balance_controls": "历史10/20/40 g·mm 仅作可选审计对照，无预定运行数，不进入225或其他两个独立变体。",
+    "guard_screen": "同一 L3 工况两种数值分辨率；不计健康/故障配对、敏感性分析或覆盖。",
+    "ambient_scan": "设计上每个温度有 4×3×9=108 个故障场景及最多共享的9个同配置健康场景。25°C的记录仅在全部复用键匹配时来自225主基线。另两档若各自可复用9个健康运行，共需额外234个场景。各层数目以实际匹配、守卫和运行日志另报。"
+  },
+  "public_auxiliary": {
+    "required": [
+      "time_axes",
+      "analysis_windows",
+      "main_flow",
+      "head",
+      "properties",
+      "ambient_temperature",
+      "control_settings",
+      "fault_parameters",
+      "model_versions",
+      "solver_settings"
+    ],
+    "dictionary": [
+      {
+        "name": "时间轴",
+        "field": "time_axes",
+        "unit": "s",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+          "field": "r.time_s / r.numerics.solverMesh_s / savedInterval_s",
+          "type": "已有代码/材料"
+        },
+        "gap": "每个活动模块保存本地时间、全局起点、父快照ID与时间基准。",
+        "record_required": true
+      },
+      {
+        "name": "分析窗口",
+        "field": "analysis_windows",
+        "unit": "s",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+          "field": "windowDuration_s / sampleCount / spectralBinSpacing_Hz",
+          "type": "已有代码/材料"
+        },
+        "gap": "每个特征绑定时间轴ID、起止、采样率、预热剔除和转换版本。",
+        "record_required": true
+      },
+      {
+        "name": "主通道流量",
+        "field": "main_flow",
+        "unit": "m³/s",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+          "field": "pump_flow_m3_s / delivery_flow_m3_s",
+          "type": "已有代码/材料"
+        },
+        "gap": "主通道明确取通过叶轮的流量，外送流量另列；机械快照引用父run与时间。",
+        "record_required": true
+      },
+      {
+        "name": "扬程",
+        "field": "head",
+        "unit": "m",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+          "field": "head_m",
+          "type": "已有代码/材料"
+        },
+        "gap": "实际工作点扬程；禁止用曲线样本或储罐静扬程代替时序。",
+        "record_required": true
+      },
+      {
+        "name": "物性",
+        "field": "properties",
+        "unit": "逐项SI",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+          "field": "fluid.rho_kg_m3 / water_viscosity_Pas / oil_viscosity_cSt / vapor_pressure_Pa",
+          "type": "已有代码/材料"
+        },
+        "gap": "常量与变温物性分列，含ρ、cp、μ/ν、参考温度、来源。cSt×10⁻⁶转换为m²/s。",
+        "record_required": true
+      },
+      {
+        "name": "环境温度",
+        "field": "ambient_temperature",
+        "unit": "°C",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+          "field": "u.ambient_C",
+          "type": "已有代码/材料"
+        },
+        "gap": "完整时序或常量与有效区间；入口液温单列。",
+        "record_required": true
+      },
+      {
+        "name": "控制设定",
+        "field": "control_settings",
+        "unit": "rad/s, Hz, V；K为s²/m⁵",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+          "field": "u.speed_rad_s / u.loadScale（仅旧比例驱动）",
+          "type": "已有代码/材料"
+        },
+        "gap": "同步设定、电源频率、V/f、管阻与切电时刻；实际轴速单列。",
+        "record_required": true
+      },
+      {
+        "name": "故障参数",
+        "field": "fault_parameters",
+        "unit": "逐项SI",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/p6_case.m",
+          "field": "c.damage / c.wear / c.coupling / c.mount / c.impeller / c.unbalance",
+          "type": "已有代码/材料"
+        },
+        "gap": "变体、档位、几何原值、注入时刻及配置哈希。",
+        "record_required": true
+      },
+      {
+        "name": "模型版本",
+        "field": "model_versions",
+        "unit": "标识",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+          "field": "candidate.version / r.config",
+          "type": "已有代码/材料"
+        },
+        "gap": "分别保存入口、模块、转换、证据范围及代码哈希。",
+        "record_required": true
+      },
+      {
+        "name": "求解设置",
+        "field": "solver_settings",
+        "unit": "s及状态单位",
+        "legacy": {
+          "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+          "field": "r.numerics.solver / solverMesh_s / maximumAcceptedStep_s / savedInterval_s",
+          "type": "已有代码/材料"
+        },
+        "gap": "各模块方法、绝/相对容差、最大步长、保存间隔、通信步长及单位分别存储。",
+        "record_required": true
+      }
+    ],
+    "recording_rule": "成功实验逐项填写带单位、轴ID、来源和适用状态的对象；不可用项写null与原因，不能伪造0或空数组。未运行示例没有物理时序。",
+    "per_output_required": [
+      "quantity",
+      "unit",
+      "measurement_point",
+      "pair_ids",
+      "raw_quantity_refs",
+      "conversion_method",
+      "conversion_version",
+      "time_axis_id",
+      "window",
+      "domain",
+      "validity_and_reason"
+    ],
+    "instance_schema": "public_auxiliary_schema.json",
+    "axis_rules": "每轴唯一id、模块、单位s、全局起点、本地时间及父运行ID；时序长度须匹配引用轴，窗口须在该轴范围内。常量注明有效区间。"
+  }
+}

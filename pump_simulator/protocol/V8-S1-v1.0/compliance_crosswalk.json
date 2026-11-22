@@ -1,0 +1,3787 @@
+[
+  {
+    "id": "S1-01",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "我们希望建立一个统一入口的泵仿真器。它接收泵配置、运行工况、故障和模型参数，运行匹配的健康与\n故障实验，返回可以直接反映传感器表现的数据，或能够通过明确计算得到传感器表现的中间物理量。",
+    "status": "部分满足",
+    "gap": "旧分派可选单版本。接受共同配置并返回成对十类输出的一体入口尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      78,
+      171
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "统一入口从同一配置产生配对记录，十类输出各有测点、状态和来源。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S1-02",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "最终粒度是部件级故障和传感器级响应。可以采用简化物理模型，无须以整台泵的三维 CFD 或有限元作为\n起点；模型的精细程度要足以回答所选关系，并有对应用途的校验依据。",
+    "status": "部分满足",
+    "gap": "部件/测点已界定；大部分泵关系缺对应用途的独立校验。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+        "field": "scope / records / amplitude_validated / realPumpValidated",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      171,
+      254
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "逐个部件和用途提交可解释机制及独立参照，附未校验清单。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S1-03",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "本要求围绕 FailureSensorIQ 配套出题数据中的 pump：8 类故障、10 类 sensor、36 条正向去重关系。八\n类故障是叶轮损伤、密封损坏、叶轮偏心、轴承损伤、轴承磨损、安装故障、不平衡和不对中。这里的数\n量来自原始数据映射，不代表这些关系已被独立验证。[1]",
+    "status": "满足",
+    "gap": "8×10来源行逐格保留，36个正向ID与来源相同。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V4/docs/relations_all_80.csv",
+        "field": "claim_id / failure_mode / sensor / source_polarity",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/capability_matrix_80.json",
+        "field": "80格 / is_target / coverage",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      254,
+      396
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S1-04",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "具体实现应固定泵的子类型、部件结构和控制方式，例如某一类离心泵及其驱动、轴承、密封和润滑方\n式。该模型的结论限于相应结构和参数范围。油润滑相关输出只适用于具有相应油路的配置。",
+    "status": "部分满足",
+    "gap": "已固定拟用泵、驱动及油浴结构；V/f电机与V7油路尚未接入。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      396,
+      484
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      1,
+      2,
+      3
+    ],
+    "closure_deliverable": "接入滑差驱动、油浴轴承和密封结构，在配置中拒绝不相容的结构。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S1-05",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "完整目标是具备十类输出的直接计算或有依据的推导能力，并逐条记录关系覆盖。某个场景可以存在不适\n用项；某类机制尚未实现或关键参数缺失时，必须如实记录，不能以补齐十个数值的方式宣称全覆盖。",
+    "status": "部分满足",
+    "gap": "十类已逐条登记，油量和颗粒输运等计算路径缺失。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      484,
+      576
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "以十类输出逐项核对36条关系，列实测、推导、代理、缺口。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S1-06",
+    "section": 1,
+    "page": 1,
+    "context": "1 实现目标和范围",
+    "quote": "工\n况和严重度扫描增加的是实验次数，不增加独立 relation 的数量。",
+    "status": "满足",
+    "gap": "9工况、档位和第二变体独立于36个原关系。 另列3项历史平衡合格内对照，不增加36条关系。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/severity_review_24.json",
+        "field": "24主档；6个并列变体项；旧平衡域对照见separate_variants.json",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/balance_basis.json",
+        "field": "reference_rpm / levels / convention",
+        "type": "守卫诊断或定义，不登记关系证据"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      576,
+      614
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S2-01",
+    "section": 2,
+    "page": 1,
+    "context": "输出层次 可以交付什么 能用于什么判断",
+    "quote": "直接输出 模型在指定测点算出的压力、温度、振动\n等物理量，或相应诊断特征 模型和测量定义可信时，可评价该传感器的响应",
+    "status": "满足",
+    "gap": "表中明确局部直接输出范围；科学支持与交付层次分开。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "bearing_temperature_C / fluid_temperature_C / oil_temperature_C",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      645,
+      704
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S2-02",
+    "section": 2,
+    "page": 1,
+    "context": "输出层次 可以交付什么 能用于什么判断",
+    "quote": "可推导输出 完整的中间量、固定转换方法和必要参\n数，例如转矩与角速度\n完成转换后，可评价对应的传感器响应；保留推\n导过程",
+    "status": "满足",
+    "gap": "PA053保留相对位移、窗口均值和单位换算；未赋予外部幅值验证。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      704,
+      765
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S2-03",
+    "section": 2,
+    "page": 1,
+    "context": "输出层次 可以交付什么 能用于什么判断",
+    "quote": "机制代理 只有摩擦损耗、磨损量、激励力等，尚缺\n少到传感器的转换条件\n只能说明机制或变化潜力，尚不足以判定传感器\n关系得到支持",
+    "status": "满足",
+    "gap": "条件摩擦/接触原语单列，反馈缺口保留。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "适用掩码、转矩/功率参考",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      765,
+      829
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S2-04",
+    "section": 2,
+    "page": 1,
+    "context": "输出层次 可以交付什么 能用于什么判断",
+    "quote": "直接输出指模型中的虚拟测量，不要求生成电子传感器的原始电压。若要讨论实际可检测性，还需注明传\n感器精度、频带或噪声等测量条件。",
+    "status": "部分满足",
+    "gap": "等级、频带与噪声假设已列，实际安装误差/现场背景未核准。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "error_budget / scope_note / formula",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      829,
+      893
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "为每个测点记录仪表等级、带宽、背景与现场安装条件是否有数据。",
+    "external_validation_note": "仪表等级为工程假设，缺本机安装误差、现场波动或测量链独立标定。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S2-05",
+    "section": 2,
+    "page": 1,
+    "context": "输出层次 可以交付什么 能用于什么判断",
+    "quote": "允许替代输出，但必须能把转换过程写成公式、查表或经过验证的小模型。不能仅凭“某个量增加，所以传\n感器应该有变化”的自由推理补出传感器结论。输出若还停留在机制代理层，应明确说明缺少哪一步。",
+    "status": "部分满足",
+    "gap": "已定义转换和缺口。完整泵的转换、传感器适用域仍需独立核验。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      893,
+      986
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "对每项观测转换交付公式、依赖、版本及独立核对记录。",
+    "external_validation_note": "仪表等级为工程假设，缺本机安装误差、现场波动或测量链独立标定。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-01",
+    "section": 3,
+    "page": 2,
+    "context": "输出 1 Speed 转速",
+    "quote": " 理想输出：泵轴实际转速 n(t)，单位 rpm；需要稳态评价时，同时给稳态均值或指定窗口均值。",
+    "status": "部分满足",
+    "gap": "旧V3有实际转速，指定V/f下四条故障转速关系未覆盖。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      49,
+      99
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1,
+      2
+    ],
+    "closure_deliverable": "步骤1先输出自由响应的实际轴速，再逐故障接入阻矩，保留四条转速关系的各自覆盖。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-02",
+    "section": 3,
+    "page": 2,
+    "context": "输出 1 Speed 转速",
+    "quote": " 替代输出：轴角速度 ω(t)，单位 rad/s，按 n = 60ω / (2π) 换算。若只输出角位置 θ(t)，需有足够时间分\n辨率，再对时间求导。",
+    "status": "部分满足",
+    "gap": "旧版本可由ω换算rpm；新共同动力学未接入。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+        "field": "u.speed_rad_s / ambient_C / loadScale",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      99,
+      177
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "同一轴系的实际ω按60/(2π)转为rpm，与输入驱动频率分列。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-03",
+    "section": 3,
+    "page": 2,
+    "context": "输出 1 Speed 转速",
+    "quote": " 条件：必须是实际轴运动。转速指令不是实际转速；采用理想恒速驱动时，转速不变是控制假设的结\n果，不能据此否定所有转速相关关系。",
+    "status": "部分满足",
+    "gap": "旧V6为冻结输入；R2设定与actual分列，实际转速待求。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+        "field": "u.speed_rad_s / ambient_C / loadScale",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      177,
+      242
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "在同频率不同负荷的单元验收中验证稳定滑差、正向转矩及轴速响应。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-04",
+    "section": 3,
+    "page": 2,
+    "context": "输出 2 Pressure or vacuum 压力或真空",
+    "quote": " 理想输出：指定入口和出口测点的绝对压力 p_in(t)、p_out(t)，以及差压 Δp(t)，单位 Pa。绝对压力可\n以表达低于当地大气压的状态；表压需另注明参考大气压。",
+    "status": "部分满足",
+    "gap": "旧模型有两处绝压和差压；新水力底座测压适配缺失。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      272,
+      361
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "建立有边界条件的吸排法兰测点，输出两处绝压及其差。",
+    "external_validation_note": "缺法兰有效面积或标高，涉及测点的压力转换须等待几何依据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-05",
+    "section": 3,
+    "page": 2,
+    "context": "输出 2 Pressure or vacuum 压力或真空",
+    "quote": " 替代输出：泵总扬程 H(t)，单位 m，加上流体密度、两个测点的流速和高差，换算为差压。只有测点流\n速和高度相同，或对应修正足够小时，才可简化为 Δp ≈ ρgH。",
+    "status": "部分满足",
+    "gap": "旧等面积简化有效；新法兰速度项/高差需测点几何。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      361,
+      446
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "以厂家扬程及速度头、测点高程换算差压，缺实物尺寸时留空。",
+    "external_validation_note": "缺法兰有效面积或标高，涉及测点的压力转换须等待几何依据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-06",
+    "section": 3,
+    "page": 2,
+    "context": "输出 2 Pressure or vacuum 压力或真空",
+    "quote": " 条件：只有差压不能唯一确定入口、出口各自的绝对压力，还需要一个参考压力或边界条件。人为设置\n的储液罐压力应标为边界输入。",
+    "status": "部分满足",
+    "gap": "储罐绝压边界已定义，未来两法兰测量需确认位置及内径。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+        "field": "u.speed_rad_s / ambient_C / loadScale",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      446,
+      509
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "明确参考绝压和管路损失，区分储罐边界与法兰输出。",
+    "external_validation_note": "缺法兰有效面积或标高，涉及测点的压力转换须等待几何依据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-07",
+    "section": 3,
+    "page": 2,
+    "context": "输出 3 Power 功率",
+    "quote": " 理想输出：泵轴机械功率 P_shaft(t)，单位 W。若研究电功率，另列电输入功率 P_electric(t)，并明确\n驱动和电机模型。",
+    "status": "部分满足",
+    "gap": "健康厂家P₂与旧宏观机械轴功率可追溯；V8泵端截面及反馈待接入。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "shaft_power_W / impeller_shaft_power_W / hydraulic_power_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      523,
+      595
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "先明确健康P₂泵端截面，再用增量损耗及惯量分配核对轴功率账本。",
+    "external_validation_note": "厂家健康P₂曲线可作工作点参照，缺故障工况同截面的转矩功率实测。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-08",
+    "section": 3,
+    "page": 2,
+    "context": "输出 3 Power 功率",
+    "quote": " 替代输出：同一轴截面的转矩 τ(t)，单位 N·m，与角速度 ω(t)，按 P_shaft = τω 换算。稳态时，也可用\n流量 Q、扬程 H、密度 ρ 和有依据的泵效率 η，按 P_shaft = ρgQH / η 估算。",
+    "status": "部分满足",
+    "gap": "已有健康η-Q和P₂-Q；旧接口要求剔除另计损耗，不能直接传入总P₂。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "shaft_power_W / impeller_shaft_power_W / hydraulic_power_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_with_curve.m",
+        "field": "impeller_shaft_power_W；拒绝总轴P₂作为同名输入",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      595,
+      710
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "用同截面转矩乘实际轴速及健康P₂与水功率/效率交叉核对。",
+    "external_validation_note": "厂家健康P₂曲线可作工作点参照，缺故障工况同截面的转矩功率实测。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-09",
+    "section": 3,
+    "page": 2,
+    "context": "输出 3 Power 功率",
+    "quote": " 条件：液压功率、轴功率和电输入功率分别命名。由轴功率估算电功率，还需适用的电机或驱动效\n率/损耗模型。累计能量 kWh 不能直接替代瞬时功率。[2]",
+    "status": "部分满足",
+    "gap": "旧泵功率按边界命名；没有可用电输入功率/电机损耗桥接。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "shaft_power_W / impeller_shaft_power_W / hydraulic_power_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      710,
+      787
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "分别命名水力功率、泵轴功率及有路径的电输入功率；缺电机损耗依据时显式标缺口。",
+    "external_validation_note": "厂家健康P₂曲线可作工作点参照，缺故障工况同截面的转矩功率实测。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-10",
+    "section": 3,
+    "page": 2,
+    "context": "输出 4 Temperature 温度",
+    "quote": " 理想输出：轴承温度与输送液体温度时序，单位 °C，分别记录。关系若指向泵壳或其他部件，需增加\n对应测点。",
+    "status": "部分满足",
+    "gap": "轴承/液体时序及各自测点阈值已分列；缺共同配置的动态结果。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "bearing_temperature_C / fluid_temperature_C / oil_temperature_C",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "TEMP_BEARING / TEMP_FLUID",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      807,
+      862
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "输出两热节点的独立时序，按环境分层取各自阈值。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-11",
+    "section": 3,
+    "page": 2,
+    "context": "输出 4 Temperature 温度",
+    "quote": " 替代输出：进入相应部件的发热功率 P_heat(t)，单位 W，加上有效热容 C_th、散热热阻 R_th 或等价\n传热系数，以及环境/冷却温度。用集中参数热平衡计算温度，例如 C_th·dT/dt = P_heat − (T − \nT_amb)/R_th。",
+    "status": "部分满足",
+    "gap": "三节点热平衡已有；新增故障热源与分配缺失。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "bearing_temperature_C / fluid_temperature_C / oil_temperature_C",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      862,
+      994
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [],
+    "closure_deliverable": "将有依据的发热分配给具体热容和散热路径，报告热量闭合。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-12",
+    "section": 3,
+    "page": 2,
+    "context": "输出 4 Temperature 温度",
+    "quote": " 条件：上述示例适用于单个等温节点及对应散热假设；多条传热路径需相应扩展。摩擦总损耗进入哪个\n部件、占多少比例也要有依据。只有摩擦功率，没有散热与初始条件，只能报告发热潜力，不能补出可\n信温升。[3]",
+    "status": "部分满足",
+    "gap": "摩擦参考没有输运到相应热节点；不能据此生成温升证据。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "适用掩码、转矩/功率参考",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      994,
+      1096
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [],
+    "closure_deliverable": "核对轴承、油、液体的摩擦分热与对流边界，未标定份额留空。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-13",
+    "section": 3,
+    "page": 2,
+    "context": "输出 5 Vibration 振动",
+    "quote": " 理想输出：轴承座或明确测点的三方向加速度 a_x(t)、a_y(t)、a_z(t)，单位 m/s²，并给各方向 RMS、\n频谱及分析频带。针对具体关系，可预先选定转频阶次幅值、故障频带能量等特征。",
+    "status": "部分满足",
+    "gap": "XY有局部时序及特征，Z未实现，时序/RMS/频谱均不可用。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1114,
+      1215
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [],
+    "closure_deliverable": "X/Y核对座测点三种输出，Z须另有轴向自由度及激励；目前Z缺路径并保留空值。",
+    "external_validation_note": "既有结构支持径向X/Y，Z缺物理自由度和测点传递模型，状态、RMS及频谱均应置空。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-14",
+    "section": 3,
+    "page": 2,
+    "context": "输出 5 Vibration 振动",
+    "quote": " 替代输出一：同一测点的速度或位移时序，通过有足够带宽的求导得到加速度。若目标仅是某一诊断特\n征，可以直接输出经过验证的 RMS 或频带特征模型结果，无须生成全部高频波形。",
+    "status": "不适用",
+    "gap": "本路径直接用结构方程取得座加速度，未选择由测得的速度/位移微分或仅用经验特征替代。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1215,
+      1303
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S3-15",
+    "section": 3,
+    "page": 2,
+    "context": "输出 5 Vibration 振动",
+    "quote": " 替代输出二：故障激励力，加上质量、刚度、阻尼和从激励到测点的动态响应模型，计算振动。例如已\n知不平衡量和转速可算激励，但仍需结构响应才能得到测点振动。",
+    "status": "部分满足",
+    "gap": "对所列机械故障已有低阶XY结构响应；叶片缺损、均匀密封开隙尚缺激励。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_loads.m",
+        "field": "联轴器、叶轮径向力/力矩",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1303,
+      1381
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [],
+    "closure_deliverable": "按故障分别连接力、力矩或流体激励及座传递模型。均匀密封开隙缺直接振动路径。",
+    "external_validation_note": "缺本泵传递函数及幅值实测；CWRU登记仅限指定外圈试验台的频率结构。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-16",
+    "section": 3,
+    "page": 2,
+    "context": "输出 5 Vibration 振动",
+    "quote": " 条件：轴的位移与轴承座的振动不是同一测点，转换需传递模型。只输出激励力、直接规定振动幅值，\n或任意叠加正弦波，均不足以验证振动关系。采样率和仿真时长应满足所分析的频带与频率分辨率。[4]",
+    "status": "部分满足",
+    "gap": "旧结构区分轴与座及步长；新统一带宽、步长和窗口待资格检查。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json",
+        "field": "V3Checks / V4Checks / V5Checks / V6Checks / TrustChecks",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1381,
+      1476
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      3
+    ],
+    "closure_deliverable": "用同一窗口分别核对轴相对位移、座加速度、带宽及步长收敛。",
+    "external_validation_note": "缺本泵传递函数及幅值实测；CWRU登记仅限指定外圈试验台的频率结构。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-17",
+    "section": 3,
+    "page": 3,
+    "context": "输出 6 Fluid leakage 工艺流体泄漏",
+    "quote": " 理想输出：指定泄漏路径的泄漏流量 q_fluid_leak(t)，单位 mL/min，以及累计泄漏体积，单位 mL。注\n明这是外泄还是指定的内部泄漏。",
+    "status": "部分满足",
+    "gap": "端面外泄流率和累计体积已有；口环内部变体尚缺闭合。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      45,
+      123
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "接入端面外泄流量和积分，口环变体另列内部回流。",
+    "external_validation_note": "缺本泵端面泄漏和口环回流的独立特性数据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-18",
+    "section": 3,
+    "page": 3,
+    "context": "输出 6 Fluid leakage 工艺流体泄漏",
+    "quote": " 替代输出：等效泄漏面积或密封间隙，加上路径两端压差、流体性质和所选泄漏模型。单相不可压缩液\n体在适合的孔口工况下，可用 q = C_d·A·√(2|Δp|/ρ) 估计流量大小；狭缝或层流密封需采用对应关系。",
+    "status": "部分满足",
+    "gap": "薄膜模型使用膜隙、压差、黏度；口环需另一条内部泄漏方程。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      123,
+      229
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "以间隙、压差、黏度及几何核对各支路公式及流态守卫。",
+    "external_validation_note": "缺本泵端面泄漏和口环回流的独立特性数据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-19",
+    "section": 3,
+    "page": 3,
+    "context": "输出 6 Fluid leakage 工艺流体泄漏",
+    "quote": " 条件：面积/间隙本身不是泄漏量；流态、几何、压差和系数必须适用。主通道流量降低不等于测到了\n泄漏。[5]",
+    "status": "部分满足",
+    "gap": "已有工艺外泄独立流量及守恒，统一管网和变体未运行。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      229,
+      284
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      3
+    ],
+    "closure_deliverable": "配对报告外泄及守恒，单列口环回流的参数和无效样本。",
+    "external_validation_note": "缺本泵端面泄漏和口环回流的独立特性数据。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-20",
+    "section": 3,
+    "page": 3,
+    "context": "输出 7 Oil leakage 润滑油泄漏",
+    "quote": " 理想输出：指定油路或密封位置的润滑油泄漏流量及累计体积，单位同上。",
+    "status": "未满足",
+    "gap": "油浴双端油封已定义，未实现独立油漏流率/累计量。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      307,
+      343
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2
+    ],
+    "closure_deliverable": "由双端轴承箱油封分别计算油漏流量与累计量。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-21",
+    "section": 3,
+    "page": 3,
+    "context": "输出 7 Oil leakage 润滑油泄漏",
+    "quote": " 替代输出：油封间隙或泄漏通道几何、油路压差、油温及油液黏度，再通过适用的阻力/泄漏关系计\n算。",
+    "status": "未满足",
+    "gap": "唇封模型与油量状态为规格，尚无可执行的压差—黏度—泄漏闭合。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      343,
+      393
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "由唇口运动、两侧压差、油温和黏度求净油封外泄。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-22",
+    "section": 3,
+    "page": 3,
+    "context": "输出 7 Oil leakage 润滑油泄漏",
+    "quote": " 条件：模型必须具有相应油润滑结构。油量减少还可能来自补油、排油或其他过程，需区分；不能用油\n量下降无条件代替泄漏量。没有该油路时标为不适用。",
+    "status": "部分满足",
+    "gap": "配置确有油浴，基础/取样/补排油路径已区分；油量账本尚未实现。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      393,
+      466
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [],
+    "closure_deliverable": "油量账本分列补油、取样、排油和泄漏，复核体积守恒。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-23",
+    "section": 3,
+    "page": 3,
+    "context": "输出 8 Coast down time 停机滑行时间",
+    "quote": " 理想输出：切断驱动力后的转速下降曲线，以及从切断时刻到统一低转速阈值的时间，单位 s。",
+    "status": "部分满足",
+    "gap": "旧自由滑行给出速度轨迹及t5%；相应机械损耗尚未接入。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_coastdown.m",
+        "field": "features.coast_down_time_s / thresholdFraction / r.status（超时事件值NaN）",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p4_events.m",
+        "field": "t5%事件与阀切换",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      494,
+      540
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "建立断驱动的ω(t)与5%事件时刻，挂接有依据的损耗反馈。",
+    "external_validation_note": "缺相同释放协议的独立整泵停机速度/时间记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-24",
+    "section": 3,
+    "page": 3,
+    "context": "输出 8 Coast down time 停机滑行时间",
+    "quote": " 替代输出：等效转动惯量 J、阻力矩与转速/流量/温度的关系，以及明确的断驱动条件，积分旋转运动\n方程得到曲线和时间。可复用机械、水力模型，不必另建一套独立模拟器。",
+    "status": "部分满足",
+    "gap": "已有旧惯量和阻力矩积分；V8断电边界及损耗映射待整合。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_coastdown.m",
+        "field": "features.coast_down_time_s / thresholdFraction / r.status（超时事件值NaN）",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p4_initial.m",
+        "field": "initialSpeed_rad_s / initialTemperatures_C / 各自Q",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      540,
+      624
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "积分同一惯量及阻矩账本，对照解析极限并固定断电边界。",
+    "external_validation_note": "缺相同释放协议的独立整泵停机速度/时间记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-25",
+    "section": 3,
+    "page": 3,
+    "context": "输出 8 Coast down time 停机滑行时间",
+    "quote": " 条件：健康和故障使用相同起始转速、工况与停机方式，区分自由滑行和主动制动。可把初始转速的 \n5% 作为项目统一阈值，但这只是建议的操作定义；超时未达到阈值需标记。运行中降低转速指令不能\n直接替代该实验。",
+    "status": "部分满足",
+    "gap": "旧协议匹配释放初速/温度，超时截断；V8成对运行未执行。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p4_initial.m",
+        "field": "initialSpeed_rad_s / initialTemperatures_C / 各自Q",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p4_compare.m",
+        "field": "匹配滑行协议",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "error_budget / scope_note / formula",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      624,
+      728
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "使用同释放协议的独立停机对，报告初速、初温、超时和有效性。",
+    "external_validation_note": "缺相同释放协议的独立整泵停机速度/时间记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-26",
+    "section": 3,
+    "page": 3,
+    "context": "输出 9 Length measurement 长度测量",
+    "quote": " 理想输出：该关系所指部件的实际尺寸、间隙或位移及其变化量，单位 mm 或 μm；必须写明部件、方\n向和测点。",
+    "status": "部分满足",
+    "gap": "两项受载位移已定义，三项仍仅设定确认；独立量具适配待核。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      757,
+      814
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [],
+    "closure_deliverable": "按部件、方向和测点导出受载位移，三个尺寸回传仅作设定审计。",
+    "external_validation_note": "缺对应探头或量具的独立受载位移测量；尺寸回传仅用于设定审计。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-27",
+    "section": 3,
+    "page": 3,
+    "context": "输出 9 Length measurement 长度测量",
+    "quote": " 替代输出：经对应定义确认后，可以输出同一物理量的几何状态。例如部件位置差推导位移、磨损深度\n与原始尺寸推导当前间隙。轴位移、轴承间隙、叶轮磨损尺寸是不同候选量。",
+    "status": "部分满足",
+    "gap": "轴承处相对位移可计算；规定的纯弹性静力测量仍缺适配。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      814,
+      897
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [],
+    "closure_deliverable": "实现加载静平衡及联轴器侧轴相对座位移，核对探头方向与适用域。",
+    "external_validation_note": "缺对应探头或量具的独立受载位移测量；尺寸回传仅用于设定审计。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-28",
+    "section": 3,
+    "page": 3,
+    "context": "输出 9 Length measurement 长度测量",
+    "quote": " 条件：上游标签不足以唯一确定测量对象，需先查明具体关系的测量含义。不能将扬程/NPSH 按“单位\n也是米”映射到这里。若某尺寸直接用于设置故障，再原样输出该尺寸，只能确认故障设定，不能算新\n增的关系验证证据。",
+    "status": "满足",
+    "gap": "五条几何回传均标审计。受载位移单列并降低证据等级。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+        "field": "outputs；适用性、证据与value_kind",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      897,
+      1004
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S3-29",
+    "section": 3,
+    "page": 3,
+    "context": "输出 10 Oil debris 油液磨屑",
+    "quote": " 理想输出：指定油液测点的磨屑质量浓度 C_debris(t)，单位 mg/L；若目标传感器按粒径或材质计数，\n则另输出对应分档颗粒数，而不是混用质量浓度。",
+    "status": "未满足",
+    "gap": "油池测点和铁磁性检测规则已定义，无总质量浓度时序和分档颗粒数。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1026,
+      1106
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [],
+    "closure_deliverable": "在指定测点输出质量浓度，按材质/粒径计数需独立转换依据。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-30",
+    "section": 3,
+    "page": 3,
+    "context": "输出 10 Oil debris 油液磨屑",
+    "quote": " 替代输出：磨屑产生质量率，单位 mg/s，加上有效油液体积、初始浓度、油液流动及过滤/沉降等去除\n参数，用质量守恒计算浓度。其基本逻辑是“油中磨屑质量变化 = 产生和流入 − 流出和去除”，再由质量\n与油体积求浓度。",
+    "status": "未满足",
+    "gap": "磨屑产生、体积状态、输运与去除仍未实现。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1106,
+      1217
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [],
+    "closure_deliverable": "以磨屑质量和油量状态求混合浓度，验证恒源、去除和体积改变。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-31",
+    "section": 3,
+    "page": 3,
+    "context": "输出 10 Oil debris 油液磨屑",
+    "quote": " 条件：磨损量不自动等于传感器位置的颗粒浓度，还涉及进入油液的比例、输运和去除。总质量也不能\n在没有粒径/密度假设时直接换算颗粒数。该模块理论可行，但较依赖经验或实验标定。[6]",
+    "status": "部分满足",
+    "gap": "区分质量浓度与计数，PA024隔离结构不适用；颗粒路径与校验数据缺失。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "error_budget / scope_note / formula",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1217,
+      1307
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      3
+    ],
+    "closure_deliverable": "核对捕获、输运、去除及采样路径；隔离结构的PA024单列不适用。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S3-32",
+    "section": 3,
+    "page": 4,
+    "context": "公共辅助数据",
+    "quote": "所有实验保留时间轴（s）、主通道流量（m³/h 或 m³/s，内部统一 SI）、扬程（m）。",
+    "status": "部分满足",
+    "gap": "记录契约含时间、主流量、扬程；尚无V8成功实验实例。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_NOT_RUN.json",
+        "field": "phase / public_auxiliary / reason",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      26,
+      72
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "在有效运行记录里检查各时间轴、主流量与扬程及单位。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-33",
+    "section": 3,
+    "page": 4,
+    "context": "公共辅助数据",
+    "quote": "同时保留所用物\n性、环境温度、控制设定、故障参数、模型版本和求解设置。",
+    "status": "部分满足",
+    "gap": "物性、环境、控制、故障、版本和求解设置已设为必填。各旧模块字段不统一。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      72,
+      107
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "复核每个实际运行的物性、边界、控制、故障、版本、求解设置与来源。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-34",
+    "section": 3,
+    "page": 4,
+    "context": "公共辅助数据",
+    "quote": "不同模块可以有不同采样率，各自时间轴与\n分析窗口必须明确。",
+    "status": "部分满足",
+    "gap": "定义独立轴与分析窗，跨模块记录绑定尚未执行。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      107,
+      137
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      3
+    ],
+    "closure_deliverable": "对照保存间隔、分析窗口、时标及父运行，验证跨模块绑定。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-35",
+    "section": 3,
+    "page": 4,
+    "context": "公共辅助数据",
+    "quote": "每个目标输出应能追溯到：物理量、单位、测点、健康/故障数据、直接或推导方法、来源量与转换版本、\n适用范围，以及数据是否有效。",
+    "status": "部分满足",
+    "gap": "已列追溯键；V6局部有outputs层，宏观旧导出需适配。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+        "field": "outputs；适用性、证据与value_kind",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      137,
+      199
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "从输出追溯到源状态、变换、版本、范围及有效性，可重放。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S3-36",
+    "section": 3,
+    "page": 4,
+    "context": "公共辅助数据",
+    "quote": "温度优先报告绝对温差；健康值接近零时，不强行计算相对变化百分比。",
+    "status": "满足",
+    "gap": "按K报告绝对温差，近零采用带单位误差尺度。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "TEMP_BEARING / TEMP_FLUID",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      199,
+      232
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S4-01",
+    "section": 4,
+    "page": 4,
+    "context": "4 复合模型的组织方式",
+    "quote": "建议采用一个统一入口，加上五类可组合模块。模块可以来自现成物理库、经过检查的简化方程，或经过\n验证的经验模型。",
+    "status": "部分满足",
+    "gap": "五类模块的责任已列，无共同反馈协调器。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      244,
+      300
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      1,
+      2,
+      3
+    ],
+    "closure_deliverable": "完成五模块适配、缺失能力传播与协调器的接口检查。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-02",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "水力与驱动 泵性能、管路工作点、电机/控制与旋转运\n动 压力、流量、扬程、转速、负载转矩、轴功率",
+    "status": "部分满足",
+    "gap": "水力宏观有基础；滑差驱动与径向力映射尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      320,
+      369
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "曲线、管网、电机联立求工作点、负载和轴速；输出适用域。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-03",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "转子与轴承动态 不平衡、偏心、不对中、支撑及接触动态 测点位移/速度/加速度、反力、动态特征",
+    "status": "部分满足",
+    "gap": "低阶两站结构已有；转速冻结，轴向及新水力工况适配尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_loads.m",
+        "field": "联轴器、叶轮径向力/力矩",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      369,
+      416
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "传递工作点载荷与实际转速到结构，登记X/Y及Z缺口。",
+    "external_validation_note": "既有结构支持径向X/Y，Z缺物理自由度和测点传递模型，状态、RMS及频谱均应置空。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-04",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "热 摩擦发热、热容、传导和冷却 部件温度、热流及必要的温度反馈",
+    "status": "部分满足",
+    "gap": "三节点热网络存在；机械故障损耗尚未反馈。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "bearing_temperature_C / fluid_temperature_C / oil_temperature_C",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      416,
+      448
+    ],
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "共享摩擦损耗、热容、导热及油温黏度反馈。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-05",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "密封与泄漏 工艺流体和油液的泄漏路径 泄漏流量、累计量、与主回路交换的质量流",
+    "status": "部分满足",
+    "gap": "端面工艺外泄已有；双唇油封与口环未实现。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      448,
+      487
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "分开工艺端面外泄、口环内部回流及双端润滑油外泄。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-06",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "磨损与颗粒 磨损演化、颗粒产生及油路输运/去除 尺寸/间隙变化、磨屑浓度",
+    "status": "未满足",
+    "gap": "现有固定间隙注入不含演化、颗粒输运及油池浓度求解。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      487,
+      524
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "从磨损和进入油液的比例到输运、沉降与浓度闭合。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-07",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "图中模块通过协调层交换必要数据；具体反馈方向由所选物理模型决定。统一接口负责参数适配、单位、运行协调和结果组\n织，本身不补足物理机制。",
+    "status": "部分满足",
+    "gap": "旧入口分派；状态交换/单位适配/通信同步的联合路径未实现。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      524,
+      592
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      1,
+      2,
+      3
+    ],
+    "closure_deliverable": "核对状态所有者、单位交换、时标对齐与反馈迭代。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-08",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "统一输入格式可以先由 simulator 定义，再让 literature agent 适配。",
+    "status": "满足",
+    "gap": "已有可交给literature agent的顶层输入协议和逐叶参数表。此项为接口定义。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_submission.json",
+        "field": "required / example / merge_rule",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      592,
+      639
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S4-09",
+    "section": 4,
+    "page": 4,
+    "context": "模块 负责的物理过程 主要输出或交换量",
+    "quote": "一份顶层配置包含共同的泵结构、工\n况、故障、仿真设置，以及各模块专用参数。不同模块可以使用不同参数子集。",
+    "status": "满足",
+    "gap": "泵结构、工况、故障、仿真设置和五类模块参数均有命名空间。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      639,
+      691
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S4-F01",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "统一输入\n泵配置 工况 故障 各模块参数",
+    "status": "部分满足",
+    "gap": "顶层契约已列；新版运行器未实现。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "拒绝非法配置并接受泵、工况、故障和全部模块参数。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-F02",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "协调与适配\n参数校验 单位与状态交换 时间同步",
+    "status": "未满足",
+    "gap": "缺统一的反馈交换与时间同步实现。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      1,
+      2,
+      3
+    ],
+    "closure_deliverable": "步骤1交付统一协调入口，随后验证五模块同步及缺失路径传播。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-F03",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "水力与驱动\n压力 流量 转速\n负载转矩 功率",
+    "status": "部分满足",
+    "gap": "旧水力已有；滑差驱动待接入。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "shaft_power_W / impeller_shaft_power_W / hydraulic_power_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "从同一曲线与驱动求压力、流量、转速、转矩和功率。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-F04",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "转子与轴承\n位移 振动\n反力 动态特征",
+    "status": "部分满足",
+    "gap": "仅冻结速度、两个径向方向。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "用座点映射和载荷路径输出位移、振动、反力。",
+    "external_validation_note": "既有结构支持径向X/Y，Z缺物理自由度和测点传递模型，状态、RMS及频谱均应置空。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-F05",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "热\n温度 热流\n温度反馈",
+    "status": "部分满足",
+    "gap": "已有三热节点，新增损耗反馈缺失。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "bearing_temperature_C / fluid_temperature_C / oil_temperature_C",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 2,
+    "prerequisite_steps": [
+      1
+    ],
+    "closure_deliverable": "交付温度、热流、黏度与机械损耗反馈。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-F06",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "密封与泄漏\n流体泄漏\n润滑油泄漏",
+    "status": "部分满足",
+    "gap": "端面液漏已有，润滑油泄漏未实现。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "分别输出工艺液体和润滑油泄漏。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-F07",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "磨损与颗粒\n尺寸与间隙\n磨屑浓度",
+    "status": "未满足",
+    "gap": "缺磨损随时间演化与颗粒输运。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      3
+    ],
+    "closure_deliverable": "分开规定尺寸、演化间隙和采样浓度。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-F08",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "固定后处理 测量转换 特征提取",
+    "status": "部分满足",
+    "gap": "旧特征提取可用，新转换尚未统一执行。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "冻结同一后处理版本，在成对数据上重算特征。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-F09",
+    "section": 4,
+    "page": 4,
+    "context": "第4节结构图",
+    "quote": "统一结果 健康与故障数据 推导依据 有效状态",
+    "status": "部分满足",
+    "gap": "各字段契约已定义，未见V8联合运行样本。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+        "field": "outputs；适用性、证据与value_kind",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "第4页图中文字，经渲染核对",
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "用真实配对记录核对原状态、转换与有效状态。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S4-10",
+    "section": 4,
+    "page": 5,
+    "context": "",
+    "quote": "Literature agent 负责提供参数数值或范围、单位、适用条件、机制依据、来源段落和未解决缺口。",
+    "status": "部分满足",
+    "gap": "已给当前值/空缺、单位、域、来源位置和返回合同；仍缺现场标定与多项文献参数。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_submission.json",
+        "field": "required / example / merge_rule",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      19,
+      72
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "逐参数整理单位、原值、范围、适用条件、来源段落或缺失原因。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-11",
+    "section": 4,
+    "page": 5,
+    "context": "",
+    "quote": "缺失值\n保留缺失；采用假设时明确标记并做敏感性分析。",
+    "status": "部分满足",
+    "gap": "null与假设逐项可见；敏感性只预留接口，尚未执行。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      72,
+      98
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "保留假设和缺失；敏感性试验须另获授权并完成模块，当前只预留接口，交付时明确欠项。",
+    "external_validation_note": "参数敏感性按本阶段边界只预留接口。执行须另行批准；交付说明欠项不能替代敏感性试验。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S4-12",
+    "section": 4,
+    "page": 5,
+    "context": "",
+    "quote": "模型选择和变量连接结构应事先检查，不随每条 relation \n临时生成任意耦合结构。",
+    "status": "部分满足",
+    "gap": "结构/变体在运行前定义；联合连接验证仍缺。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      98,
+      142
+    ],
+    "resolved_by_step": 3,
+    "prerequisite_steps": [
+      1,
+      2
+    ],
+    "closure_deliverable": "固定故障和健康拓扑，检查变量所有者及同一物理参数在各模块的投影。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-01",
+    "section": 5,
+    "page": 5,
+    "context": "5 必须明确的物理依赖与计算顺序",
+    "quote": "复合模型通常包含反馈，不能总排成单向流水线。例如：",
+    "status": "部分满足",
+    "gap": "旧宏观部分联立，V8强反馈协调器尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      159,
+      185
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      1,
+      2,
+      3
+    ],
+    "closure_deliverable": "闭合水力驱动、热黏及油路反馈，记录残差与拒绝准则。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-02",
+    "section": 5,
+    "page": 5,
+    "context": "5 必须明确的物理依赖与计算顺序",
+    "quote": " 转速影响流量和扬程；工作点决定液压负载转矩；负载转矩又影响转速。",
+    "status": "部分满足",
+    "gap": "V3有限增益驱动已有反馈，新异步电机未接入。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_inputs.m",
+        "field": "u.speed_rad_s / ambient_C / loadScale",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      185,
+      220
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "联立水力工作点、轴负载及滑差转矩，拒绝用设定量覆盖状态。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-03",
+    "section": 5,
+    "page": 5,
+    "context": "5 必须明确的物理依赖与计算顺序",
+    "quote": " 轴承摩擦产生热量；温度改变黏度；黏度又可能改变摩擦、泄漏和损耗。",
+    "status": "部分满足",
+    "gap": "旧热/黏度/薄膜有路径；V6故障损耗缺回接。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_thermal.m",
+        "field": "dT与热流",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "适用掩码、转矩/功率参考",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      220,
+      255
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2
+    ],
+    "closure_deliverable": "先闭合摩擦热与黏度，再核对油封泄漏受温黏影响的反馈。",
+    "external_validation_note": "缺本泵故障分热、热阻和两温度测点独立记录。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S5-04",
+    "section": 5,
+    "page": 5,
+    "context": "5 必须明确的物理依赖与计算顺序",
+    "quote": " 磨损改变间隙和接触状态；接触状态影响振动、摩擦与泄漏。是否需要反向影响磨损率，应按模型用途\n判断。",
+    "status": "部分满足",
+    "gap": "间隙→接触→振动已有，摩擦/泄漏/磨损演化反馈缺失。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_bearing.m",
+        "field": "elastic_N / deflection_m",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_friction.m",
+        "field": "适用掩码、转矩/功率参考",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      255,
+      307
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "接入间隙、接触、摩擦、泄漏及特定磨损演化。",
+    "external_validation_note": "缺本泵唇口泄漏、颗粒捕获、去除或采样浓度标定，应按路径分别列未校验部分。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S5-05",
+    "section": 5,
+    "page": 5,
+    "context": "连接每个模块前要明确的事项",
+    "quote": "1. 变量含义和单位。转矩作用于哪个轴截面；压力是绝对值还是表压；振动测点在轴上还是轴承座上；正\n方向与坐标系统一。",
+    "status": "部分满足",
+    "gap": "已界定轴截面、坐标及单位；新测点、热分配和符号映射尚待联合核验。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.relative_b1_x_m / relative_b1_y_m；inputDimensions",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      321,
+      380
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "逐接口审计截面、坐标、压力基准、热分配与单位。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-06",
+    "section": 5,
+    "page": 5,
+    "context": "连接每个模块前要明确的事项",
+    "quote": "2. 同一故障的共同物理定义。同一严重度应映射为相容的缺陷几何、间隙、刚度或损耗参数，不能在几个\n模型里分别使用没有共同依据的倍数。",
+    "status": "部分满足",
+    "gap": "24行与6个变体固定几何定义；水力缺损映射尚无独立校验。 G6.3/G16/G40按同一轴速定义，跨工况U固定。上限由模型适用域 l/R≤4% 决定，结论仅适用于单叶片轻微外缘缺损，不推广至叶片断裂等严重损伤。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/severity_review_24.json",
+        "field": "24主档；6个并列变体项；旧平衡域对照见separate_variants.json",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/balance_basis.json",
+        "field": "reference_rpm / levels / convention",
+        "type": "守卫诊断或定义，不登记关系证据"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      380,
+      447
+    ],
+    "resolved_by_step": 4,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "将同一严重度映射全模块，禁止各模块重复注入同源损失。",
+    "external_validation_note": "局部单叶片缺损的水力映射没有独立物证；只在l/R≤4%的定义内报告。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S5-07",
+    "section": 5,
+    "page": 5,
+    "context": "连接每个模块前要明确的事项",
+    "quote": "3. 哪些量是输入、哪些量由系统求解。控制指令与实际响应分开。流量由泵与管路共同决定时，不能再无\n条件把流量、扬程和转速都作为独立硬边界锁死。",
+    "status": "部分满足",
+    "gap": "K、同步设定是输入；实际ω、Q、H、径向反力待共同求解。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/operating_points_9.json",
+        "field": "actual_workpoint / catalogue_domain_check / research_ratio_check",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      447,
+      519
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "分开控制输入、相似律、实际Q/H/ω与工作点径向力。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-08",
+    "section": 5,
+    "page": 5,
+    "context": "连接每个模块前要明确的事项",
+    "quote": "4. 耦合方式和时间同步。强反馈可交给统一求解器联立求解，或由协调器按小时间步交换数据并在需要时\n迭代。只有单向影响或忽略反馈的误差得到说明时，才适合顺序计算。[7]",
+    "status": "未满足",
+    "gap": "现有快照单向；V8没有已验证的反馈通信步长或迭代准则。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_from_snapshot.m",
+        "field": "冻结父工况映射",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      519,
+      603
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "步长/迭代误差、快慢交换及冻结窗口资格经配对特征复核。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-09",
+    "section": 5,
+    "page": 5,
+    "context": "连接每个模块前要明确的事项",
+    "quote": "5. 质量与能量一致性。同一份功率损耗只计一次；传给热模型的热量与机械损耗对应；泄漏流量在回路质\n量平衡中计入。转子动态模型与驱动模型对转速等共同状态要明确由谁求解。",
+    "status": "部分满足",
+    "gap": "旧宏观有质量能量残差，P₂边界已规定；V8新损耗/油路总账尚无运行校验。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "mass_residual_kg_s / total_residual_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "shaft_power_W / impeller_shaft_power_W / hydraulic_power_W",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_seal.m",
+        "field": "flow_m3_s / filmTorque_Nm",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      603,
+      687
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "核对P₂不重复计损，液体体积、热量、油量与颗粒分别平衡。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-10",
+    "section": 5,
+    "page": 5,
+    "context": "允许按时间尺度简化",
+    "quote": "水力/机械动态、温度和磨损可能处于不同时间尺度，不要求所有模块采用一个极小步长跑完整个长时段。\n可以对慢过程记录低频时序，在选定工况提取短时高频振动窗口；窗口需继承相应转速、载荷、温度和故\n障状态。也可直接采用经过验证的特征模型。",
+    "status": "部分满足",
+    "gap": "允许分速率窗口已有先例；父状态一致性/冻结误差待量化。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_from_snapshot.m",
+        "field": "冻结父工况映射",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      697,
+      813
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "复核快慢窗口与父状态的变化率、投影误差及适用域。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-11",
+    "section": 5,
+    "page": 5,
+    "context": "允许按时间尺度简化",
+    "quote": "通信步长、求解步长与保存数据的间隔是不同概念。简化后要检查关键特征及最终判定是否稳定，避免因\n输出稀疏或耦合步长过大漏掉故障响应。",
+    "status": "部分满足",
+    "gap": "三个时间步在契约中分开；新配置及最终判定的收敛尚未检查。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/public_auxiliary.json",
+        "field": "field / unit / legacy / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_mechanical_window.m",
+        "field": "truth.housing_ax_m_s2 / housing_ay_m_s2 / housing_az_m_s2；axialStatus",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json",
+        "field": "V3Checks / V4Checks / V5Checks / V6Checks / TrustChecks",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      813,
+      878
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "分别加密通信步、积分步和保存间隔，报告近零绝对误差与判定稳定性。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S5-12",
+    "section": 5,
+    "page": 6,
+    "context": "模型与观测之间的因果路径",
+    "quote": "每条 relation 应列出“故障参数 → 物理作用 → 观测量/转换 → 诊断特征”。例如轴承缺陷影响接触与摩擦，经\n热平衡得到轴承温度，再按明确测点形成温度观测。",
+    "status": "满足",
+    "gap": "36条均列注入参数、物理作用、测点/转换、特征；缺失环节显式标明。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      32,
+      117
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S5-13",
+    "section": 5,
+    "page": 6,
+    "context": "模型与观测之间的因果路径",
+    "quote": "如果模型直接规定“故障越重温度越高”，再以升温认定该关系被独立证实，就把目标结论写进了模型。",
+    "status": "满足",
+    "gap": "回传与代理不计支持；禁止旧扬程损失比例代证。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+        "field": "outputs；适用性、证据与value_kind",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      117,
+      163
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S5-14",
+    "section": 5,
+    "page": 6,
+    "context": "模型与观测之间的因果路径",
+    "quote": "基于\n物理机制得到的结果也受模型假设约束，应与实测或可信参照比较。",
+    "status": "部分满足",
+    "gap": "有局部数值/试验台频率参照；多数关系缺泵级独立物理参照。",
+    "implementation": [
+      {
+        "file": "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+        "field": "scope / records / amplitude_validated / realPumpValidated",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json",
+        "field": "V3Checks / V4Checks / V5Checks / V6Checks / TrustChecks",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      163,
+      196
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "逐用途对照独立数据或可信参照，公开不能校验的部分。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S5-15",
+    "section": 5,
+    "page": 6,
+    "context": "模型与观测之间的因果路径",
+    "quote": "使用文献确定模型再运行仿真属于 \nhybrid，不能把文献和该仿真结果当作完全独立的两份证据。",
+    "status": "满足",
+    "gap": "同源文献与使用其参数的仿真标记hybrid依赖，不重复计证。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      196,
+      244
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S6-01",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "同一平台内组合低\n阶物理模块\n建议作为主线；用一个协调入口组合方程\n或现成物理组件\n明确参数、连接与求解方式；便于共同检查和调\n试",
+    "status": "部分满足",
+    "gap": "选MATLAB低阶主线，缺新统一协调入口。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      268,
+      334
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "MATLAB统一入口共享低阶水力与旋转模块及配置。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S6-02",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "基础仿真加确定性\n后处理\n角速度转转速、转矩与角速度算功率、转\n速曲线算滑行时间等\n公式和适用条件固定，输入量完整；优先用于能\n直接换算的输出",
+    "status": "部分满足",
+    "gap": "已有单位/事件/谱转换，跨模块来源和转换版本仍待统一。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p3_rhs.m",
+        "field": "pump_flow_m3_s, delivery_flow_m3_s, head_m, differential_pressure_Pa",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_coastdown.m",
+        "field": "features.coast_down_time_s / thresholdFraction / r.status（超时事件值NaN）",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      334,
+      406
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "从保存的源量重放转速、功率、事件时间及频谱转换。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S6-03",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "特征级简化或经验\n模型\n避免生成完整高频波形，直接得到 RMS、\n阶次幅值或其他所需特征\n必须校验该特征的有效性及适用域，不能通过任\n意映射设置答案",
+    "status": "不适用",
+    "gap": "本期振动采用结构波形和确定性后处理，未选用仅靠经验输出特征的替代路线。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/p5_analyze.m",
+        "field": "features / orders / spectrum；Fs、窗长",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      406,
+      481
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S6-04",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "跨工具联合仿真 需要复用不同工具已有的可靠子模型时 用 API/适配器或 FMI 连接，另行处理时间同\n步、状态交换和整体稳定性 [7]",
+    "status": "不适用",
+    "gap": "本阶段选同一平台，未启用跨工具FMI。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      481,
+      550
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S6-05",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "Modelica/Simscape 等多物理域平台和自编低阶方程都可以作为实现选择。是否使用 FMI 取决于工具复用\n需求；支持连接接口不等于自动具备全部故障模型。[8]",
+    "status": "满足",
+    "gap": "PDF列为可选实现；本项目采用自编低阶方程。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      550,
+      636
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S6-06",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "不同故障可以按需启用不同模块。一次叶轮损伤实验可以同时产出压力、转速和功率；一次轴承损伤实验\n可以同时产出温度和振动，无须为每个 pair 重建整套模型。",
+    "status": "部分满足",
+    "gap": "旧案例分支存在，但配置和健康基线并不统一。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/code/run_simulation.m",
+        "field": "config.version → V3/V4/V5/V6 分派",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/severity_review_24.json",
+        "field": "24主档；6个并列变体项；旧平衡域对照见separate_variants.json",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      636,
+      713
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "同一故障配置按需启用模块并输出多个测点，共享健康仅限键一致。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S6-07",
+    "section": 6,
+    "page": 6,
+    "context": "路线 适合用途 使用条件",
+    "quote": "先确保基础模型可信，再考虑代理模型加速；\n代理模型需要独立验证，并明确可用的工况范围。",
+    "status": "部分满足",
+    "gap": "基础局部检查已有，尚缺共同模型验证；未使用代理加速。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json",
+        "field": "V3Checks / V4Checks / V5Checks / V6Checks / TrustChecks",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+        "field": "scope / records / amplitude_validated / realPumpValidated",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      713,
+      757
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "交付基础模型独立校验清单，代理加速仅为选项。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S7-01",
+    "section": 7,
+    "page": 6,
+    "context": "健康与故障配对",
+    "quote": "每次比较使用同一泵配置、匹配的外部工况和控制策略，只改变目标故障参数；后续的实际转速、流量和\n温度按物理过程自由响应。",
+    "status": "部分满足",
+    "gap": "统一协议已定义；无同泵/同初态协议的V8配对数据。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      777,
+      836
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "用完整配置、初态和独立健康键复核每一对。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S7-02",
+    "section": 7,
+    "page": 6,
+    "context": "健康与故障配对",
+    "quote": "单故障实验作为基本单元，复合故障另列，避免把多个变化混为某一条关系的\n证据。",
+    "status": "满足",
+    "gap": "一个故障、一档、一变体；复合故障不并入主协议。 旧平衡合格内变体不是故障类，不能作主档或支持证据。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/severity_review_24.json",
+        "field": "24主档；6个并列变体项；旧平衡域对照见separate_variants.json",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/config_candidate.json",
+        "field": "pump / operating / fault / simulation / modules",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/balance_basis.json",
+        "field": "reference_rpm / levels / convention",
+        "type": "守卫诊断或定义，不登记关系证据"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      836,
+      875
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S7-03",
+    "section": 7,
+    "page": 6,
+    "context": "健康与故障配对",
+    "quote": "建议首轮采用健康、轻、中、重四种状态，与三个转速设定、三个管网负载组合，共 36 组；健康运行可在\n不同故障之间复用。该数量是项目设计起点，不是通用标准；档位和范围均需依据。",
+    "status": "部分满足",
+    "gap": "每故障4×9=36组为设计起点。全项目健康可复用时为9+8×3×9=225个主场景；未运行。 L1是G6.3边界；L3局部守卫检查不计入基线。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/severity_review_24.json",
+        "field": "24主档；6个并列变体项；旧平衡域对照见separate_variants.json",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/guard_screen.json",
+        "field": "status / grid_wide_status",
+        "type": "守卫诊断或定义，不登记关系证据"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      875,
+      962
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "核对225主场景=9健康+216故障；停机、温度环境扫描、变体另计。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S7-04",
+    "section": 7,
+    "page": 6,
+    "context": "健康与故障配对",
+    "quote": "对温度等受环境影响\n明显的输出，再扫描相关环境条件。",
+    "status": "未满足",
+    "gap": "已登记15/25/35°C，四条温度关系均在步骤5按环境分别配对。实际扫描尚未执行，运行要求为未满足。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/grid_protocol.json",
+        "field": "R2 / total_resistances_s2_m5 / screen_scope",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/ambient_scan.json",
+        "field": "ambient_C / relation_ids / execution_phase",
+        "type": "冻结设计"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      962,
+      988
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      2,
+      3
+    ],
+    "closure_deliverable": "按已登记ENV-TEMP-v1分层完成配对与两通道结果，当前仅设计。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S7-05",
+    "section": 7,
+    "page": 6,
+    "context": "健康与故障配对",
+    "quote": "确定性模型原样重跑不会产生新的不确定性样本。",
+    "status": "满足",
+    "gap": "重复确定性输出不作为独立样本。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      988,
+      1011
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S7-06",
+    "section": 7,
+    "page": 6,
+    "context": "预先固定评价方法",
+    "quote": "对每个传感器先规定比较什么：稳态温度差、指定窗口功率、差压、振动 RMS/频带特征、泄漏量或滑行时\n间等。",
+    "status": "满足",
+    "gap": "测点、特征、窗口和阈值规则已冻结，执行及仪表条件按项核查。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "TEMP_BEARING / TEMP_FLUID",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "error_budget / scope_note / formula",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1020,
+      1073
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S7-07",
+    "section": 7,
+    "page": 6,
+    "context": "预先固定评价方法",
+    "quote": "再规定与传感器精度、正常工况波动、模型参数误差和数值误差相适应的实用阈值，避免看到结果\n后调阈值或调参以得到支持。[9]",
+    "status": "部分满足",
+    "gap": "冻结四项误差的登记和仪表可检测性公式。正常波动、模型参数误差、数值误差仍标未计入。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/measurement_profiles.json",
+        "field": "error_budget / scope_note / formula",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1073,
+      1134
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      5
+    ],
+    "closure_deliverable": "保存四项预算、未计入项及误差界，缺运行波动或参数误差时弃权。",
+    "external_validation_note": "仪表等级为工程假设，缺本机安装误差、现场波动或测量链独立标定。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S7-08",
+    "section": 7,
+    "page": 6,
+    "context": "预先固定评价方法",
+    "quote": "评价“能提供诊断信息”需要关注可观测性和工况影响，不要求单个传感器唯一识别所有故障。",
+    "status": "部分满足",
+    "gap": "收窄命题按条件可检测性定义，尚无V8工况结果。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1134,
+      1176
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      5
+    ],
+    "closure_deliverable": "报告各工况的可检测性与混杂，避免单特征唯一诊断。",
+    "external_validation_note": "仪表等级为工程假设，缺本机安装误差、现场波动或测量链独立标定。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S7-09",
+    "section": 7,
+    "page": 6,
+    "context": "预先固定评价方法",
+    "quote": "评价“最相关\n传感器”则还需要同工况比较其他候选传感器；单个 pair 有响应不足以证明排名。",
+    "status": "不适用",
+    "gap": "本阶段不提出传感器排名问题。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      1176,
+      1223
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S7-10",
+    "section": 7,
+    "page": 7,
+    "context": "返回条件化结果",
+    "quote": " 条件内支持：在模型有相应用途校验、测量和转换成立的范围内，得到达到预定可观测标准的响应，并\n明确适用工况。",
+    "status": "部分满足",
+    "gap": "已定义支持前提；当前没有满足前提的V8运行。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      27,
+      83
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      5
+    ],
+    "closure_deliverable": "独立四层满足且效应下界过阈值才允许条件内支持。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S7-11",
+    "section": 7,
+    "page": 7,
+    "context": "返回条件化结果",
+    "quote": " INCONCLUSIVE：机制未覆盖、关键参数不足、测点定义不明或误差无法排除等，不能据此判为关系\n不成立。",
+    "status": "满足",
+    "gap": "36条未验证或未运行者均记INCONCLUSIVE，不计覆盖。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      83,
+      140
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S7-12",
+    "section": 7,
+    "page": 7,
+    "context": "返回条件化结果",
+    "quote": " 条件内反证：仅针对已经明确收窄的命题和模型有效域给出；某个工况未见响应，不足以推翻宽泛\n的“可以提供诊断信息”。",
+    "status": "部分满足",
+    "gap": "反证规则已定义；尚无数据可用于条件内反证。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      140,
+      199
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      5
+    ],
+    "closure_deliverable": "有排除最小效应的能力才可反证收窄命题，保留弃权。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S7-13",
+    "section": 7,
+    "page": 7,
+    "context": "返回条件化结果",
+    "quote": "求解失败、参数越界和物理结构不适用分别记录运行状态，避免混为正常的科学弃权。缺值不能填零；零\n泄漏和没有实现泄漏模型是不同情况。",
+    "status": "部分满足",
+    "gap": "运行状态与科学判定分开，缺值规则有旧可信层与审核契约；新执行器尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_NOT_RUN.json",
+        "field": "phase / public_auxiliary / reason",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V6/code/p6_attach_trust.m",
+        "field": "outputs；适用性、证据与value_kind",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      199,
+      264
+    ],
+    "resolved_by_step": 1,
+    "prerequisite_steps": [],
+    "closure_deliverable": "统一入口区分执行失败、越界、结构不适用、正常零及科学判定。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S8-01",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "1. 覆盖清单：列出 8 类故障与 10 类 sensor 的能力矩阵；对 36 条原始正向关系分别注明直接输出、可推\n导、机制代理或未覆盖。没有实作的部分不计入已完成覆盖。",
+    "status": "满足",
+    "gap": "80格和36条原始目标逐项分类，局部实现与统一V8范围分列。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/capability_matrix_80.json",
+        "field": "80格 / is_target / coverage",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/coverage_36.json",
+        "field": "class / scope / axes / joint_v8_class / references",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      274,
+      362
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S8-02",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "2. 模型说明：每个模块有方程/实现出处、物理假设、参数单位和范围、故障注入方式与适用域。分别检查\n健康模型、故障机制和模块组合，健康模型正确不自动代表故障模型正确。",
+    "status": "部分满足",
+    "gap": "模块说明与参数接口已交付；健康/单故障/组合校验尚未在新配置完成。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      362,
+      446
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "模型说明逐模块列方程、假设、单位、适用域和三级校验。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S8-03",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "3. 转换说明：每个替代量附转换公式或模型、所需参数、测点条件与误差来源。源量和转换结果同时保\n存，后处理可重复执行。",
+    "status": "部分满足",
+    "gap": "公式、单位、输入/输出与转换追溯已定义；新联合数据和重放尚缺。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/literature_parameters.json",
+        "field": "path / unit / current_value / source_locator / assumption / conditions / gap",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      446,
+      506
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "分项提交替代量的转换、源量及可复现的回放记录。",
+    "external_validation_note": "仪表等级为工程假设，缺本机安装误差、现场波动或测量链独立标定。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S8-04",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "4. 配对实验：可重现健康/故障数据，保留完整运行配置、模型版本、必要时的随机种子、求解设置和有效\n状态；输出不只是一句“上升/下降”。",
+    "status": "未满足",
+    "gap": "没有V8可重现的实际成对实验；未运行模板不计实验。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_contract.json",
+        "field": "public_auxiliary / execution / science / healthy_reuse",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/record_NOT_RUN.json",
+        "field": "phase / public_auxiliary / reason",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      506,
+      575
+    ],
+    "resolved_by_step": 5,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "closure_deliverable": "保存配对原状态、配置、版本、求解选项及种子。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  },
+  {
+    "id": "S8-05",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "5. 物理和数值校验：检查单位、质量/能量平衡、零故障回归健康态，并做必要的步长/容差和耦合敏感性检\n查；关键输出与适用的实验、公开数据或可信参照比较，说明未校验的部分。[9]",
+    "status": "部分满足",
+    "gap": "历史局部参照和厂家曲线校核存在，V8积分/通信步长、故障物理对照未完成。",
+    "implementation": [
+      {
+        "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json",
+        "field": "V3Checks / V4Checks / V5Checks / V6Checks / TrustChecks",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/CWRU_Round3_Revision1_20261105/frequency_evidence.json",
+        "field": "scope / records / amplitude_validated / realPumpValidated",
+        "type": "已有代码/存档"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+        "field": "EBARA 200/11，nominal_Q_BEP_m3_h / interface / closure",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      575,
+      664
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "逐项做单位、回归、守恒、步长及耦合审计，提交外部适用参照与未校验清单。",
+    "external_validation_note": "缺本泵同工况的独立配对测量，最多报告局部数值自检与已有参照。 依PDF第8节第5条说明未校验的部分，保留证据的实际适用范围。"
+  },
+  {
+    "id": "S8-06",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "6. 判断边界：结论包含所测关系、工况、响应特征、阈值、模型限制及推导依据。没有完整的观测桥接和\n可信模型时，保留不确定。",
+    "status": "满足",
+    "gap": "审核记录含测点、特征、域、阈值与缺口；当前全部弃权。 叶片缺损限制进入8条关系的结论模板；本次L3检查只适用于所测冻结窗口。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/relations36.json",
+        "field": "36个claim_id、observation、falsifiable_narrow_claim、refutation_conditions",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/judgement_records.json",
+        "field": "verdict / error_budget / threshold_scope_note / trusted_coverage",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/threshold_policy.json",
+        "field": "four_error_items / unquantified / classification",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/guard_screen.json",
+        "field": "status / grid_wide_status",
+        "type": "守卫诊断或定义，不登记关系证据"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      664,
+      726
+    ],
+    "resolved_by_step": null
+  },
+  {
+    "id": "S8-07",
+    "section": 8,
+    "page": 7,
+    "context": "8 交付和验收标准",
+    "quote": "实施顺序建议为：先建立共享水力/旋转基础与统一数据接口，再补热、振动、泄漏、磨损颗粒模块，并逐\n条完成观测转换。这个顺序用于组织开发；真正的仿真求解顺序由模块之间的物理依赖决定。",
+    "status": "部分满足",
+    "gap": "已有开发次序和依赖说明，联合求解和观测桥接未全部实现。",
+    "implementation": [
+      {
+        "file": "outputs/V8_Step1_FROZEN/proposed_modules.json",
+        "field": "P01–P09，implemented=false",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/V8_Step1_FROZEN/causal_paths.json",
+        "field": "fault_parameter / physical_action / observation_conversion / diagnostic_feature / missing_bridge",
+        "type": "审核定义/记录"
+      },
+      {
+        "file": "outputs/PumpSimulator_V8_Step1_Review/module_inventory.json",
+        "field": "M01–M15、E01–E02；方程、I/O、配置与历史证据",
+        "type": "已有代码/存档"
+      }
+    ],
+    "source_kind": "原PDF文字层",
+    "source_char_offsets": [
+      726,
+      815
+    ],
+    "resolved_by_step": 6,
+    "prerequisite_steps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "closure_deliverable": "按共享驱动至故障输运的开发顺序附可复核的交付索引。",
+    "external_validation_note": "可用契约、数值或执行记录验收此项；涉及的物理校验另按S8-05记录。"
+  }
+]

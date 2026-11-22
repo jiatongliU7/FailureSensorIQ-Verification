@@ -1,0 +1,34 @@
+{
+  "design_id": "ENV-TEMP-v1",
+  "ambient_C": [
+    15,
+    25,
+    35
+  ],
+  "reference_C": 25,
+  "inlet_liquid_C": 25,
+  "unit": "°C",
+  "basis": "以 V4 的 25°C 环境和 25°C 入口液温为中心。按用户指定的研究设计，环境边界取中心及 ±10 K，以检验同一故障的温度特征对散热边界的依赖。三个数是 demo 设计点，不代表现场气温分布或经标定的运行界限。",
+  "design_sources": [
+    "《Pump 仿真器实现要求》2026-10-30，第7节 S7-04",
+    "outputs/PumpSimulator_V6/config/default_v4.json：base.operating.ambient_C / inlet_C",
+    "用户冻结指令第 I.2 项"
+  ],
+  "relation_ids": [
+    "PA009",
+    "PA019",
+    "PA029",
+    "PA049"
+  ],
+  "measurements": [
+    "TEMP_BEARING",
+    "TEMP_FLUID"
+  ],
+  "pairing": "四类故障各自三档、R2九工况。按环境温度分层，在同一环境下用同样的泵、驱动、入口液温、求解设置及初始化协议配对。各环境由该环境的健康平衡建立初态，绝对初态或预热条件单独入键。故障与健康分别求解运行温度。",
+  "windows": "沿用各关系的1800 s时程与末300 s窗口，按各自实际温度求两通道仪表阈值，比较本环境层内的健康与故障。不跨环境取最优，不以扫描替代正常波动、模型参数及数值误差预算。",
+  "domain": "采用已冻结的分测点范围及物性、滑差、泵曲线守卫。越界记PARAMETER_OUT_OF_RANGE，缺机制或误差预算记具体原因与INCONCLUSIVE。",
+  "accounting": "设计上每个温度有 4×3×9=108 个故障场景及最多共享的9个同配置健康场景。25°C的记录仅在全部复用键匹配时来自225主基线。另两档若各自可复用9个健康运行，共需额外234个场景。各层数目以实际匹配、守卫和运行日志另报。",
+  "param_source": "demo",
+  "execution_step": 5,
+  "execution_phase": "NOT_RUN"
+}

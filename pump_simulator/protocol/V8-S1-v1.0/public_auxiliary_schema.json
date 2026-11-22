@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "time_axes",
+    "analysis_windows",
+    "main_flow",
+    "head",
+    "properties",
+    "ambient_temperature",
+    "control_settings",
+    "fault_parameters",
+    "model_versions",
+    "solver_settings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "time_axes": {
+      "$ref": "#/$defs/entry"
+    },
+    "analysis_windows": {
+      "$ref": "#/$defs/entry"
+    },
+    "main_flow": {
+      "$ref": "#/$defs/entry"
+    },
+    "head": {
+      "$ref": "#/$defs/entry"
+    },
+    "properties": {
+      "$ref": "#/$defs/entry"
+    },
+    "ambient_temperature": {
+      "$ref": "#/$defs/entry"
+    },
+    "control_settings": {
+      "$ref": "#/$defs/entry"
+    },
+    "fault_parameters": {
+      "$ref": "#/$defs/entry"
+    },
+    "model_versions": {
+      "$ref": "#/$defs/entry"
+    },
+    "solver_settings": {
+      "$ref": "#/$defs/entry"
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "source_ref",
+        "valid",
+        "reason",
+        "time_axis_ids"
+      ],
+      "properties": {
+        "value": {},
+        "unit": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "time_axis_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "valid": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "null"
+              },
+              "reason": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "valid": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "description": "用于实际实验public_auxiliary对象。标量参数需常值有效期，时序需明确time_axis_ids；未运行模板由外层phase区分。"
+}

@@ -1,0 +1,23 @@
+{
+  "protocol_frozen": true,
+  "frozen_at": "2026-11-06T02:46:42+00:00",
+  "version": "V8-S1-v1.0",
+  "previous_frozen_version": null,
+  "parent_review_sha256": "46346eb4e65313b73152c5a4c25b80995e24f17c08d2952101425509d1806c31",
+  "changes": [
+    "以Rev4审核稿的九工况、36条关系、守卫记录及严重度作为首版。",
+    "增列环境温度三档、健康复用键、87项解决步骤与第8节未校验说明。",
+    "登记步骤3前支撑刚度复核。"
+  ],
+  "reason": "用户批准冻结 V8 第一步，并指定三项前置条件。",
+  "next_revision_fields": [
+    "version",
+    "previous_version",
+    "parent_SHA256SUMS_digest",
+    "timestamp",
+    "items_changed",
+    "old_and_new_values_or_files",
+    "reason",
+    "approval"
+  ]
+}

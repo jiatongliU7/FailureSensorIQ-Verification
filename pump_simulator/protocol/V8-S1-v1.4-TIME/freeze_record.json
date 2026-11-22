@@ -1,0 +1,12 @@
+{
+  "version": "V8-S1-v1.4-TIME",
+  "protocol_frozen": true,
+  "frozen_at_UTC": "2026-11-08T17:45:54.643507+00:00",
+  "parent_version": "V8-S1-v1.3",
+  "change_scope": "TIME-only independent experiment registration; not a model change",
+  "manifest": "SHA256SUMS",
+  "no_overwrite": true,
+  "future_modifications_require_new_version": true,
+  "parent_commit": "c794d67ea37f9ff627ecffe9b0e2cf0acb4e020a",
+  "copied_parent_table_metadata": "Unchanged copies retain original version identifiers; this record provides additive effective version."
+}

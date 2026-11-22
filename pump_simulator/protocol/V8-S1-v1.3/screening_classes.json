@@ -1,0 +1,433 @@
+[
+  {
+    "profile_id": "P",
+    "all_relation_ids": [
+      "PA007",
+      "PA017",
+      "PA027",
+      "PA037",
+      "PA047",
+      "PA057",
+      "PA067",
+      "PA077"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA007",
+      "PA017",
+      "PA027",
+      "PA037",
+      "PA057",
+      "PA067",
+      "PA077"
+    ],
+    "excludes": {
+      "PA047": "既定偏心压力桥接NOT_READY；不得用其他输出代替。"
+    },
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "TEMP_BEARING",
+    "all_relation_ids": [
+      "PA009",
+      "PA019",
+      "PA029",
+      "PA039",
+      "PA049",
+      "PA059",
+      "PA069",
+      "PA079"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA009",
+      "PA019",
+      "PA029",
+      "PA039",
+      "PA049",
+      "PA059",
+      "PA069",
+      "PA079"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": [
+      15,
+      35
+    ]
+  },
+  {
+    "profile_id": "TEMP_FLUID",
+    "all_relation_ids": [
+      "PA009",
+      "PA019",
+      "PA029",
+      "PA039",
+      "PA049",
+      "PA059",
+      "PA069",
+      "PA079"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA009",
+      "PA019",
+      "PA029",
+      "PA039",
+      "PA049",
+      "PA059",
+      "PA069",
+      "PA079"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": [
+      15,
+      35
+    ]
+  },
+  {
+    "profile_id": "N",
+    "all_relation_ids": [
+      "PA008",
+      "PA018",
+      "PA028",
+      "PA038",
+      "PA048",
+      "PA058",
+      "PA068",
+      "PA078"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA008",
+      "PA018",
+      "PA028",
+      "PA038",
+      "PA048",
+      "PA058",
+      "PA068",
+      "PA078"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "POWER",
+    "all_relation_ids": [
+      "PA006",
+      "PA016",
+      "PA026",
+      "PA036",
+      "PA046",
+      "PA056",
+      "PA066",
+      "PA076"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA006",
+      "PA016",
+      "PA026",
+      "PA036",
+      "PA046",
+      "PA056",
+      "PA066",
+      "PA076"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "WATER",
+    "all_relation_ids": [
+      "PA002",
+      "PA012",
+      "PA022",
+      "PA032",
+      "PA042",
+      "PA052",
+      "PA062",
+      "PA072"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA002",
+      "PA012",
+      "PA022",
+      "PA032",
+      "PA042",
+      "PA052",
+      "PA062",
+      "PA072"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "OIL",
+    "all_relation_ids": [
+      "PA005",
+      "PA015",
+      "PA025",
+      "PA035",
+      "PA045",
+      "PA055",
+      "PA065",
+      "PA075"
+    ],
+    "preregistered_ranking_relation_ids": [],
+    "excludes": {
+      "PA005": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA015": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA025": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA035": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA045": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA055": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA065": "油封泄漏/油量路径未实现；无r，不生成假排序。",
+      "PA075": "油封泄漏/油量路径未实现；无r，不生成假排序。"
+    },
+    "current_status": "BLOCKED_NO_SCORE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "FE",
+    "all_relation_ids": [
+      "PA004",
+      "PA014",
+      "PA024",
+      "PA034",
+      "PA044",
+      "PA054",
+      "PA064",
+      "PA074"
+    ],
+    "preregistered_ranking_relation_ids": [],
+    "excludes": {
+      "PA004": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA014": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA024": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA034": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA044": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA054": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA064": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。",
+      "PA074": "磨屑产生/输运/测点转换未实现；无r，不生成假排序。"
+    },
+    "current_status": "BLOCKED_NO_SCORE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "DISP",
+    "all_relation_ids": [
+      "PA003",
+      "PA013",
+      "PA023",
+      "PA033",
+      "PA043",
+      "PA053",
+      "PA063",
+      "PA073"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA003",
+      "PA013",
+      "PA023",
+      "PA033",
+      "PA043",
+      "PA053",
+      "PA063",
+      "PA073"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "ACC_RMS",
+    "all_relation_ids": [
+      "PA020",
+      "PA030",
+      "PA040",
+      "PA070"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA020",
+      "PA030",
+      "PA070"
+    ],
+    "excludes": {
+      "PA040": "已登记主端面变体没有振动桥接；不得用0响应填充筛选。"
+    },
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "ACC_ORD",
+    "all_relation_ids": [
+      "PA050",
+      "PA060",
+      "PA080"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA050",
+      "PA060",
+      "PA080"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "ACC_ENV",
+    "all_relation_ids": [
+      "PA010"
+    ],
+    "preregistered_ranking_relation_ids": [
+      "PA010"
+    ],
+    "excludes": {},
+    "current_status": "NOT_READY_UNTIL_JOINT_PATH_AND_NUMERICAL_ACCEPTANCE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  },
+  {
+    "profile_id": "TIME",
+    "all_relation_ids": [
+      "PA001",
+      "PA011",
+      "PA021",
+      "PA031",
+      "PA041",
+      "PA051",
+      "PA061",
+      "PA071"
+    ],
+    "preregistered_ranking_relation_ids": [],
+    "excludes": {
+      "PA001": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA011": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA021": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA031": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA041": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA051": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA061": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。",
+      "PA071": "既定滑行扩展已结束；缺健康t5%，本稿不重新启动停机积分。"
+    },
+    "current_status": "BLOCKED_NO_SCORE",
+    "requested_k": 3,
+    "selected_parameter_ids": null,
+    "selected_parameter_ids_reason": "未执行筛选；不得预填名次。",
+    "condition_count": 9,
+    "ambient_C": [
+      25
+    ],
+    "scoring_rule": "S_jp=max over fixed F_j of abs(mean_high(r)-mean_low(r)); only PB44 rows",
+    "future_activation": "缺机制条目解锁须另行登记完整参数/转换和预算，不得看到本轮故障结果后加入本轮筛选池。",
+    "environment_nominal_C": []
+  }
+]

@@ -1,0 +1,13 @@
+function c=ga_config(root,op)
+d=jsondecode(fileread(fullfile(root,'config','contact_geometry.json')));
+% User expanded healthy contact reporting to all nine accepted parent points.
+d.healthy_guard.ops=1:9;[c,~]=p83_guard_config(root,op,d);
+c.version='V8-S3-G01-AXIAL-v1.0';c.name=sprintf('healthy_axial_OP%02d',op);
+c.axial=struct('fi',d.stations(1).fi,'fo',d.stations(1).fo, ...
+ 'housing_z_constraint_m',0,'locating_station',1,'floating_station',2, ...
+ 'shoulder_clearance_verified',false,'param_source','demo', ...
+ 'cage_angle_feedback',false,'coupling_axial_force_implemented',false, ...
+ 'housing_Z_acceleration_implemented',false,'KH_loaded_angle_correction',false);
+c.sim.solver='ode15s';c.sim.relTol=1e-10;c.sim.absTol=[repmat(1e-14,9,1);repmat(1e-11,9,1)];
+c.window.sampleRate_Hz=262144;c.sim.maxStep_s=1/524288;
+end

@@ -1,0 +1,670 @@
+{
+  "version": "V8-S1-v1.3",
+  "protocol_frozen": true,
+  "approval_required": false,
+  "parameters": [
+    {
+      "id": "skf_common",
+      "nominal": 1,
+      "levels": [
+        0.5,
+        1,
+        1.5
+      ],
+      "unit": "1",
+      "source": "v8/step2_3/design.json",
+      "basis": "用户批准两轴承全部摩擦共用±50%，含滚动/滑动/拖曳；不按警告切换",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "preload_N",
+      "nominal": 300,
+      "levels": [
+        200,
+        300,
+        400
+      ],
+      "unit": "N",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "SKF F=kd来源范围；装配同向假设",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "施加6208恒力端口；6308承担Fa+预载，SKF用最终反力，不另加一次",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "contact_damping_factor",
+      "nominal": 1,
+      "levels": [
+        0.5,
+        1,
+        2
+      ],
+      "unit": "1",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "c_H名义4e4；0.5/2为新设计敏感性范围，无厂家标定",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "两站c_H共同乘倍率，单位N s/m^1.5；不改KH",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "support_Kx_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/revisions/V8-S1-v1.2/design.json",
+      "basis": "既定支撑刚度±30%，X名义1e8 N/m",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "support_Ky_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/revisions/V8-S1-v1.2/design.json",
+      "basis": "既定支撑刚度±30%，Y名义1.25e8 N/m",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "support_C_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/revisions/V8-S1-v1.2/design.json",
+      "basis": "名义Cx/Cy=2750/3100 Ns/m；±30%为新设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "clearance_6308_um",
+      "nominal": 10,
+      "levels": [
+        6,
+        10,
+        20
+      ],
+      "unit": "µm",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "CN未装配范围用于研究敏感性，不声称等于装配后工作游隙",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "健康游隙取该值；故障增量保持原几何档，不重新按响应定义严重度",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "clearance_6208_um",
+      "nominal": 10,
+      "levels": [
+        6,
+        10,
+        20
+      ],
+      "unit": "µm",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "同上，两站独立候选",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "groove_fi",
+      "nominal": 0.52,
+      "levels": [
+        0.515,
+        0.52,
+        0.525
+      ],
+      "unit": "1",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "名义沟曲率demo；±.005为设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "两型号共享fi设计候选；重算Hertz内圈、串联KH，不独立再乘KH",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "groove_fo",
+      "nominal": 0.52,
+      "levels": [
+        0.515,
+        0.52,
+        0.525
+      ],
+      "unit": "1",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "名义沟曲率demo；±.005为设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "两型号共享fo设计候选；重算Hertz外圈、串联KH",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "steel_E_GPa",
+      "nominal": 208,
+      "levels": [
+        198,
+        208,
+        218
+      ],
+      "unit": "GPa",
+      "source": "v8/step3/G01-PRELOAD-v1.0/protocol.json",
+      "basis": "名义轴承钢；±10GPa是设计范围，ν=.3固定",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "重算两站KH；不是更改CWRU6205",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "rotor_mass_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "12kg基线；±10%为设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "质量矩阵/重力一致改变；健康与故障U档按已批准12kg参考值保持固定，不随情景重定义",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "housing_mass_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "35kg基线；±10%为设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "transverse_inertia_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "Jr=.08/Jh=.6 kg m²；共同±20%设计范围；不等于轴向转动惯量",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "axial_thrust_beta",
+      "nominal": 0.8,
+      "levels": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "unit": "1",
+      "source": "v8/step2_1/design.json",
+      "basis": "已登记经验系数范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "由Q/H/实际转速重算Fa；不直接指定轴承轴向载荷",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "radial_force_factor",
+      "nominal": 1,
+      "levels": [
+        0.5,
+        1,
+        1.5
+      ],
+      "unit": "1",
+      "source": "v8/step2_4/design.json",
+      "basis": "低流量外推已±50%；稳态采用同范围属新设计敏感性",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "乘Stepanoff工作点系数，不把Fr作为独立工况输入",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "curve_H_offset_m",
+      "nominal": 0,
+      "levels": [
+        -0.2,
+        0,
+        0.2
+      ],
+      "unit": "m",
+      "source": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+      "basis": "厂家曲线读图误差候选；共同平移，不逐节点择优",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "curve_Q_offset_m3h",
+      "nominal": 0,
+      "levels": [
+        -0.2,
+        0,
+        0.2
+      ],
+      "unit": "m³/h",
+      "source": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+      "basis": "流量坐标读图误差候选；重算BEP/有效域，不外推",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "curve_P2_offset_W",
+      "nominal": 0,
+      "levels": [
+        -100,
+        0,
+        100
+      ],
+      "unit": "W",
+      "source": "outputs/V8_Step1_FROZEN/curve_provenance.json",
+      "basis": "P2读图误差候选；η由能量关系核对，不再独立随机η",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "motor_Rr_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "v8/config/drive_v1_1.json",
+      "basis": "拟合等效单笼转子电阻±10%是设计范围，非WEG允差",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "motor_Rs_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "v8/config/drive_v1_1.json",
+      "basis": "定子电阻±10%是设计范围，非WEG允差",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "motor_leakage_X_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "v8/config/drive_v1_1.json",
+      "basis": "Xs/Xr共同±10%设计范围；电磁/功率平衡重算",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "motor_mechanical_loss_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "v8/config/drive_v1_1.json",
+      "basis": "未辨识机械损耗分配±20%设计范围；泵SKF增量不重复计入电机损耗",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "thermal_Ws_W_K",
+      "nominal": 1.56,
+      "levels": [
+        1.46,
+        1.56,
+        1.66
+      ],
+      "unit": "W/K",
+      "source": "v8/step2_1/design.json",
+      "basis": "SKF散热图读图约±0.1W/K；不是测得本泵散热",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "thermal_Gbo_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/step2_1/design.json",
+      "basis": "Gbo=10W/K内部导热demo，±30%设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "与Ws重算Goa=1/(1/Ws-1/Gbo)，保持正导热；Gba/Gof仍0结构假设",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "shaft_heat_conduction_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/step2_1/design.json",
+      "basis": "k=15W/mK、轴长/截面导热；±30%设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "fluid_environment_G_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "v8/step2_1/design.json",
+      "basis": "Gfa=5W/K，±30%设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "thermal_capacity_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "v8/step2_1/design.json",
+      "basis": "Cb=4000,Co=3400J/K及液体有效热容共同±20%设计范围；有限1800s窗口不当稳态极限",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "oil_viscosity_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "油品温黏曲线整体±10%为设计范围，不是数据表生产允差",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "oil_volume_factor",
+      "nominal": 1,
+      "levels": [
+        0.9,
+        1,
+        1.1
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "油浴2L，±10%为设计范围",
+      "param_source": "demo",
+      "group": "coupled",
+      "application": "体积、液位、拖曳、油热容同步改变；不可只改拖曳乘数",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "pump_polar_J_kg_m2",
+      "nominal": 0.023,
+      "levels": [
+        0.023,
+        0.023,
+        0.0798
+      ],
+      "unit": "kg m²",
+      "source": "v8/revisions/V8-S1-v1.2/design.json",
+      "basis": "公开同规格惯量名义/高值候选；三层中低=名义，只有2个独立值",
+      "param_source": "demo",
+      "group": "coast",
+      "application": "与电机J=.0482相加；叶片损伤再按同几何扣减一次；不恢复旧0.12",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "suter_WH_offset",
+      "nominal": 0,
+      "levels": [
+        -0.06,
+        0,
+        0.06
+      ],
+      "unit": "1",
+      "source": "v8/step2_4/design.json",
+      "basis": "Suter图读数敏感性；只用于厂家域外",
+      "param_source": "demo",
+      "group": "coast",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "suter_WM_offset",
+      "nominal": 0,
+      "levels": [
+        -0.06,
+        0,
+        0.06
+      ],
+      "unit": "1",
+      "source": "v8/step2_4/design.json",
+      "basis": "Suter转矩图读数敏感性；只用于厂家域外",
+      "param_source": "demo",
+      "group": "coast",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "shutoff_power_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "v8/step2_3/design.json",
+      "basis": "已登记关死点功率±20%",
+      "param_source": "demo",
+      "group": "coast",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "shutoff_beta",
+      "nominal": 0.8,
+      "levels": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "unit": "1",
+      "source": "v8/step2_4/design.json",
+      "basis": "已登记零流轴推力系数范围",
+      "param_source": "demo",
+      "group": "coast",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "blade_hydraulic_equivalence_factor",
+      "nominal": 1,
+      "levels": [
+        0.5,
+        1,
+        1.5
+      ],
+      "unit": "1",
+      "source": "v8/step3/review_v0_4/REGISTRATION.md",
+      "basis": "单叶片等效切割转换未经验证；0.5/1.5为新设计范围",
+      "param_source": "demo",
+      "group": "blade",
+      "application": "只乘几何到等效切割变化的近似系数，缺口l=1/2/4mm不变；质量/惯量仍按原几何，不再按扬程定义",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "blade_thickness_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "3mm叶片厚度demo，±20%设计范围",
+      "param_source": "demo",
+      "group": "blade",
+      "application": "质量、质心、不平衡和惯量由同一厚度统一推导；受损叶片数1固定",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "coupling_KC_factor",
+      "nominal": 1,
+      "levels": [
+        0.7,
+        1,
+        1.3
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "原联轴器K/C矩阵共同±30%设计范围，平行/角度各固定偏移档",
+      "param_source": "demo",
+      "group": "misalignment",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "eccentric_KhCh_factor",
+      "nominal": 1,
+      "levels": [
+        0.5,
+        1,
+        1.5
+      ],
+      "unit": "1",
+      "source": "outputs/V8_Step1_FROZEN/config_candidate.json",
+      "basis": "Kh=2e4N/m,Ch=10Ns/m均无泵侧标定；共同±50%设计范围",
+      "param_source": "demo",
+      "group": "eccentric",
+      "application": "multiply nominal physical input; both healthy and fault share the same value",
+      "range_is_confidence_interval": false
+    },
+    {
+      "id": "ring_loss_factor",
+      "nominal": 1,
+      "levels": [
+        0.8,
+        1,
+        1.2
+      ],
+      "unit": "1",
+      "source": "v8/step3/review_v0_4/REGISTRATION.md",
+      "basis": "Gülich摩擦/进出口损失总和±20%设计范围，非文献置信限",
+      "param_source": "demo",
+      "group": "ring",
+      "application": "仅口环变体；几何严重度固定。不得作用于主端面密封替代结果",
+      "range_is_confidence_interval": false
+    }
+  ],
+  "parent_parameter_values_sha256": "404c02a1ba90ccae7acca4f4dfbdb6082669915408822f29f97813620ebcb175",
+  "parameter_ranges_unchanged": true,
+  "screening_scenario_file": "parameter_scenarios_45.json",
+  "selection_rule_file": "screening_protocol.json",
+  "interval_rule_file": "interval_protocol.json",
+  "selected_parameter_ids": null,
+  "selection_status": "NOT_RUN",
+  "design": "PB44 + nominal; 40 original low/high pairs; top3 per fixed class",
+  "interval": "one shared union; OA16/32 + nominal at 25C; environmental nominal-only check",
+  "uncertainty_scope": "仅代表所选参数在该正交设计下的离散组合，可能低估不确定性；不是全参数空间包络或概率置信区间。",
+  "no_post_result_changes": true,
+  "fixed_not_varied": [
+    "已批准严重度、G2.5健康残余和固定相位；不平衡主档是总量；不按敏感性转子质量重算等级",
+    "R2同步设定240/270/300、K=100000/130000/225000、静扬程8m；不是实际转速边界",
+    "两站已核实滚珠数/直径/节圆；名义KH随E/沟曲率计算，cH另变；CWRU6205不变",
+    "6308 z_h=0、6208浮动恒力、预载与水力推力同向、联轴器无轴向力、保持架无接触角反馈；这些是结构限制，不以参数扰动冒充结构验证",
+    "Gba=Gof=0、工艺侧隔离、无油粒子进入通道；缺机制不是参数0的不确定性",
+    "未辨识的结构模态/实际传感器安装/油路模型差异不在数值情景包络内，单列用途限制",
+    "泵曲线η不与H/P2独立随机；球几何、材质密度、端面环径、口环几何等固定研究构型不是已知实泵真值。"
+  ],
+  "missing_path_policy": "Any required screening pair failure blocks that output class only. Preserve all missing run IDs and reasons; never average only successful screening cases. Form the union from complete top3 rankings of the other pre-registered eligible output classes. Do not truncate the union or add replacement classes.",
+  "execution_budget_file": "run_budget.json",
+  "runtime_estimate_file": "runtime_estimate.json"
+}

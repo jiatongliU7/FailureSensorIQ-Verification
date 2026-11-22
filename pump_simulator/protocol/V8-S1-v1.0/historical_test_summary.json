@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "V3/V4/V5/V6 + 可信度层",
+    "counts": "40+32+50+85=207；新增可信度70；共277",
+    "result": "历史全部通过",
+    "file": "outputs/PumpSimulator_V6/results/trust_reference_run/completion.json"
+  },
+  {
+    "stage": "CWRU第三轮一次修订后的完整检查",
+    "counts": "历史378 + 资格断言372 + 适配27 = 777",
+    "result": "历史777通过；另交付审计75/75，isequaln 12组，保护文件818无变化",
+    "file": "outputs/CWRU_Round3_Revision1_20261105/experiment_audit.json"
+  },
+  {
+    "stage": "本次V8第一步",
+    "counts": "模型测试重跑0；仿真运行0；新缺陷MAT读取0",
+    "result": "只执行文档/定义结构审计；不以历史通过替代V8新配置验证",
+    "file": "delivery_audit.json"
+  }
+]

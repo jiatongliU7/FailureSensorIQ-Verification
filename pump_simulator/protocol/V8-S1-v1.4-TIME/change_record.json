@@ -1,0 +1,23 @@
+{
+  "version": "V8-S1-v1.4-TIME",
+  "registered_at_UTC": "2026-11-08T17:44:51.395630+00:00",
+  "protocol_frozen": true,
+  "authority": "User authorized TIME-only independent OA amendment",
+  "parent_version": "V8-S1-v1.3",
+  "param_source": "demo",
+  "realPumpValidated": false,
+  "parent_commit": "c794d67ea37f9ff627ecffe9b0e2cf0acb4e020a",
+  "changes": [
+    "Enable prospective TIME sensitivity on qualified QS coast domain",
+    "Independent PB44 at OP06 and OA16 of TIME top3",
+    "Eight coast-cell path/layer gates explicit"
+  ],
+  "unchanged": [
+    "All 40 ranges/order, thresholds, error budgets and main-experiment selection",
+    "All physical source/default parameters",
+    "CWRU evidence, demo labels, realPumpValidated=false"
+  ],
+  "old_files_overwritten": false,
+  "screening_executed": false,
+  "nonzero_fault_simulations_executed": false
+}
