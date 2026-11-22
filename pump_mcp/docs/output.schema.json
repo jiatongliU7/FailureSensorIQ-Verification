@@ -1,0 +1,5721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pump v1.10 lookup output schemas",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/case_output"
+    },
+    {
+      "$ref": "#/$defs/relation"
+    }
+  ],
+  "$defs": {
+    "case": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "v1.10 case with old and post-hoc revised relation assessment",
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable archived case identifier, unique across experiments."
+        },
+        "healthy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact paired reference case, matching operating point, ambient temperature and experiment."
+        },
+        "batch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Frozen batch: NOM25, ENV15, ENV35, TIME_NOM or TIME_L12."
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One-based index within batch."
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "NOM parameter scenario only."
+        },
+        "fault_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact fault enum in tools.json; healthy is not a fault."
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Integer registered level, healthy=0. Not a universal severity scale across fault families."
+        },
+        "ambient_C": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ambient temperature in degC; inlet liquid remains at its separately registered 25 degC."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Final campaign COMPLETE or CANCELLED; COMPLETE does not imply every sensor is implemented."
+        },
+        "run_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original execution result; distinct from sensor numerical readiness and verdict."
+        },
+        "wall_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Elapsed selected archived attempt in seconds, excluding queue; not total campaign or all retries."
+        },
+        "numerical_policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registered numerical refinement policy for this case."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original final case completion or cancellation explanation."
+        },
+        "export_version": {
+          "const": "MCP-V1.10-DATA-v0.3"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Frozen v1.10 model/campaign registration identifier."
+        },
+        "operations_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Separate reader/resume operations registration."
+        },
+        "closeout_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Separate final aggregation/closeout registration."
+        },
+        "source_code_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Archived v1.10 source fingerprint, not an individual file hash."
+        },
+        "op": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OP01..OP09; discrete archived operating-point identifier. Actual speeds and flows are reported in the result tables."
+        },
+        "experiment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "steady powered window or independent coast-down test; required to disambiguate lookup."
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Only primary in this final table."
+        },
+        "raw_features_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original v1.10 response available locally; false can coexist with preserved final paired metrics."
+        },
+        "raw_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Local provenance location of archived response; null if missing."
+        },
+        "archived_attempt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Historical cloud archive path for final selected attempt; not an instruction to connect."
+        },
+        "paired_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "JSON pointer into final summary.json; retained independently of raw-feature availability."
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Always false; numerical qualification is not experimental pump validation."
+        },
+        "coast_down_time": {
+          "$ref": "#/$defs/coast_down_time_1"
+        },
+        "fluid_leakage": {
+          "$ref": "#/$defs/fluid_leakage_14"
+        },
+        "length_measurement": {
+          "$ref": "#/$defs/length_measurement_23"
+        },
+        "oil_debris": {
+          "$ref": "#/$defs/oil_debris_30"
+        },
+        "oil_leakage": {
+          "$ref": "#/$defs/oil_debris_30"
+        },
+        "power": {
+          "$ref": "#/$defs/power_35"
+        },
+        "pressure": {
+          "$ref": "#/$defs/fluid_leakage_14"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed_40"
+        },
+        "temperature": {
+          "$ref": "#/$defs/temperature_42"
+        },
+        "vibration": {
+          "$ref": "#/$defs/vibration_48"
+        }
+      },
+      "required": [
+        "case_id",
+        "healthy_id",
+        "batch",
+        "index",
+        "scenario_id",
+        "fault_type",
+        "severity",
+        "ambient_C",
+        "status",
+        "run_status",
+        "wall_s",
+        "numerical_policy",
+        "reason",
+        "export_version",
+        "model_version",
+        "operations_version",
+        "closeout_version",
+        "source_code_sha256",
+        "op",
+        "experiment",
+        "variant",
+        "raw_features_available",
+        "raw_source",
+        "archived_attempt",
+        "paired_source",
+        "real_pump_validated",
+        "coast_down_time",
+        "fluid_leakage",
+        "length_measurement",
+        "oil_debris",
+        "oil_leakage",
+        "power",
+        "pressure",
+        "speed",
+        "temperature",
+        "vibration"
+      ],
+      "additionalProperties": false
+    },
+    "case_output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "export_version",
+        "model_version",
+        "status",
+        "simulation_executed",
+        "case",
+        "warnings",
+        "available_alternatives"
+      ],
+      "properties": {
+        "export_version": {
+          "const": "MCP-V1.10-DATA-v0.3"
+        },
+        "model_version": {
+          "const": "V8-S1-v1.10-GCP-ENVFIX"
+        },
+        "status": {
+          "enum": [
+            "FOUND",
+            "PARTIAL",
+            "CANCELLED",
+            "NOT_AVAILABLE"
+          ]
+        },
+        "simulation_executed": {
+          "const": false
+        },
+        "case": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/anyOf_50"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "available_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "fault_type",
+              "severity",
+              "op",
+              "ambient_C",
+              "experiment",
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "fault_type": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "integer"
+              },
+              "op": {
+                "type": "string"
+              },
+              "ambient_C": {
+                "type": "number"
+              },
+              "experiment": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NOT_AVAILABLE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "case": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "case": {
+                "$ref": "#/$defs/anyOf_50"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "fault": {
+          "type": "string"
+        },
+        "sensor": {
+          "type": "string"
+        },
+        "fault_model_id": {
+          "type": "string"
+        },
+        "sensor_model_id": {
+          "type": "string"
+        },
+        "dataset_label": {
+          "type": "string"
+        },
+        "dataset_label_en": {
+          "type": "string"
+        },
+        "simulation_conclusion": {
+          "type": "string"
+        },
+        "simulation_conclusion_cn": {
+          "type": "string"
+        },
+        "dataset_agreement": {
+          "type": "string"
+        },
+        "dataset_agreement_cn": {
+          "type": "string"
+        },
+        "old_simulation_conclusion": {
+          "type": "string"
+        },
+        "old_simulation_result_cn": {
+          "type": "string"
+        },
+        "old_dataset_agreement_cn": {
+          "type": "string"
+        },
+        "changed": {
+          "type": "boolean"
+        },
+        "change_reason": {
+          "type": "string"
+        },
+        "n_valid_conditions": {
+          "type": "integer"
+        },
+        "detectable_operating_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supported_operating_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "detectable_condition_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string"
+              },
+              "fault_case_id": {
+                "type": "string"
+              },
+              "healthy_case_id": {
+                "type": "string"
+              },
+              "actual_fault_rpm": {
+                "type": "number"
+              },
+              "actual_healthy_rpm": {
+                "type": "number"
+              },
+              "fault_flow_m3_h": {
+                "type": "number"
+              },
+              "healthy_flow_m3_h": {
+                "type": "number"
+              },
+              "r": {
+                "type": "number"
+              },
+              "numerical_r_bounds": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "fault_case_id",
+              "healthy_case_id",
+              "actual_fault_rpm",
+              "actual_healthy_rpm",
+              "fault_flow_m3_h",
+              "healthy_flow_m3_h",
+              "r",
+              "numerical_r_bounds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "detectable_speed_rpm_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_speed_rpm_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_flow_m3_h_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_flow_m3_h_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_healthy_speed_rpm_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_healthy_speed_rpm_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_healthy_flow_m3_h_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_healthy_flow_m3_h_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operating_range_note": {
+          "type": "string"
+        },
+        "operating_range_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r_valid_count": {
+          "type": "integer"
+        },
+        "r_by_op": {
+          "type": "object",
+          "properties": {
+            "OP01": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP02": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP03": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP04": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP05": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP06": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP07": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP08": {
+              "$ref": "#/$defs/OP01_51"
+            },
+            "OP09": {
+              "$ref": "#/$defs/OP01_51"
+            }
+          },
+          "required": [
+            "OP01",
+            "OP02",
+            "OP03",
+            "OP04",
+            "OP05",
+            "OP06",
+            "OP07",
+            "OP08",
+            "OP09"
+          ],
+          "additionalProperties": false
+        },
+        "r_definition": {
+          "type": "string"
+        },
+        "coverage": {
+          "type": "string"
+        },
+        "path_status": {
+          "type": "string"
+        },
+        "physical_reason_en": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        },
+        "relation_data_version": {
+          "type": "string"
+        },
+        "case_data_version": {
+          "type": "string"
+        },
+        "decision_rule_version": {
+          "type": "string"
+        },
+        "old_decision_rule": {
+          "type": "string"
+        },
+        "is_post_hoc": {
+          "type": "boolean"
+        },
+        "severity": {
+          "type": "integer"
+        },
+        "ambient_C": {
+          "type": "integer"
+        },
+        "scenario_id": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "experiment": {
+          "type": "string"
+        },
+        "environment_status": {
+          "type": "string"
+        },
+        "environment_missing_or_uncertain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "environment_flips": {
+          "type": "array",
+          "items": {
+            "type": "null"
+          }
+        },
+        "definition_dependent": {
+          "type": "boolean"
+        },
+        "vibration_review_status": {
+          "type": "string"
+        },
+        "real_pump_validated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "claim_id",
+        "fault",
+        "sensor",
+        "fault_model_id",
+        "sensor_model_id",
+        "dataset_label",
+        "dataset_label_en",
+        "simulation_conclusion",
+        "simulation_conclusion_cn",
+        "dataset_agreement",
+        "dataset_agreement_cn",
+        "old_simulation_conclusion",
+        "old_simulation_result_cn",
+        "old_dataset_agreement_cn",
+        "changed",
+        "change_reason",
+        "n_valid_conditions",
+        "detectable_operating_points",
+        "supported_operating_points",
+        "detectable_condition_details",
+        "detectable_speed_rpm_min",
+        "detectable_speed_rpm_max",
+        "detectable_flow_m3_h_min",
+        "detectable_flow_m3_h_max",
+        "detectable_healthy_speed_rpm_min",
+        "detectable_healthy_speed_rpm_max",
+        "detectable_healthy_flow_m3_h_min",
+        "detectable_healthy_flow_m3_h_max",
+        "operating_range_note",
+        "operating_range_missing_reason",
+        "r_min",
+        "r_median",
+        "r_max",
+        "r_valid_count",
+        "r_by_op",
+        "r_definition",
+        "coverage",
+        "path_status",
+        "physical_reason_en",
+        "limitations",
+        "model_version",
+        "relation_data_version",
+        "case_data_version",
+        "decision_rule_version",
+        "old_decision_rule",
+        "is_post_hoc",
+        "severity",
+        "ambient_C",
+        "scenario_id",
+        "variant",
+        "experiment",
+        "environment_status",
+        "environment_missing_or_uncertain",
+        "environment_flips",
+        "definition_dependent",
+        "vibration_review_status",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false,
+      "title": "One exact v1.10 relation summary with original FailureSensorIQ names"
+    },
+    "coast_down_time_1": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_2"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_2": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "type": "null"
+        },
+        "numerical_r_bounds": {
+          "type": "null"
+        },
+        "numerical_r_error": {
+          "type": "null"
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_3"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_6"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "measurements_3": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_4"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_4": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/items_5"
+      }
+    },
+    "items_5": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "absolute_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_main": {
+          "type": "null"
+        },
+        "threshold_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "type": "null"
+        },
+        "numerical_r_bounds": {
+          "type": "null"
+        },
+        "numerical_r_error": {
+          "type": "null"
+        },
+        "feature_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_budget": {
+          "type": "null"
+        },
+        "threshold_numerical_bounds": {
+          "type": "null"
+        },
+        "formal_feature_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurement_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "feature_key",
+        "unit",
+        "value",
+        "healthy_value",
+        "signed_delta",
+        "absolute_delta",
+        "delta_kind",
+        "threshold_main",
+        "threshold_profile",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "feature_numerical_error",
+        "healthy_numerical_error",
+        "delta_numerical_error",
+        "numerical_budget",
+        "threshold_numerical_bounds",
+        "formal_feature_ready",
+        "component_eligible",
+        "component_numerical_state",
+        "component_reason",
+        "value_missing_reason",
+        "healthy_missing_reason",
+        "error_missing_reason",
+        "value_source",
+        "healthy_source",
+        "measurement_point",
+        "value_kind"
+      ],
+      "additionalProperties": false
+    },
+    "relation_assessment_6": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_7"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_7": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_post_hoc": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_in_scope": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope_8"
+        },
+        "changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old": {
+          "$ref": "#/$defs/old_10"
+        },
+        "revised": {
+          "$ref": "#/$defs/revised_12"
+        },
+        "n_valid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "not_detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertain_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "type": "null"
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "decision_version",
+        "is_post_hoc",
+        "case_in_scope",
+        "case_scope_reason",
+        "scope",
+        "changed",
+        "change_reason",
+        "old",
+        "revised",
+        "n_valid",
+        "valid_conditions",
+        "detectable_conditions",
+        "not_detectable_conditions",
+        "uncertain_conditions",
+        "environment",
+        "definition_dependent",
+        "scope_note",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false
+    },
+    "scope_8": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_9"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_9": {
+      "type": "object",
+      "properties": {
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ambient_C": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experiment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "registered_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "model_version",
+        "scenario_id",
+        "variant",
+        "severity",
+        "ambient_C",
+        "experiment",
+        "registered_conditions"
+      ],
+      "additionalProperties": false
+    },
+    "old_10": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_11"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_11": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physical_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "simulation_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scientific_verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "policy_id",
+        "physical_result",
+        "simulation_result",
+        "agreement",
+        "scientific_verdict",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "revised_12": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_13"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_13": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physical_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "simulation_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation_conclusion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation_conclusion_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scientific_verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supported_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "policy_id",
+        "physical_result",
+        "simulation_result",
+        "relation_conclusion",
+        "relation_conclusion_label",
+        "agreement",
+        "scientific_verdict",
+        "supported_conditions",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "fluid_leakage_14": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_15"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_15": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_16"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_19"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "measurements_16": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_17"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_17": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/items_18"
+      }
+    },
+    "items_18": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "absolute_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_main": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_numerical_error": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_numerical_error": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_numerical_error": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_budget": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_numerical_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formal_feature_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurement_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "feature_key",
+        "unit",
+        "value",
+        "healthy_value",
+        "signed_delta",
+        "absolute_delta",
+        "delta_kind",
+        "threshold_main",
+        "threshold_profile",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "feature_numerical_error",
+        "healthy_numerical_error",
+        "delta_numerical_error",
+        "numerical_budget",
+        "threshold_numerical_bounds",
+        "formal_feature_ready",
+        "component_eligible",
+        "component_numerical_state",
+        "component_reason",
+        "value_missing_reason",
+        "healthy_missing_reason",
+        "error_missing_reason",
+        "value_source",
+        "healthy_source",
+        "measurement_point",
+        "value_kind"
+      ],
+      "additionalProperties": false
+    },
+    "relation_assessment_19": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_20"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_20": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_post_hoc": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_in_scope": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope_8"
+        },
+        "changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old": {
+          "$ref": "#/$defs/old_10"
+        },
+        "revised": {
+          "$ref": "#/$defs/revised_21"
+        },
+        "n_valid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "not_detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertain_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "type": "null"
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "decision_version",
+        "is_post_hoc",
+        "case_in_scope",
+        "case_scope_reason",
+        "scope",
+        "changed",
+        "change_reason",
+        "old",
+        "revised",
+        "n_valid",
+        "valid_conditions",
+        "detectable_conditions",
+        "not_detectable_conditions",
+        "uncertain_conditions",
+        "environment",
+        "definition_dependent",
+        "scope_note",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false
+    },
+    "revised_21": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_22"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_22": {
+      "type": "object",
+      "properties": {
+        "policy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "physical_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "simulation_result": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation_conclusion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relation_conclusion_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agreement": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scientific_verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supported_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "policy_id",
+        "physical_result",
+        "simulation_result",
+        "relation_conclusion",
+        "relation_conclusion_label",
+        "agreement",
+        "scientific_verdict",
+        "supported_conditions",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "length_measurement_23": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_24"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_24": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_25"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_28"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "measurements_25": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_26"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_26": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/items_27"
+      }
+    },
+    "items_27": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "absolute_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_main": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_budget": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_numerical_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formal_feature_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurement_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "feature_key",
+        "unit",
+        "value",
+        "healthy_value",
+        "signed_delta",
+        "absolute_delta",
+        "delta_kind",
+        "threshold_main",
+        "threshold_profile",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "feature_numerical_error",
+        "healthy_numerical_error",
+        "delta_numerical_error",
+        "numerical_budget",
+        "threshold_numerical_bounds",
+        "formal_feature_ready",
+        "component_eligible",
+        "component_numerical_state",
+        "component_reason",
+        "value_missing_reason",
+        "healthy_missing_reason",
+        "error_missing_reason",
+        "value_source",
+        "healthy_source",
+        "measurement_point",
+        "value_kind"
+      ],
+      "additionalProperties": false
+    },
+    "relation_assessment_28": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_29"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_29": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_post_hoc": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_in_scope": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope_8"
+        },
+        "changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old": {
+          "$ref": "#/$defs/old_10"
+        },
+        "revised": {
+          "$ref": "#/$defs/revised_12"
+        },
+        "n_valid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "not_detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertain_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "type": "null"
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "decision_version",
+        "is_post_hoc",
+        "case_in_scope",
+        "case_scope_reason",
+        "scope",
+        "changed",
+        "change_reason",
+        "old",
+        "revised",
+        "n_valid",
+        "valid_conditions",
+        "detectable_conditions",
+        "not_detectable_conditions",
+        "uncertain_conditions",
+        "environment",
+        "definition_dependent",
+        "scope_note",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false
+    },
+    "oil_debris_30": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_31"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_31": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "type": "null"
+        },
+        "numerical_r_bounds": {
+          "type": "null"
+        },
+        "numerical_r_error": {
+          "type": "null"
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_32"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_6"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "measurements_32": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_33"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_33": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/items_34"
+      }
+    },
+    "items_34": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "type": "null"
+        },
+        "healthy_value": {
+          "type": "null"
+        },
+        "signed_delta": {
+          "type": "null"
+        },
+        "absolute_delta": {
+          "type": "null"
+        },
+        "delta_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_main": {
+          "type": "null"
+        },
+        "threshold_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "type": "null"
+        },
+        "numerical_r_bounds": {
+          "type": "null"
+        },
+        "numerical_r_error": {
+          "type": "null"
+        },
+        "feature_numerical_error": {
+          "type": "null"
+        },
+        "healthy_numerical_error": {
+          "type": "null"
+        },
+        "delta_numerical_error": {
+          "type": "null"
+        },
+        "numerical_budget": {
+          "type": "null"
+        },
+        "threshold_numerical_bounds": {
+          "type": "null"
+        },
+        "formal_feature_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_source": {
+          "type": "null"
+        },
+        "healthy_source": {
+          "type": "null"
+        },
+        "measurement_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "feature_key",
+        "unit",
+        "value",
+        "healthy_value",
+        "signed_delta",
+        "absolute_delta",
+        "delta_kind",
+        "threshold_main",
+        "threshold_profile",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "feature_numerical_error",
+        "healthy_numerical_error",
+        "delta_numerical_error",
+        "numerical_budget",
+        "threshold_numerical_bounds",
+        "formal_feature_ready",
+        "component_eligible",
+        "component_numerical_state",
+        "component_reason",
+        "value_missing_reason",
+        "healthy_missing_reason",
+        "error_missing_reason",
+        "value_source",
+        "healthy_source",
+        "measurement_point",
+        "value_kind"
+      ],
+      "additionalProperties": false
+    },
+    "power_35": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_36"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_36": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_37"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_19"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "measurements_37": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_38"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_38": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/items_39"
+      }
+    },
+    "items_39": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "signed_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "absolute_delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_main": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "feature_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_numerical_error": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delta_numerical_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_budget": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "threshold_numerical_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formal_feature_ready": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "component_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "healthy_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurement_point": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "value_kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "feature_key",
+        "unit",
+        "value",
+        "healthy_value",
+        "signed_delta",
+        "absolute_delta",
+        "delta_kind",
+        "threshold_main",
+        "threshold_profile",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "feature_numerical_error",
+        "healthy_numerical_error",
+        "delta_numerical_error",
+        "numerical_budget",
+        "threshold_numerical_bounds",
+        "formal_feature_ready",
+        "component_eligible",
+        "component_numerical_state",
+        "component_reason",
+        "value_missing_reason",
+        "healthy_missing_reason",
+        "error_missing_reason",
+        "value_source",
+        "healthy_source",
+        "measurement_point",
+        "value_kind"
+      ],
+      "additionalProperties": false
+    },
+    "speed_40": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_41"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_41": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_16"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_28"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "temperature_42": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_43"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_43": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_25"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_44"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "relation_assessment_44": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_45"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_45": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_post_hoc": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_in_scope": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "case_scope_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/scope_8"
+        },
+        "changed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old": {
+          "$ref": "#/$defs/old_10"
+        },
+        "revised": {
+          "$ref": "#/$defs/revised_12"
+        },
+        "n_valid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "not_detectable_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uncertain_conditions": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "environment": {
+          "$ref": "#/$defs/environment_46"
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "decision_version",
+        "is_post_hoc",
+        "case_in_scope",
+        "case_scope_reason",
+        "scope",
+        "changed",
+        "change_reason",
+        "old",
+        "revised",
+        "n_valid",
+        "valid_conditions",
+        "detectable_conditions",
+        "not_detectable_conditions",
+        "uncertain_conditions",
+        "environment",
+        "definition_dependent",
+        "scope_note",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false
+    },
+    "environment_46": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_47"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_47": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flips": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "null"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "missing_or_uncertain": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cancelled_case_ids": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "category",
+        "flips",
+        "missing_or_uncertain",
+        "reason",
+        "status",
+        "cancelled_case_ids"
+      ],
+      "additionalProperties": false
+    },
+    "vibration_48": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/anyOf_49"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "anyOf_49": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_original": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_error": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_state": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_dependent": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "measurements": {
+          "$ref": "#/$defs/measurements_25"
+        },
+        "relation_assessment": {
+          "$ref": "#/$defs/relation_assessment_19"
+        },
+        "relation_assessment_missing_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "claim_id",
+        "coverage",
+        "coverage_original",
+        "coverage_scope",
+        "path_status",
+        "verdict",
+        "r",
+        "numerical_r_bounds",
+        "numerical_r_error",
+        "numerical_state",
+        "eligible",
+        "reason",
+        "definition_dependent",
+        "measurements",
+        "relation_assessment",
+        "relation_assessment_missing_reason"
+      ],
+      "additionalProperties": false
+    },
+    "anyOf_50": {
+      "title": "v1.10 case with old and post-hoc revised relation assessment",
+      "type": "object",
+      "properties": {
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Immutable archived case identifier, unique across experiments."
+        },
+        "healthy_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact paired reference case, matching operating point, ambient temperature and experiment."
+        },
+        "batch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Frozen batch: NOM25, ENV15, ENV35, TIME_NOM or TIME_L12."
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "One-based index within batch."
+        },
+        "scenario_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "NOM parameter scenario only."
+        },
+        "fault_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact fault enum in tools.json; healthy is not a fault."
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Integer registered level, healthy=0. Not a universal severity scale across fault families."
+        },
+        "ambient_C": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Ambient temperature in degC; inlet liquid remains at its separately registered 25 degC."
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Final campaign COMPLETE or CANCELLED; COMPLETE does not imply every sensor is implemented."
+        },
+        "run_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original execution result; distinct from sensor numerical readiness and verdict."
+        },
+        "wall_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Elapsed selected archived attempt in seconds, excluding queue; not total campaign or all retries."
+        },
+        "numerical_policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Registered numerical refinement policy for this case."
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original final case completion or cancellation explanation."
+        },
+        "export_version": {
+          "const": "MCP-V1.10-DATA-v0.3"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Frozen v1.10 model/campaign registration identifier."
+        },
+        "operations_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Separate reader/resume operations registration."
+        },
+        "closeout_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Separate final aggregation/closeout registration."
+        },
+        "source_code_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Archived v1.10 source fingerprint, not an individual file hash."
+        },
+        "op": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "OP01..OP09; discrete archived operating-point identifier. Actual speeds and flows are reported in the result tables."
+        },
+        "experiment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "steady powered window or independent coast-down test; required to disambiguate lookup."
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Only primary in this final table."
+        },
+        "raw_features_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Original v1.10 response available locally; false can coexist with preserved final paired metrics."
+        },
+        "raw_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Local provenance location of archived response; null if missing."
+        },
+        "archived_attempt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Historical cloud archive path for final selected attempt; not an instruction to connect."
+        },
+        "paired_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "JSON pointer into final summary.json; retained independently of raw-feature availability."
+        },
+        "real_pump_validated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Always false; numerical qualification is not experimental pump validation."
+        },
+        "coast_down_time": {
+          "$ref": "#/$defs/coast_down_time_1"
+        },
+        "fluid_leakage": {
+          "$ref": "#/$defs/fluid_leakage_14"
+        },
+        "length_measurement": {
+          "$ref": "#/$defs/length_measurement_23"
+        },
+        "oil_debris": {
+          "$ref": "#/$defs/oil_debris_30"
+        },
+        "oil_leakage": {
+          "$ref": "#/$defs/oil_debris_30"
+        },
+        "power": {
+          "$ref": "#/$defs/power_35"
+        },
+        "pressure": {
+          "$ref": "#/$defs/fluid_leakage_14"
+        },
+        "speed": {
+          "$ref": "#/$defs/speed_40"
+        },
+        "temperature": {
+          "$ref": "#/$defs/temperature_42"
+        },
+        "vibration": {
+          "$ref": "#/$defs/vibration_48"
+        }
+      },
+      "required": [
+        "case_id",
+        "healthy_id",
+        "batch",
+        "index",
+        "scenario_id",
+        "fault_type",
+        "severity",
+        "ambient_C",
+        "status",
+        "run_status",
+        "wall_s",
+        "numerical_policy",
+        "reason",
+        "export_version",
+        "model_version",
+        "operations_version",
+        "closeout_version",
+        "source_code_sha256",
+        "op",
+        "experiment",
+        "variant",
+        "raw_features_available",
+        "raw_source",
+        "archived_attempt",
+        "paired_source",
+        "real_pump_validated"
+      ],
+      "additionalProperties": false
+    },
+    "OP01_51": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "numerical_r_bounds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "r",
+        "numerical_r_bounds",
+        "valid",
+        "category"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

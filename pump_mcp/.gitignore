@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+raw/
+waveforms/
+*.mat
+*.h5
+*.hdf5
+.DS_Store
