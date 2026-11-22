@@ -20,6 +20,10 @@ This work complements the public [FailureSensorIQ](https://github.com/IBM/Failur
 
 ---
 
+## Decision workflow
+
+Use the [decision workflow](workflow/README.md) to combine a literature report with matched healthy and fault simulation outputs. The OP05 example runs directly from the saved simulator outputs.
+
 ## Motivation
 
 Condition-based maintenance needs trustworthy links from failure modes to sensors under real operating conditions. Model answers and dataset mappings can still be:
