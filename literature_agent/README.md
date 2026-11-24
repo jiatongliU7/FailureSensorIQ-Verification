@@ -2,7 +2,89 @@
 
 可运行的研究原型：将一条“设备—故障—传感器”的**明确命题**交给文献检索与证据验证流程，输出可追溯的文献证据、结论、运行指标和仿真交接信息。保留可替换的模型接口、文献 API 接口、REST API、MCP 和旧版 CLI。
 
-**代码已实现，不代表科学准确度已验证。** 示例语料是明确标记的虚构软件测试数据。当前交付不含真实 FailureSensorIQ 数据集、50 条人工金标准、商业模型密钥或 MATLAB 模型。真实研究需要导入论文、配置模型并在人工标注集上评估。
+**代码已实现，不代表科学准确度已验证。** 示例语料是明确标记的虚构软件测试数据。当前交付提供 FailureSensorIQ 正向关系的模板转换器，但不内置上游数据集、50 条人工金标准、商业模型密钥或 MATLAB 模型。真实研究需要导入论文、配置模型并在人工标注集上评估。
+
+## 关系对 → 必填清单 → simulator 输入准备
+
+新增独立路径，直接输入 `asset / fault / sensor`，不要求先写完整 claim。原 `verify` 继续用于独立 literature-only 对照；`prepare` 不输出 relation verdict。
+
+```text
+原始关系对
+  → 确定性规则生成必填清单、单位、依赖原因和检索目标
+  → 所有待取证物理参数初始化为 null（包括基础参数）
+  → 按 common / fault / observation / module 交错安排查询
+  → 模型从文献原句提取参数值、单位、场景和句子编号
+  → 程序校验原文、数值、类型、单位换算、范围及冲突
+  → 未填写字段驱动下一轮补搜
+  → 返回参数、缺口、出处、阻塞原因及候选 simulator 输入
+```
+
+只查看清单，无检索、模型调用或数据库写入：
+
+```bash
+python3 -m literature_agent requirements \
+  --asset pump --fault 'bearing wear' --sensor temperature
+```
+
+用已有虚构本地语料检查软件连接，不调用模型：
+
+```bash
+python3 -m literature_agent --config examples/config.local.json prepare \
+  --asset pump --fault 'bearing wear' --sensor temperature --dry-run
+```
+
+真实检索/抽取使用配置好的模型和真实语料或文献源，去掉 `--dry-run`：
+
+```bash
+python3 -m literature_agent --config examples/config.openai.sol.multiround.json prepare \
+  --asset pump --fault 'bearing wear' --sensor temperature
+```
+
+该命令可能调用收费模型。密钥按下文方式显式加载；程序不会自动读取 `.env`。全程沿用配置中的轮次、查询和模型调用上限。每次报告和事件写入 `data_dir`；准备报告为 JSON，包含 `requirements`、`simulation_handoff`、剩余 `retrieval_targets`、原文定位和调用记录。
+
+### 固定规则与状态
+
+默认规则位于 `literature_agent/rules/pump.json`，按工作区 `PUMP_SIMULATOR_REQUIREMENTS.md` 整理，识别上游 pump 的 8 个 fault 和 10 个 sensor 标签。**它是 `status=draft` 的设计清单，字段和故障映射仍需与 simulator 源码核对，不能作为已经实现全部物理机制的证明。** 草案模式下，即使提取齐全部字段，`ready_to_simulate` 仍为 false。
+
+规则包含版本、来源、字段定义、公共必填项、模块依赖、fault 和 sensor 对应表。程序只合并这些固定依赖；模型返回的字段列表或默认值不能修改它们。`execution=targeted` 选择本次依赖；`execution=full` 保留全部模块和观测依赖，即使目标 sensor 改变也不省略完整模型所需参数。
+
+可以在服务端配置中用 `requirements_path` 指定与实际 simulator 一致的规则文件，路径相对配置文件位置解析。客户端不能通过 REST/MCP 指定规则路径。按实际函数/配置接口、模型方程和后处理依赖逐项核对后，可将规则标为 `confirmed`；这只表示输入契约已核对，不代表模型已通过真实设备验证。
+
+每个字段的最小定义示例（无物理默认值）：
+
+```json
+{
+  "thermal_capacity": {
+    "label": "测温部件有效热容",
+    "type": "number",
+    "unit": "J/K",
+    "exclusive_minimum": 0,
+    "search_terms": "pump bearing thermal capacity experimental model"
+  }
+}
+```
+
+支持 `number / string / table`；table 为原文明确给出的两列数值点。字符串必须是原文片段，数值必须出现在所引原句中。常见单位由显式转换表换算；未支持的单位返回缺口，不执行模型生成的公式。区间保留为抽取限制，不自动选取中点。零是有效值，布尔值、NaN、虚构引文和超范围值不算完成。
+
+`simulation_handoff` 区分：
+
+- `parameters` / `missing`：字段值及仍缺的字段；初始全部为 null。
+- `invalid` / `conflicts`：不合格证据和冲突参数，保留原因，不以多数票或后值覆盖前值。
+- `inputs_complete`：必填项均已获得通过机械检查的值。
+- `blockers`：规则草案、场景待协调、虚构语料或执行错误等。
+- `ready_to_simulate` / `simulator_input`：只有输入齐备且无上述阻塞才提供候选输入字典；不等于科学验证通过，也不运行 simulator。
+
+不同文档、设备或实验场景的参数不会静默拼成可运行配置；它们保留在证据中并标记 `parameter_scopes_require_reconciliation`。引用与数值检查不能机械证明适用性，模型的适用性判断仍需独立检查。未知 asset/fault/sensor 在检索前返回 unsupported，不以“无缺参”冒充支持。
+
+Python / REST / MCP 入口：
+
+```python
+relation = {"asset": "pump", "fault": "bearing wear", "sensor": "temperature"}
+plan = agent.requirements(relation)
+report = agent.prepare_simulation(relation, dry_run=True)
+```
+
+REST：`POST /v1/requirements` 接收 `{"relation": {...}}`；`POST /v1/prepare` 接收 `{"relation": {...}, "dry_run": true}`。MCP 工具为 `get_simulation_requirements` 和 `prepare_simulation`。原始 relation 的 gold、已有参数值及其他评估字段不会进入规划或抽取提示词。
 
 ## 独立运行改进（v0.3）
 
@@ -130,6 +212,35 @@ export LIT_MODEL_API_KEY='your-key'
 
 `LIT_MODEL`、`LIT_MODEL_BACKEND`、`LIT_MODEL_BASE_URL` 可覆盖配置。未配置价格时 `cost_usd` 为 `null`；配置 `input_usd_per_million` 和 `output_usd_per_million` 后按返回 token 数估算，不硬编码可能过期的价格。缓存命中不重复计费；历史用量在 `original_usage` 中保留。失败调用的真实计费可能未知，因此汇总用量为 `null`。
 
+### OpenAI 小样基线配置
+
+`examples/config.openai.luna.json` 使用 `gpt-6-luna`、`reasoning_effort=low` 和严格 JSON 输出。它是单轮小样配置：每条最多 2 个查询、3 篇文献、每篇 1 个片段、4 次模型调用；关闭模型缓存以测量实际调用耗时。来源为 arXiv / OpenAlex；2026-10-30 连通测试中 Semantic Scholar 返回 HTTP 429，暂未加入这份配置。
+
+在本目录创建被 Git 忽略的 `.env`，填写 `LIT_MODEL_API_KEY`，然后显式加载再运行：
+
+```bash
+set -a
+source .env
+set +a
+python3 -m literature_agent --config examples/config.openai.luna.json \
+  batch data/failuresensoriq_sample.jsonl
+```
+
+本机 macOS 的 Python 3.13 未配置默认 CA 证书路径，测试时通过 `SSL_CERT_FILE=/etc/ssl/cert.pem` 使用系统 CA；HTTPS 证书验证保持开启。遇到同样的本机证书错误时，可在运行前执行 `export SSL_CERT_FILE=/etc/ssl/cert.pem`。
+
+严格 API Schema 不支持 `uniqueItems`，因此响应 Schema 不声明该关键词；本地 `validate_decision` 仍拒绝重复句子 ID。真实模型接入后的引用校验和故障保护与其他后端相同。
+
+`examples/config.openai.sol.json` 将模型切换为 `gpt-6.1-sol`；其余查询、推理强度、片段和调用预算与上述 Luna 配置一致，报告写入独立目录。可用同一份输入做模型对照；模型一致率和可判定覆盖率仍需与人工 gold 上的准确率区分。
+
+`examples/config.openai.sol.multiround.json` 开启现有补搜逻辑：每条最多 3 轮、总计 6 个查询、12 次模型调用，每轮仍为最多 2 查询 / top 3 文献 / 每篇 1 片段，遇到确定性结论会提前停止。显式加载环境变量后运行：
+
+```bash
+python3 -m literature_agent --config examples/config.openai.sol.multiround.json \
+  batch data/failuresensoriq_sample.jsonl
+```
+
+这里增加了总检索和模型预算，不能作为等成本对照。2026-10-30 的同样 10 条实验见工作区 `context/AGENT_PERFORMANCE_SOL_MULTIROUND.md`。本轮后两条遇到 OpenAlex 共享 IP 的日额度耗尽；可通过已有 `OPENALEX_API_KEY` 环境变量使用自己的额度，或等待额度重置。当前任一文献源报错都会使该 claim 返回 `partial_error`，应与正常 `INCONCLUSIVE` 分开统计。
+
 ### 自定义模型
 
 保留的 Python 协议位于 `literature_agent/models.py`：
@@ -190,6 +301,40 @@ JSONL 每行一个文献：
 新增检索提供者实现 `SearchProvider.search(query, limit) -> list[dict]` 并通过 `LiteratureAgent(..., providers=[...])` 注入。文献结构见 `documents.document`。配置中的来源名称是已内置适配器的固定集合。
 
 ## 5. 批处理与评估
+
+### FailureSensorIQ 基础模板转换
+
+从本目录运行（上游 `FailureSensorIQ/` 与团队仓库并列放置）：
+
+```bash
+python3 -m literature_agent.convert_claims \
+  ../../FailureSensorIQ/mcqa_preparation/data/multi_answer.json \
+  --output data/failuresensoriq_claims.jsonl
+```
+
+仅取 `relevant_sensors_for_failure_mode` / `relevant_failure_modes_for_sensor` 中 `mc_targets=1` 的选项，展开并按 `(asset, fault, sensor)` 去重，保留首次出现顺序。当前上游文件的 229 条源记录生成 470 条不同命题。也支持正向 `single_answer.json`；负向 `irrelevant_*` 题型会报错，避免把“不相关”写成“相关”。
+
+固定句式为 `For the asset type "{asset}", measurements of "{sensor}" can provide diagnostic information about "{fault}".`，输出每行一个现有 agent 输入：
+
+```json
+{"claim":"For the asset type \"electric motor\", measurements of \"current\" can provide diagnostic information about \"rotor windings fault\".","asset":"electric motor","fault":"rotor windings fault","sensor":"current","conditions":"","question_id":"fsiq-rel-<关系哈希>"}
+```
+
+原始名称只去掉首尾空格；缺失工况留空。`question_id` 根据三元组生成，在两个出题方向间保持一致。这里生成的是待验证的诊断关联命题，不含验证结论，也不保留原 MCQA 的“最相关”排序语义。
+
+先取 10 条接入现有 agent：
+
+```bash
+python3 -m literature_agent.convert_claims \
+  ../../FailureSensorIQ/mcqa_preparation/data/multi_answer.json \
+  --output data/failuresensoriq_sample.jsonl --limit 10
+python3 -m literature_agent --config examples/config.local.json \
+  batch data/failuresensoriq_sample.jsonl --dry-run
+```
+
+默认 `max_batch=100`；完整 470 条需分批或在配置中调大该值。`config.local.json` 仅用虚构语料做软件演示，dry-run 不产生科学验证结论。
+
+### 批处理与金标准评估
 
 ```bash
 .venv/bin/python -m literature_agent --config examples/config.local.json batch examples/claims.jsonl --dry-run
@@ -264,6 +409,7 @@ curl -sS http://127.0.0.1:8765/v1/verify \
 
 ```text
 literature_agent/
+  convert_claims.py 正向 MCQA 关系 → 固定句式的 agent JSONL 输入
   agent.py         有预算限制的多轮检索、证据合并与报告
   runtime.py       内部工具注册、调用事件与运行状态
   planning.py      确定性证据缺口规划

@@ -19,3 +19,6 @@ literature-agent = "literature_agent.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["literature_agent*"]
+
+[tool.setuptools.package-data]
+literature_agent = ["rules/*.json"]

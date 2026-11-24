@@ -10,6 +10,7 @@ from pathlib import Path
 class Settings:
     data_dir: str = "runs/service"
     corpus_paths: list[str] = field(default_factory=list)
+    requirements_path: str | None = None
     sources: list[str] = field(default_factory=lambda: ["local"])
     model_backend: str = "none"
     model: str = ""
@@ -55,6 +56,10 @@ class Settings:
             raise ValueError("Invalid data_dir/corpus_paths")
         cfg.data_dir = str((base / cfg.data_dir).resolve())
         cfg.corpus_paths = [str((base / p).resolve()) for p in cfg.corpus_paths]
+        if cfg.requirements_path is not None:
+            if not isinstance(cfg.requirements_path, str) or not cfg.requirements_path.strip():
+                raise ValueError('requirements_path must be a nonempty path or null')
+            cfg.requirements_path = str((base / cfg.requirements_path).resolve())
         cfg.model = os.environ.get("LIT_MODEL", cfg.model)
         cfg.model_base_url = os.environ.get("LIT_MODEL_BASE_URL", cfg.model_base_url)
         cfg.model_backend = os.environ.get("LIT_MODEL_BACKEND", cfg.model_backend)
@@ -62,6 +67,8 @@ class Settings:
         return cfg
 
     def validate(self):
+        if self.requirements_path is not None and (not isinstance(self.requirements_path, str) or not self.requirements_path.strip()):
+            raise ValueError('requirements_path must be a nonempty path or null')
         if self.model_backend not in {"none", "ollama", "openai_compatible"}:
             raise ValueError("model_backend must be none, ollama, or openai_compatible")
         if self.response_format not in {"json_schema", "json_object", "none"}:
@@ -97,6 +104,6 @@ class Settings:
     def public(self):
         data = asdict(self)
         # Do not expose filesystem paths or private gateway URL via public reports.
-        for key in ["model_key_env", "api_key_env", "model_base_url", "corpus_paths", "data_dir"]:
+        for key in ["model_key_env", "api_key_env", "model_base_url", "corpus_paths", "data_dir", "requirements_path"]:
             data.pop(key, None)
         return data

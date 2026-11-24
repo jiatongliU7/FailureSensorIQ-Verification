@@ -14,6 +14,16 @@ def create_mcp(agent):
         return agent.verify(dict(claim=claim, asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id), dry_run=dry_run)
 
     @mcp.tool()
+    def get_simulation_requirements(asset: str, fault: str, sensor: str, conditions: str = '', question_id: str = '') -> dict:
+        """Deterministically list required simulator fields and retrieval targets; all values start unknown."""
+        return agent.requirements(dict(asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id))
+
+    @mcp.tool()
+    def prepare_simulation(asset: str, fault: str, sensor: str, conditions: str = '', question_id: str = '', dry_run: bool = False) -> dict:
+        """Retrieve and extract physical parameters for a raw relation; returns missing inputs and provenance, no verdict."""
+        return agent.prepare_simulation(dict(asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id), dry_run=dry_run)
+
+    @mcp.tool()
     def get_evidence(evidence_id: str) -> dict:
         """Retrieve an evidence card with original quotes and page/sentence locators."""
         return agent.store.get('evidence', evidence_id)

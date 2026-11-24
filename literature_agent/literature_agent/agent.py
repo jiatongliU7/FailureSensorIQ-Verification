@@ -12,6 +12,7 @@ from .models import CachedModel, HTTPModel
 from .sources import SearchEngine
 from .storage import Store
 from .transport import fetch_public_pdf
+from .requirements import RequirementRegistry
 
 
 def normalize_claim(value):
@@ -39,6 +40,7 @@ class LiteratureAgent:
     def __init__(self, settings=None, *, model=None, providers=None):
         self.settings = settings or Settings.load()
         self.settings.validate()
+        self.requirement_registry = RequirementRegistry(self.settings.requirements_path)
         self.store = Store(self.settings.data_dir)
         docs = [d for path in self.settings.corpus_paths for d in read_corpus(path)]
         self.search_engine = SearchEngine(self.settings, self.store, docs, providers)
@@ -50,6 +52,16 @@ class LiteratureAgent:
         self.tools.register('fetch_fulltext', fetch_public_pdf)
         if self.model:
             self.tools.register('judge_evidence', self.model.generate)
+            self.tools.register('extract_parameters', self.model.generate)
+
+    def requirements(self, relation):
+        """Generate the server-owned checklist, with every physical value initially unknown."""
+        return self.requirement_registry.plan(relation)
+
+    def prepare_simulation(self, relation, *, dry_run=False):
+        """Prepare simulator input from a raw relation; does not produce a relation verdict."""
+        from .preparation import prepare_simulation
+        return prepare_simulation(self, relation, dry_run=dry_run)
 
     def search(self, query):
         if not isinstance(query, str) or not query.strip() or len(query) > 4000:

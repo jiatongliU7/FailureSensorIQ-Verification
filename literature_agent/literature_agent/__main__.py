@@ -25,6 +25,13 @@ def main(argv=None):
         p = subs.add_parser(name)
         p.add_argument('input', help='JSONL input file')
         p.add_argument('--dry-run', action='store_true')
+    for name in ('requirements', 'prepare'):
+        p = subs.add_parser(name)
+        for field in ('asset', 'fault', 'sensor'):
+            p.add_argument('--' + field, required=True)
+        p.add_argument('--conditions', default='')
+        p.add_argument('--question-id', default='')
+        if name == 'prepare': p.add_argument('--dry-run', action='store_true')
     p = subs.add_parser('ingest')
     p.add_argument('input', help='Local PDF or UTF-8 text')
     p.add_argument('--output', required=True, help='JSONL output corpus (new file)')
@@ -36,7 +43,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         cfg = Settings.load(args.config)
-        if args.command == 'ingest':
+        if args.command == 'requirements':
+            from .requirements import RequirementRegistry
+            result = RequirementRegistry(cfg.requirements_path).plan({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')})
+        elif args.command == 'ingest':
             from .documents import document, pdf_document
             data = Path(args.input).read_bytes()
             if len(data) > cfg.max_pdf_bytes: raise ValueError('Input exceeds configured byte limit')
@@ -48,6 +58,7 @@ def main(argv=None):
             agent = LiteratureAgent(cfg)
             if args.command == 'verify': result = agent.verify({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')} | {'claim': args.text}, dry_run=args.dry_run)
             elif args.command == 'search': result = agent.search(args.text)
+            elif args.command == 'prepare': result = agent.prepare_simulation({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')}, dry_run=args.dry_run)
             elif args.command == 'trace': result = agent.store.events(args.run_id)
             elif args.command in ('batch', 'evaluate'):
                 cases = [json.loads(line) for line in Path(args.input).read_text().splitlines() if line.strip()]

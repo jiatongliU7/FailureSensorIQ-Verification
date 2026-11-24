@@ -31,7 +31,8 @@ SCHEMA = {
                 "required": ["doc_id", "sentence_ids", "stance", "conditions", "explanation"],
                 "properties": {
                     "doc_id": {"type": "string"},
-                    "sentence_ids": {"type": "array", "minItems": 1, "uniqueItems": True,
+                    # Uniqueness is checked by validate_decision; strict API schemas reject uniqueItems.
+                    "sentence_ids": {"type": "array", "minItems": 1,
                                      "items": {"type": "integer", "minimum": 0}},
                     "stance": {"type": "string", "enum": STANCES},
                     "conditions": {"type": "array", "items": {"type": "string"}},

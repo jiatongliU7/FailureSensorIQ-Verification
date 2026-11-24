@@ -1,0 +1,24 @@
+{
+  "data_dir": "../runs/openai-sol-multiround",
+  "sources": ["arxiv", "openalex"],
+  "model_backend": "openai_compatible",
+  "model": "gpt-6.1-sol",
+  "model_base_url": "https://api.openai.com/v1",
+  "model_key_env": "LIT_MODEL_API_KEY",
+  "response_format": "json_schema",
+  "model_extra": {
+    "reasoning_effort": "low",
+    "max_completion_tokens": 2048
+  },
+  "model_cache": false,
+  "max_search_rounds": 3,
+  "max_queries": 2,
+  "max_total_queries": 6,
+  "per_source_limit": 3,
+  "top_k": 3,
+  "chunks_per_document": 1,
+  "max_model_calls": 12,
+  "timeout": 45,
+  "search_timeout": 10,
+  "fetch_fulltext": false
+}
