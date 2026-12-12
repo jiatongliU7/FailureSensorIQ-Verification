@@ -1,0 +1,111 @@
+{
+  "version": "SURROGATE-v0.2",
+  "model_version": "V8-S1-v1.10-GCP-ENVFIX",
+  "sources": [
+    {
+      "features": "../pump_mcp/data/sensor_responses.parquet",
+      "exclude_batches": []
+    }
+  ],
+  "operating_points": "../pump_simulator/protocol/V8-S1-v1.0/operating_points_9.json",
+  "severities": "../pump_simulator/protocol/V8-S1-v1.0/severity_24.json",
+  "modal_review": "../pump_mcp/data/interpolation_grid.json",
+  "split_A_validation": {
+    "OP01": "OP05",
+    "OP02": "OP06",
+    "OP03": "OP07",
+    "OP04": "OP08",
+    "OP05": "OP09",
+    "OP06": "OP01",
+    "OP07": "OP02",
+    "OP08": "OP03",
+    "OP09": "OP04"
+  },
+  "split_B": "auto_when_all_126_completed_L1_L2_cases_present; test_L2_at_25C; inner_validation_OP05; train_L1_L3_and_healthy_at_25C; exclude_outer",
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "grid": [
+    {
+      "width": 16,
+      "weight_decay": 0.0
+    },
+    {
+      "width": 16,
+      "weight_decay": 0.001
+    },
+    {
+      "width": 32,
+      "weight_decay": 0.0
+    },
+    {
+      "width": 32,
+      "weight_decay": 0.001
+    }
+  ],
+  "training": {
+    "hidden_layers": 2,
+    "activation": "tanh",
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "epochs": 400,
+    "validate_every": 20,
+    "batch_size": "full_training_partition",
+    "dtype": "float32",
+    "device": "cpu",
+    "threads": 1,
+    "selection": "mean_over_5_seeds_validation_macro_sensor_NRMSE; tie_grid_order",
+    "refit": "train_plus_validation; selected_epochs_per_seed; same_initial_seed"
+  },
+  "metric": {
+    "normalizer": "training_only_RMS_of_signed_delta_per_feature_excluding_healthy; zero_scale_is_undefined",
+    "main_rows": "fault_primary_features_only; auxiliary_BPFO_heads_for_PA010_decision_only",
+    "sensor_macro": "equal_weight_physical_feature_groups",
+    "healthy": "zero_by_definition; report_separately_not_inflate_main_metrics",
+    "decisions": "archived_threshold_and_numerical_bounds_conditioned; exact_min_of_three_BPFO_components; no_new_threshold"
+  },
+  "interpolation": {
+    "operating_conditions": "piecewise_affine_Delaunay_in_sync_speed_and_K; nearest_simplex_affine_extrapolation_outside_hull",
+    "severity": "piecewise_linear_in_physical_value_divided_by_L3; healthy_zero_anchor",
+    "temperature": "piecewise_linear; endpoint_extrapolation",
+    "dtype": "float64"
+  },
+  "benchmark": {
+    "batch_size": 1,
+    "warmup": 100,
+    "repeats": 1000,
+    "scope": "feature_prediction_from_preencoded_input_including_scaling_and_output_rescaling; excludes_one_hot_encoding_disk_load_and_archive_conditioned_verdicts"
+  },
+  "wandb": {
+    "project": "verified-failuresensoriq",
+    "policy": "existing_login_only; no_prompt; local_CSV_always; no_source_or_data_upload"
+  },
+  "out_of_domain": [
+    "support_cases_with_mode_gap_below_20_percent",
+    "outer_race_severity_generalization_only_L3_available",
+    "real_pump_accuracy",
+    "joint_faults",
+    "V9-B_parameters"
+  ],
+  "path_base": "surrogate/",
+  "methods": [
+    "interpolation",
+    "mlp",
+    "residual",
+    "mlp_log",
+    "residual_log"
+  ],
+  "primary_split": "B",
+  "residual": "true minus leave-one-entire-OP-out interpolation inside the fit partition only; at inference add the correction to full-fit interpolation",
+  "transform": {
+    "formula": "sign(t) * log1p(abs(t)/median_abs_nonzero); invert before scoring or adding correction",
+    "minimum_p95_over_p05": 100,
+    "scope": "training nonzero absolute target per physical output head; t is delta or OOF residual; no held-out values; zero stays zero"
+  },
+  "deployment_selection": "lowest five-seed mean primary split B macro NRMSE (deterministic interpolation once); exact ties: higher agreement then listed order. No test-based hyperparameter tuning. Single frozen selected method; descriptive selection, no new independent deployment test.",
+  "timing_point": "first held-out unbalance input as in round 1; for latency only, labels not accessed"
+}
