@@ -1,0 +1,354 @@
+{
+  "tools": [
+    {
+      "name": "get_sensor_response",
+      "description": "Exact local archive first. For missing in-domain steady queries estimate signed changes with the frozen round-two winner. Returns source, limitations or rejection reason. No simulation or new threshold verdict. See docs/INTERFACE.md.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fault_type",
+          "ambient_C",
+          "experiment"
+        ],
+        "properties": {
+          "model_version": {
+            "const": "V8-S1-v1.10-GCP-ENVFIX",
+            "default": "V8-S1-v1.10-GCP-ENVFIX"
+          },
+          "fault_type": {
+            "enum": [
+              "healthy",
+              "bearing_damage",
+              "bearing_wear",
+              "damaged_impeller",
+              "damaged_seals",
+              "eccentric_impeller",
+              "misalignment",
+              "mounting_fault",
+              "unbalance"
+            ]
+          },
+          "severity": {
+            "type": "number",
+            "description": "0 healthy or L1..L3. Fractional levels map piecewise to physical severity. Use either severity or severity_ratio."
+          },
+          "op": {
+            "enum": [
+              "OP01",
+              "OP02",
+              "OP03",
+              "OP04",
+              "OP05",
+              "OP06",
+              "OP07",
+              "OP08",
+              "OP09"
+            ]
+          },
+          "ambient_C": {
+            "type": "number"
+          },
+          "experiment": {
+            "enum": [
+              "steady",
+              "coast"
+            ]
+          },
+          "sensors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "coast_down_time",
+                "fluid_leakage",
+                "length_measurement",
+                "oil_debris",
+                "oil_leakage",
+                "power",
+                "pressure",
+                "speed",
+                "temperature",
+                "vibration"
+              ]
+            },
+            "description": "Omit to return all ten sensor classes."
+          },
+          "severity_ratio": {
+            "type": "number",
+            "description": "Physical severity divided by the fault-specific L3 value."
+          },
+          "synchronous_setting_rad_s": {
+            "type": "number"
+          },
+          "K_total": {
+            "type": "number",
+            "description": "Pipe resistance in s²/m⁵."
+          },
+          "support_modal_gap_percent": {
+            "type": "number",
+            "description": "Optional known minimum clearance in percent for mounting_fault. Values below 20 veto the result and can never enable an otherwise invalid request."
+          }
+        },
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "severity"
+                ]
+              },
+              {
+                "required": [
+                  "severity_ratio"
+                ]
+              }
+            ]
+          },
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "op"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "K_total"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "synchronous_setting_rad_s"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "required": [
+                  "synchronous_setting_rad_s",
+                  "K_total"
+                ],
+                "not": {
+                  "required": [
+                    "op"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "const": "healthy"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "severity": {
+                  "const": 0
+                },
+                "severity_ratio": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_simulation",
+      "description": "Exact archived cases only, including descriptive V1.11 L1/L2 rows. No estimation, network calls or simulations.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fault_type",
+          "severity",
+          "op",
+          "ambient_C",
+          "experiment"
+        ],
+        "properties": {
+          "model_version": {
+            "const": "V8-S1-v1.10-GCP-ENVFIX",
+            "default": "V8-S1-v1.10-GCP-ENVFIX"
+          },
+          "fault_type": {
+            "enum": [
+              "healthy",
+              "bearing_damage",
+              "bearing_wear",
+              "damaged_impeller",
+              "damaged_seals",
+              "eccentric_impeller",
+              "misalignment",
+              "mounting_fault",
+              "unbalance"
+            ]
+          },
+          "severity": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "op": {
+            "enum": [
+              "OP01",
+              "OP02",
+              "OP03",
+              "OP04",
+              "OP05",
+              "OP06",
+              "OP07",
+              "OP08",
+              "OP09"
+            ]
+          },
+          "ambient_C": {
+            "type": "number",
+            "enum": [
+              15,
+              25,
+              35
+            ]
+          },
+          "experiment": {
+            "enum": [
+              "steady",
+              "coast"
+            ]
+          },
+          "sensors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "coast_down_time",
+                "fluid_leakage",
+                "length_measurement",
+                "oil_debris",
+                "oil_leakage",
+                "power",
+                "pressure",
+                "speed",
+                "temperature",
+                "vibration"
+              ]
+            },
+            "description": "Omit to return all ten sensor classes."
+          },
+          "mode": {
+            "const": "lookup_only",
+            "default": "lookup_only"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "const": "healthy"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "severity": {
+                  "const": 0
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "severity": {
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_relation_verdict",
+      "description": "Return one versioned v1.10 relation summary using original FailureSensorIQ fault/sensor names: old/new verdicts, label agreement, detectable OPs with actual speed/flow ranges, r statistics, coverage and limits. Output: docs/output.schema.json. Local read-only lookup.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fault",
+          "sensor"
+        ],
+        "properties": {
+          "fault": {
+            "enum": [
+              "bearing damage",
+              "bearing wear",
+              "damaged impeller",
+              "damaged seals",
+              "eccentric impeller",
+              "misalignment",
+              "mounting fault",
+              "unbalance"
+            ]
+          },
+          "sensor": {
+            "enum": [
+              "coast down time",
+              "fluid leakage",
+              "length measurement",
+              "oil debris",
+              "oil leakage",
+              "power",
+              "pressure or vacuum",
+              "speed",
+              "temperature",
+              "vibration"
+            ]
+          },
+          "model_version": {
+            "const": "V8-S1-v1.10-GCP-ENVFIX",
+            "default": "V8-S1-v1.10-GCP-ENVFIX"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
