@@ -1,37 +1,55 @@
-# 代理模型首轮结果（v1.10）
+# Pump surrogate evaluation, round 1 (v1.10)
 
-使用 225 个已完成稳态案例，其中 27 个健康；排除滑行和取消项。完成一次固定网格评测，训练五个种子，未按测试结果改划分、指标或阈值。原仿真和冻结文件未改。
+**Linear interpolation had the lowest mean error for all seven sensor classes.** The multilayer perceptron (MLP) made faster predictions.
 
-**读表方式：** NRMSE 越小越好；按训练分区的特征变化 RMS 归一化，因此 0.1 表示误差约为该训练尺度的 10%。下表为九次整工况留出的汇总，网络列是五个种子的均值 ± 标准差；插值为确定性结果（标准差 0）。不同长度/振动特征先分别算误差，再等权汇总。
+This evaluation used 225 completed steady-state cases, including 27 healthy references. We excluded coast-down and cancelled cases. We ran one fixed hyperparameter grid with five random seeds. The splits, metrics and thresholds stayed fixed throughout testing. The original simulations and frozen files were unchanged.
 
-| 输出 | 线性插值 NRMSE | 网络 NRMSE（均值 ± 标准差） | 本轮较好者 |
-|---|---:|---:|---|
-| 工艺液体泄漏 | 0.0218 | 0.0861 ± 0.0077 | 插值 |
-| 长度（按定义分头） | 0.0441 | 0.0630 ± 0.0061 | 插值 |
-| 功率 | 0.0210 | 0.0740 ± 0.0060 | 插值 |
-| 压力 | 0.0257 | 0.0840 ± 0.0056 | 插值 |
-| 转速 | 0.0177 | 0.0677 ± 0.0060 | 插值 |
-| 温度 | 0.4104 | 0.4177 ± 0.0482 | 插值 |
-| 振动（加速度） | 0.0288 | 0.0769 ± 0.0071 | 插值 |
+## Error by sensor
 
-按故障—传感器细分的 54 对中，网络有 4 对均值较低、50 对较高，见 [分组指标](metrics.csv)。这不构成显著改进的证明。
+Lower normalized root mean squared error (NRMSE) is better. Each feature's error is divided by the root mean square (RMS) of its changes in the training partition. A score of 0.1 therefore indicates an error of about 10% of that training scale.
 
-**总体：** 插值 NRMSE 0.0814；网络 0.1242 ± 0.0081。判定一致率分别为 99.55% 和 88.96% ± 0.50 个百分点。
+The table combines nine folds, each holding out one entire operating point. The MLP column shows the mean and sample standard deviation across five seeds. Deterministic interpolation has a standard deviation of 0. For length and vibration, we scored each physical feature separately and averaged the scores with equal weights.
 
-判定一致率是**沿用归档仪表阈值和数值误差界的条件性比较**，不是可直接部署的新工况检测器，也不是网络不确定度保证。PA010 按三个 BPFO 分量的最小 r 判定。健康恒为零的容易案例不计入这些主分数；缺失输出不补零。
-本轮原判定 117 条测得出、1215 条测不出、0 条擦边；全部猜测不出也会有 91.22% 一致率，因此需同时看误报和漏报。擦边类没有样本时，其召回率无法评估。
+| Output | Interpolation NRMSE | MLP NRMSE (mean ± SD) | Lower error |
+| --- | ---: | ---: | --- |
+| Process fluid leakage | 0.0218 | 0.0861 ± 0.0077 | Interpolation |
+| Length (separate features) | 0.0441 | 0.0630 ± 0.0061 | Interpolation |
+| Power | 0.0210 | 0.0740 ± 0.0060 | Interpolation |
+| Pressure | 0.0257 | 0.0840 ± 0.0056 | Interpolation |
+| Speed | 0.0177 | 0.0677 ± 0.0060 | Interpolation |
+| Temperature | 0.4104 | 0.4177 ± 0.0482 | Interpolation |
+| Vibration (acceleration) | 0.0288 | 0.0769 ± 0.0071 | Interpolation |
 
-- 插值单次特征预测：263.76 ± 0.00 µs（工况平均后跨种子统计）。
-- 网络单次特征预测：14.20 ± 0.09 µs（工况平均后跨种子统计）。
-- 完整仿真实测：稳态中位数 3457.4 秒/例；排除外圈后中位数 3455.0 秒/例。
+Across the 54 fault–sensor pairs, the MLP had a lower mean error on 4 pairs and a higher mean error on 50. These counts alone do not establish statistical significance.
 
-**执行条件：** Apple M5 Pro，64 GB；网络 PyTorch CPU 单线程，float32（前后缩放 float64）；插值 NumPy/SciPy CPU float64。推理 batch=1、预热 100 次、每工况/种子测 1,000 次；训练整分区批次、预热 0、五种子。仿真是历史 MATLAB 共享云机耗时，每例一次归档成功尝试；源表未记完整硬件、dtype 和预热信息，故不能把时间比当作同硬件加速比。
+## Overall error and verdict agreement
 
-**不适用范围与下一步：** 当前只有 L3 故障，不能从本轮声称会预测 L1/L2。外圈仍只覆盖 L3。支撑近共振案例不在适用范围；此次 v1.10 支撑案例均通过原 20% 模态警戒规则，方案 B 的近共振案例未混入。边界工况留出需要线性外推；不保证网格外或多故障精度。新 126 例到齐后追加配置中的数据路径，用新输出目录重跑同一流程；B 划分才会启用。
+Linear interpolation scored **0.0814** on macro NRMSE and matched **99.55%** of simulation verdicts. The MLP scored **0.1242 ± 0.0081** and matched **88.96% ± 0.50 percentage points**.
 
-B 划分状态：未启用；缺少 126 个要求的 L1/L2 案例。油磨屑、油泄漏及稳态滑行时间不作为输出，另有部分故障—传感器路径缺失。
+**Agreement depends on the archived instrument thresholds and numerical error bounds.** It does not establish detection accuracy at new operating points or quantify model uncertainty. For PA010, the verdict uses the minimum effect ratio r across three harmonics of the ball pass frequency of the outer race (BPFO). Scores exclude healthy cases, whose changes are zero by definition. Missing outputs remain missing.
 
+The simulation classified 117 responses as detectable, 1,215 as undetectable and 0 as borderline. Always predicting “undetectable” would give 91.22% agreement. Both false alarms and missed detections matter when interpreting this score. With no borderline examples, recall for that class is undefined.
 
-核验：原判定精确回放 1332 条；全部登记输入哈希保持不变。SELECTION_LOCK.json 在测试评测前落盘。
+## Timing
 
-[首轮分组指标](metrics.csv) · [第二轮报告](../v111_round2/SUMMARY.md) · [两轮并列表](../v111_round2/round_comparison.csv)
+- Linear interpolation took 263.76 ± 0.00 µs per prediction.
+- The MLP took 14.20 ± 0.09 µs per prediction.
+- Median simulation time was 3,457.4 seconds per steady case and 3,455.0 seconds when excluding outer-race defects.
+
+We measured inference on an Apple M5 Pro with 64 GB of memory. The MLP ran in single-threaded PyTorch on the CPU using float32, with float64 input and output scaling. NumPy and SciPy used float64 for interpolation. We used batch size 1, 100 warm-up calls and 1,000 timed calls per operating point and seed. We averaged over operating points first, then summarized across seeds. Training used the full partition as one batch, 0 warm-up steps and five seeds.
+
+The MATLAB times come from one successful archived attempt per case on a shared cloud machine. The original records lack complete hardware, data type and warm-up information, so these timings cannot establish a speedup on identical hardware.
+
+## Scope and next steps
+
+Round 1 contained only L3 faults. It could not assess predictions at L1 or L2. Outer-race defects remain limited to L3. Support faults near resonance are outside scope. All v1.10 support cases passed the original 20% modal clearance check. The evaluation excluded the near-resonance V9-B cases. Holding out a grid corner requires linear extrapolation. Accuracy outside the grid or for simultaneous faults is unverified.
+
+The planned extension was to add the 126 new cases to the input configuration and repeat the evaluation in a separate output directory to enable split B.
+
+Split B was unavailable in this round because the required 126 L1/L2 records had yet to arrive. The steady-state targets exclude oil debris, lubricating oil leakage and coast-down time. Some fault–sensor pairs also lack a modeled response.
+
+## Verification
+
+Replaying the archived rules reproduced all 1,332 eligible verdicts. All registered input hashes remained unchanged. The selection lock file (SELECTION_LOCK.json) was written before test evaluation.
+
+[Round 2 and side-by-side results](../v111_round2/SUMMARY.md) · [Evaluation guide](../../README.md)
