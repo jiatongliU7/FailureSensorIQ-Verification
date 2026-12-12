@@ -1,8 +1,10 @@
 # Pump surrogate evaluation
 
-[Round 1](runs/v110_round1/SUMMARY.md) · [Round 2](runs/v111_round2/SUMMARY.md) · [Both rounds](runs/v111_round2/round_comparison.csv) · [25 °C counts](runs/v111_round2/detection_counts_25C.csv)
+[Round 1](runs/v110_round1/SUMMARY.md) · [Round 2](runs/v111_round2/SUMMARY.md) · [25 °C counts](runs/v111_round2/detection_counts_25C.csv)
 
 This package evaluates changes in seven sensor classes relative to the healthy pump at the same operating point and temperature. The simulation uses **v1.10 parameters**. The second round adds 126 L1/L2 cases for seven faults. The [local MCP service](../pump_mcp/README.md) looks up records first and uses piecewise linear interpolation for supported off-grid requests. Interpolation had the lowest mean macro NRMSE on both splits.
+
+详细指标见 [W&B 项目](https://forge.coreweave.com/wandb/py2304-columbia/verified-failuresensoriq)和本地存档。
 
 ## Offline tests
 
@@ -42,4 +44,4 @@ python round2/tables.py
 python round2/report.py
 ```
 
-The archived [first-round](runs/v110_round1/metrics.csv) and [second-round](runs/v111_round2/metrics.csv) tables include the grouped scores. The split populations differ between rounds. Seed variation describes training variability. Timing depends on the local backend. The repository omits checkpoints, intermediate predictions, raw simulation files and tracking caches.
+The split populations differ between rounds. Seed variation describes training variability. Timing depends on the local backend. The repository omits checkpoints, intermediate predictions, raw simulation files and tracking caches.
