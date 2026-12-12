@@ -69,8 +69,8 @@ def main():
     sources=dict(data['sources'])
     for p in [HERE/n for n in ['methods.py','experiment.py','tables.py','config.json']]+[BASE/n for n in ['run.py','evaluate.py','data.py','models.py']]:
         sources[str(p)]=sha(p)
-    original={str(p):sha(p) for p in [BASE/'config.json',BASE/'runs/v110_round1/metrics.csv',
-                                       BASE/'runs/v110_round1/SUMMARY.md']}
+    # The release contains the round-one summary. Detailed tables stay in the local archive.
+    original={str(p):sha(p) for p in [BASE/'config.json', BASE/'runs/v110_round1/SUMMARY.md']}
     assert all(sha(p)==h for p,h in original.items())
     check=replay(data)
     OUT.mkdir(parents=True,exist_ok=False)
