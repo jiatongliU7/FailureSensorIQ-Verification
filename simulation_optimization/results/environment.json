@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "h5py": "3.14.0",
+  "cpus": 8,
+  "platform": "Linux-6.12.107+deb13-cloud-amd64-x86_64-with-glibc2.41",
+  "twin_max_abs": 1.3877787807814457e-17,
+  "twin_exact": false
+}

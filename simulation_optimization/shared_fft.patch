@@ -1,0 +1,18 @@
+--- a/pump_simulator/src/python/case_features.py
++++ b/pump_simulator/src/python/case_features.py
+@@ -48,2 +48,5 @@
+     amp=2*abs(np.fft.rfft(env*win[:,None],axis=0))/win.sum();freq=np.fft.rfftfreq(n,1/fs)
++    return select_peaks(freq,amp,bpfo,axis), freq, amp
++
++def select_peaks(freq,amp,bpfo,axis):
+     out=[]
+@@ -53,3 +56,3 @@
+         out.append({'harmonic':k,'theoretical_Hz':target,'peak_Hz':float(freq[p]),'peak_m_s2':float(amp[p,axis]),'search_halfwidth_Hz':half})
+-    return out, freq, amp
++    return out
+
+@@ -69,3 +72,3 @@
+     peaks,f,env=envelope_peaks(housing,fs,bpfo)
+-    peaks_x,_,_=envelope_peaks(housing,fs,bpfo,axis=0)
++    peaks_x=select_peaks(f,env,bpfo,0)
+     mean=length.mean(axis=0);rms=np.sqrt(np.mean((length-mean)**2,axis=0));disporder=orders(length,td,w)
