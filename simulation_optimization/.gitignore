@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.mat
+*.h5
+*.zip
+pump_parallel_data/

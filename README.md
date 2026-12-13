@@ -124,11 +124,16 @@ The figures above describe the historical 2026-10-30 pilot, not the current V8 r
 
 ---
 
+## Simulation post-processing benchmarks
+
+[Parallel signal processing](simulation_optimization/README.md) benchmarks 57 pump cases on an eight-vCPU GCP VM. Median four-channel acceleration processing time fell from 19.39 s to 5.21 s (3.72×). The [results](simulation_optimization/results/REPORT.md) cover post-processing, with solver timing replay reported separately.
+
 ## Repository layout
 
 ```text
 FailureSensorIQ-Verification/
 ├── README.md                 ← this file
+├── simulation_optimization/  ← Python benchmarks, validation and measured results
 ├── pump_simulator/           ← accepted V8 runtime, examples, tests and frozen protocols
 └── literature_agent/         ← literature verification prototype
     ├── literature_agent/     ← Python package
