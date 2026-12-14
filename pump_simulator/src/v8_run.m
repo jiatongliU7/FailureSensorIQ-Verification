@@ -66,7 +66,7 @@ try
 catch e
  result.execution_status='FAILED';result.error_id=e.identifier;result.reason=e.message;
  result.error_stack=getReport(e,'extended','hyperlinks','off');
- if strcmp(result.run_status,'IN_PROGRESS')
+ if any(strcmp(result.run_status,{'IN_PROGRESS','SUCCESS'}))
   if any(startsWith(e.identifier,{'QS:InitialDomain','QS:SKF','QS:Thermal','QS:Reference','QS:Initial'}))
    result.run_status='PARAMETER_OUT_OF_RANGE';
   else,result.run_status='SOLVER_FAILED';end
