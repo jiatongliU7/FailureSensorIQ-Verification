@@ -1,0 +1,97 @@
+{
+  "mode": "live",
+  "suite": "prefix",
+  "prefix_server_setting_reported": "off",
+  "settings": {
+    "sources": [
+      "local"
+    ],
+    "model_backend": "openai_compatible",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "response_format": "json_schema",
+    "model_extra": {
+      "temperature": 0,
+      "max_tokens": 4096
+    },
+    "input_usd_per_million": null,
+    "output_usd_per_million": null,
+    "timeout": 180,
+    "search_timeout": 20,
+    "search_ttl_seconds": 86400,
+    "cache_hit_usd_per_million": null,
+    "local_search_cache": false,
+    "document_first": false,
+    "stream_metrics": true,
+    "fact_selection": false,
+    "fact_cache": false,
+    "model_cache": false,
+    "adaptive_planning": false,
+    "evidence_review": false,
+    "extraction_workers": 4,
+    "max_search_rounds": 1,
+    "max_total_queries": 8,
+    "max_queries": 3,
+    "per_source_limit": 5,
+    "top_k": 5,
+    "workers": 3,
+    "max_batch": 100,
+    "max_model_calls": 12,
+    "max_context_chars": 30000,
+    "chunk_chars": 7000,
+    "chunks_per_document": 2,
+    "fetch_fulltext": false,
+    "max_pdf_bytes": 15000000,
+    "max_pdf_pages": 80,
+    "api_host": "127.0.0.1",
+    "api_port": 8765
+  },
+  "cases_hash": "34849107f7a61b1c290750ade54ec8f3a2b14e549fe3880324e5041366800b8e",
+  "corpus_hashes": [
+    "81d4ffaeda154788665f22ca2d6dbba950f06c3fc1170272b307d0d1972a9a66"
+  ],
+  "variants": {
+    "document_first": {
+      "sources": [
+        "local"
+      ],
+      "model_backend": "openai_compatible",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "response_format": "json_schema",
+      "model_extra": {
+        "temperature": 0,
+        "max_tokens": 4096
+      },
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "timeout": 180,
+      "search_timeout": 20,
+      "search_ttl_seconds": 86400,
+      "cache_hit_usd_per_million": null,
+      "local_search_cache": false,
+      "document_first": true,
+      "stream_metrics": true,
+      "fact_selection": false,
+      "fact_cache": false,
+      "model_cache": false,
+      "adaptive_planning": false,
+      "evidence_review": false,
+      "extraction_workers": 4,
+      "max_search_rounds": 1,
+      "max_total_queries": 8,
+      "max_queries": 3,
+      "per_source_limit": 5,
+      "top_k": 5,
+      "workers": 3,
+      "max_batch": 100,
+      "max_model_calls": 12,
+      "max_context_chars": 30000,
+      "chunk_chars": 7000,
+      "chunks_per_document": 2,
+      "fetch_fulltext": false,
+      "max_pdf_bytes": 15000000,
+      "max_pdf_pages": 80,
+      "api_host": "127.0.0.1",
+      "api_port": 8765
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{"question_id": "PA001", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect bearing damage."}
+{"question_id": "PA002", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect bearing damage."}
+{"question_id": "PA003", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect bearing damage."}
+{"question_id": "PA004", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect bearing damage."}
+{"question_id": "PA005", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect bearing damage."}
+{"question_id": "PA006", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect bearing damage."}
+{"question_id": "PA007", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect bearing damage."}
+{"question_id": "PA008", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect bearing damage."}
+{"question_id": "PA009", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect bearing damage."}
+{"question_id": "PA010", "asset": "centrifugal pump", "fault": "bearing damage", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect bearing damage."}
+{"question_id": "PA011", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect bearing wear."}
+{"question_id": "PA012", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect bearing wear."}
+{"question_id": "PA013", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect bearing wear."}
+{"question_id": "PA014", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect bearing wear."}
+{"question_id": "PA015", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect bearing wear."}
+{"question_id": "PA016", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect bearing wear."}
+{"question_id": "PA017", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect bearing wear."}
+{"question_id": "PA018", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect bearing wear."}
+{"question_id": "PA019", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect bearing wear."}
+{"question_id": "PA020", "asset": "centrifugal pump", "fault": "bearing wear", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect bearing wear."}
+{"question_id": "PA021", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect damaged impeller."}
+{"question_id": "PA022", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect damaged impeller."}
+{"question_id": "PA023", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect damaged impeller."}
+{"question_id": "PA024", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect damaged impeller."}
+{"question_id": "PA025", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect damaged impeller."}
+{"question_id": "PA026", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect damaged impeller."}
+{"question_id": "PA027", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect damaged impeller."}
+{"question_id": "PA028", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect damaged impeller."}
+{"question_id": "PA029", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect damaged impeller."}
+{"question_id": "PA030", "asset": "centrifugal pump", "fault": "damaged impeller", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect damaged impeller."}
+{"question_id": "PA031", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect damaged seals."}
+{"question_id": "PA032", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect damaged seals."}
+{"question_id": "PA033", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect damaged seals."}
+{"question_id": "PA034", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect damaged seals."}
+{"question_id": "PA035", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect damaged seals."}
+{"question_id": "PA036", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect damaged seals."}
+{"question_id": "PA037", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect damaged seals."}
+{"question_id": "PA038", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect damaged seals."}
+{"question_id": "PA039", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect damaged seals."}
+{"question_id": "PA040", "asset": "centrifugal pump", "fault": "damaged seals", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect damaged seals."}
+{"question_id": "PA041", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect eccentric impeller."}
+{"question_id": "PA042", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect eccentric impeller."}
+{"question_id": "PA043", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect eccentric impeller."}
+{"question_id": "PA044", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect eccentric impeller."}
+{"question_id": "PA045", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect eccentric impeller."}
+{"question_id": "PA046", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect eccentric impeller."}
+{"question_id": "PA047", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect eccentric impeller."}
+{"question_id": "PA048", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect eccentric impeller."}
+{"question_id": "PA049", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect eccentric impeller."}
+{"question_id": "PA050", "asset": "centrifugal pump", "fault": "eccentric impeller", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect eccentric impeller."}
+{"question_id": "PA051", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect misalignment."}
+{"question_id": "PA052", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect misalignment."}
+{"question_id": "PA053", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect misalignment."}
+{"question_id": "PA054", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect misalignment."}
+{"question_id": "PA055", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect misalignment."}
+{"question_id": "PA056", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect misalignment."}
+{"question_id": "PA057", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect misalignment."}
+{"question_id": "PA058", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect misalignment."}
+{"question_id": "PA059", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect misalignment."}
+{"question_id": "PA060", "asset": "centrifugal pump", "fault": "misalignment", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect misalignment."}
+{"question_id": "PA061", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect mounting fault."}
+{"question_id": "PA062", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect mounting fault."}
+{"question_id": "PA063", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect mounting fault."}
+{"question_id": "PA064", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect mounting fault."}
+{"question_id": "PA065", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect mounting fault."}
+{"question_id": "PA066", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect mounting fault."}
+{"question_id": "PA067", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect mounting fault."}
+{"question_id": "PA068", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect mounting fault."}
+{"question_id": "PA069", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect mounting fault."}
+{"question_id": "PA070", "asset": "centrifugal pump", "fault": "mounting fault", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect mounting fault."}
+{"question_id": "PA071", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "coast down time", "claim": "In a centrifugal pump, coast down time can be used to detect unbalance."}
+{"question_id": "PA072", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "fluid leakage", "claim": "In a centrifugal pump, fluid leakage can be used to detect unbalance."}
+{"question_id": "PA073", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "length measurement", "claim": "In a centrifugal pump, length measurement can be used to detect unbalance."}
+{"question_id": "PA074", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "oil debris", "claim": "In a centrifugal pump, oil debris can be used to detect unbalance."}
+{"question_id": "PA075", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "oil leakage", "claim": "In a centrifugal pump, oil leakage can be used to detect unbalance."}
+{"question_id": "PA076", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "power", "claim": "In a centrifugal pump, power can be used to detect unbalance."}
+{"question_id": "PA077", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "pressure or vacuum", "claim": "In a centrifugal pump, pressure or vacuum can be used to detect unbalance."}
+{"question_id": "PA078", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "speed", "claim": "In a centrifugal pump, speed can be used to detect unbalance."}
+{"question_id": "PA079", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "temperature", "claim": "In a centrifugal pump, temperature can be used to detect unbalance."}
+{"question_id": "PA080", "asset": "centrifugal pump", "fault": "unbalance", "sensor": "vibration", "claim": "In a centrifugal pump, vibration can be used to detect unbalance."}
