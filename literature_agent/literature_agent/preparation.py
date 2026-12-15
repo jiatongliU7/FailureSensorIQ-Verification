@@ -5,7 +5,7 @@ import time
 from uuid import uuid4
 
 from .core import digest, retrieve
-from .documents import chunks, deduplicate, pdf_document
+from .documents import chunks, deduplicate
 from .requirements import check_parameters
 from .runtime import RunContext
 from .simulator import adapt_simulation
@@ -83,13 +83,7 @@ def _source(agent, run, doc, fulltext_trace):
     cfg = agent.settings
     if cfg.fetch_fulltext and doc.get('pdf_url'):
         try:
-            key = [doc['pdf_url'], cfg.max_pdf_pages]
-            full = agent.store.cached('pdf-v1', key)
-            cached = full is not None
-            if full is None:
-                data, url = agent.tools.call(run, 'fetch_fulltext', doc['pdf_url'], timeout=cfg.search_timeout, max_bytes=cfg.max_pdf_bytes)
-                full = pdf_document(data, doc['title'], url, cfg.max_pdf_pages)
-                agent.store.cache('pdf-v1', key, full, cfg.search_ttl_seconds)
+            full, cached = agent._fulltext(run, doc)
             synthetic = doc.get('synthetic_demo', False) or full.get('synthetic_demo', False)
             doc = {**doc, **{k: v for k, v in full.items() if k not in ('id', 'url', 'title')},
                    'synthetic_demo': synthetic, 'fulltext_url': full['url']}
@@ -108,6 +102,7 @@ def prepare_simulation(agent, value, *, dry_run=False, simulation_config=None):
         plan = {**plan, 'supported': False, 'blockers': requirements['blockers']}
     cfg = agent.settings
     run = RunContext(agent.store, uuid4().hex, plan['relation'], cfg)
+    search_seconds = 0.0
     started = time.perf_counter()
     candidates, documents, used, rounds, calls, errors, trace, fulltext_trace = [], [], [], [], [], [], [], []
     limitations = ['Parameters start unknown; no physical defaults are injected.',
@@ -128,7 +123,9 @@ def prepare_simulation(agent, value, *, dry_run=False, simulation_config=None):
                 stop_reason = 'no_new_queries'; break
             run.state['round'] = index + 1
             run.emit('parameter_round_started', round=index + 1, missing=checked['missing'], queries=queries)
+            search_start = time.perf_counter()
             fresh, search_trace = agent.tools.call(run, 'search_literature', queries)
+            search_seconds += time.perf_counter() - search_start
             used.extend(queries)
             trace.extend(search_trace)
             errors.extend({'stage': 'search', **x} for x in search_trace if 'error' in x)
@@ -217,6 +214,8 @@ def prepare_simulation(agent, value, *, dry_run=False, simulation_config=None):
                            'simulator_contract': handoff['contract'],
                            'model_identity': agent.model.identity if agent.model else None},
             'metrics': {'total_seconds': time.perf_counter() - started, 'search_rounds': len(rounds),
+                        'retrieval_seconds': search_seconds,
+                        'search_cache_hits': sum(t.get('cached', False) for t in trace),
                         'queries': len(used), 'model_calls': run.state['model_calls'],
                         'model_cache_hits': sum(c.get('cached', False) for c in calls),
                         'input_tokens': total('input_tokens'), 'output_tokens': total('output_tokens'), 'cost_usd': total('cost_usd')},

@@ -4,6 +4,7 @@ Literature parameters remain evidence. Only native, explicitly selected executio
 coordinates enter a request; no physical override, nearest level or guessed OP.
 """
 from copy import deepcopy
+from functools import cache
 import json
 import math
 from pathlib import Path
@@ -14,16 +15,27 @@ from uuid import uuid4
 RULES = Path(__file__).with_name('rules')
 
 
-def contract():
+@cache
+def _contract():
     return json.loads((RULES / 'simulator_contract.json').read_text(encoding='utf-8'))
 
 
-def input_schema():
+def contract():
+    return deepcopy(_contract())
+
+
+@cache
+def _schema():
     return json.loads((RULES / 'simulator_input.schema.json').read_text(encoding='utf-8'))
 
 
+def input_schema():
+    return deepcopy(_schema())
+
+
+@cache
 def _case_schema():
-    return next(s for s in input_schema()['oneOf'] if s['properties']['schema_version']['const'] == '3.0')
+    return next(s for s in _schema()['oneOf'] if s['properties']['schema_version']['const'] == '3.0')
 
 
 def _matches(value, schema):
@@ -93,7 +105,7 @@ def _properties(fault_type):
 
 
 def describe_requirements(relation):
-    r, c = _relation(relation), contract()
+    r, c = _relation(relation), _contract()
     fault = c['faults'].get(r['fault'])
     observation = c['observations'].get(r['fault'] + '|' + r['sensor'])
     recognized = r['asset'] == 'pump' and fault is not None and observation is not None
@@ -103,15 +115,15 @@ def describe_requirements(relation):
                          'relation' if name == 'fault_type' else 'explicit_execution_selection'}
               for name in props]
     return {
-        'contract': {k: c[k] for k in ('id', 'schema_version', 'operation', 'interface_version', 'model_revision', 'source_commit', 'source_files')},
+        'contract': {k: deepcopy(c[k]) for k in ('id', 'schema_version', 'operation', 'interface_version', 'model_revision', 'source_commit', 'source_files')},
         'required_inputs': fields,
         'supported': recognized,
         'observation': deepcopy(observation),
         'selection_options': {
-            'operating_points': c['operating_points'],
-            'severity_definitions': [x for x in c['severity_definitions'] if x['fault'] == r['fault']],
+            'operating_points': deepcopy(c['operating_points']),
+            'severity_definitions': [deepcopy(x) for x in c['severity_definitions'] if x['fault'] == r['fault']],
             'variants': props['variant']['enum'],
-            'ambient_C': props['ambient_C']['enum'], 'scenario_id': c['scenarios'],
+            'ambient_C': props['ambient_C']['enum'], 'scenario_id': list(c['scenarios']),
         },
         'notes': [
             'case always uses the registered coupled model; sensor selects a returned observation, not active modules.',
@@ -126,7 +138,7 @@ def check_selection(relation, selection):
     """Validate supplied coordinates before any billable literature operation."""
     if selection is None: return {}
     if not isinstance(selection, dict): raise ValueError('simulation_config must be an object')
-    r, c = _relation(relation), contract()
+    r, c = _relation(relation), _contract()
     fault = c['faults'].get(r['fault'])
     props = _properties(fault)
     if set(selection) - set(props): raise ValueError('Unknown simulator selection fields; physical overrides are not accepted')
@@ -139,7 +151,7 @@ def check_selection(relation, selection):
 
 def adapt_simulation(relation, evidence, selection=None, *, run_id=None):
     """Keep evidence and native requests separate, with explicit missing choices."""
-    r, c = _relation(relation), contract()
+    r, c = _relation(relation), _contract()
     description = describe_requirements(r)
     chosen = check_selection(r, selection)
     request = {'schema_version': '3.0', 'operation': 'case',

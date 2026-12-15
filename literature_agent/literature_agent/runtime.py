@@ -43,8 +43,7 @@ class RunContext:
 
     def emit(self, event, **data):
         item = {'type': event, 'time': datetime.now(timezone.utc).isoformat(), **data}
-        self.store.append_event(self.run_id, item)
-        self.store.put('run', self.run_id, self.state)
+        self.store.append_event(self.run_id, item, self.state)
 
     def model_call(self):
         if self.state['model_calls'] >= self.state['max_model_calls']:

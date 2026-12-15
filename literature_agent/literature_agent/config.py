@@ -41,6 +41,7 @@ class Settings:
     api_host: str = "127.0.0.1"
     api_port: int = 8765
     api_key_env: str = "LIT_API_TOKEN"
+    local_cache_size: int = 256
 
     @classmethod
     def load(cls, path=None):
@@ -88,6 +89,8 @@ class Settings:
         for key in ["max_search_rounds", "max_total_queries", "max_queries", "per_source_limit", "top_k", "workers", "max_batch", "max_model_calls", "max_context_chars", "chunk_chars", "chunks_per_document", "max_pdf_bytes", "max_pdf_pages", "search_ttl_seconds", "api_port"]:
             if type(getattr(self, key)) is not int or getattr(self, key) < 1:
                 raise ValueError(f"{key} must be a positive integer")
+        if type(self.local_cache_size) is not int or not 0 <= self.local_cache_size <= 4096:
+            raise ValueError('local_cache_size must be an integer between 0 and 4096')
         if self.max_search_rounds > 10 or self.max_total_queries > 50 or self.workers > 16 or self.max_queries > 10 or self.per_source_limit > 100 or self.api_port > 65535:
             raise ValueError("Configuration exceeds supported concurrency/search/port bounds")
         if self.chunk_chars + 5000 > self.max_context_chars:

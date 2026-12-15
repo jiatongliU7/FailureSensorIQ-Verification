@@ -7,7 +7,7 @@ import time
 from typing import Protocol
 from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
-from .core import retrieve
+from .index import LocalSearch
 from .documents import document, deduplicate
 from .transport import Transport
 
@@ -15,12 +15,6 @@ from .transport import Transport
 class SearchProvider(Protocol):
     name: str
     def search(self, query: str, limit: int) -> list[dict]: ...
-
-
-class LocalSearch:
-    name = 'local'
-    def __init__(self, docs): self.docs = docs
-    def search(self, query, limit): return retrieve(query, self.docs, limit)
 
 
 class RemoteSearch:
@@ -70,18 +64,26 @@ class RemoteSearch:
 class SearchEngine:
     def __init__(self, settings, store, docs, providers=None):
         self.settings, self.store = settings, store
-        self.providers = providers if providers is not None else [LocalSearch(docs) if name == 'local' else RemoteSearch(name, settings.search_timeout) for name in settings.sources]
+        self.providers = providers if providers is not None else [
+            LocalSearch(docs, settings.local_cache_size) if name == 'local'
+            else RemoteSearch(name, settings.search_timeout)
+            for name in settings.sources
+        ]
 
     def search(self, queries):
         def one(task):
             provider, query = task
             key = [provider.name, query, self.settings.per_source_limit]
             try:
-                cached = None if provider.name == 'local' else self.store.cached('search-v1', key)
-                docs = cached if cached is not None else provider.search(query, self.settings.per_source_limit)
-                if provider.name != 'local' and cached is None:
-                    self.store.cache('search-v1', key, docs, self.settings.search_ttl_seconds)
-                return docs, {'provider': provider.name, 'query': query, 'cached': cached is not None, 'count': len(docs)}
+                if type(provider) is LocalSearch:
+                    docs, hit = provider.lookup(query, self.settings.per_source_limit)
+                elif provider.name == 'local':
+                    docs, hit = provider.search(query, self.settings.per_source_limit), False
+                else:
+                    docs, hit = self.store.get_or_compute(
+                        'search-v1', key, self.settings.search_ttl_seconds,
+                        lambda: provider.search(query, self.settings.per_source_limit))
+                return docs, {'provider': provider.name, 'query': query, 'cached': hit, 'count': len(docs)}
             except Exception as exc:
                 event = {'provider': provider.name, 'query': query, 'error': type(exc).__name__}
                 # Only known transport diagnostics are safe to expose; custom provider exceptions may contain secrets.
@@ -90,6 +92,9 @@ class SearchEngine:
                     event['detail'] = message
                 return [], event
         tasks = [(provider, query) for query in queries for provider in self.providers]
-        with ThreadPoolExecutor(max_workers=self.settings.workers) as pool:
-            results = list(pool.map(one, tasks))
+        if len(tasks) <= 1 or all(type(provider) is LocalSearch for provider, _ in tasks):
+            results = list(map(one, tasks))
+        else:
+            with ThreadPoolExecutor(max_workers=self.settings.workers) as pool:
+                results = list(pool.map(one, tasks))
         return deduplicate([d for docs, _ in results for d in docs]), [event for _, event in results]

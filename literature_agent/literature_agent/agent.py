@@ -62,7 +62,8 @@ class LiteratureAgent:
     def prepare_simulation(self, relation, *, dry_run=False, simulation_config=None):
         """Prepare simulator input from a raw relation; does not produce a relation verdict."""
         from .preparation import prepare_simulation
-        return prepare_simulation(self, relation, dry_run=dry_run, simulation_config=simulation_config)
+        with self.store.session():
+            return prepare_simulation(self, relation, dry_run=dry_run, simulation_config=simulation_config)
 
     def search(self, query):
         if not isinstance(query, str) or not query.strip() or len(query) > 4000:
@@ -73,13 +74,13 @@ class LiteratureAgent:
     def verify(self, value, *, dry_run=False):
         if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
         claim = normalize_claim(value)
-        cfg = self.settings
-        run = RunContext(self.store, uuid4().hex, claim, cfg)
-        try:
-            return self._run_loop(claim, dry_run, run)
-        except Exception as exc:
-            run.finish('failed', type(exc).__name__)
-            raise
+        with self.store.session():
+            run = RunContext(self.store, uuid4().hex, claim, self.settings)
+            try:
+                return self._run_loop(claim, dry_run, run)
+            except Exception as exc:
+                run.finish('failed', type(exc).__name__)
+                raise
 
     def _run_loop(self, claim, dry_run, run):
         start = time.perf_counter()
@@ -175,7 +176,8 @@ class LiteratureAgent:
         def total(key):
             values = [c.get('usage', {}).get(key) for c in calls]
             return sum(values) if all(v is not None for v in values) else None
-        report['metrics'].update(retrieval_seconds=search_seconds, total_seconds=time.perf_counter()-start,
+        report['metrics'].update(search_cache_hits=sum(t.get('cached', False) for t in all_traces),
+                                 retrieval_seconds=search_seconds, total_seconds=time.perf_counter()-start,
             model_calls=len(calls), model_cache_hits=sum(c.get('cached', False) for c in calls),
             input_tokens=total('input_tokens'), output_tokens=total('output_tokens'), cost_usd=total('cost_usd'),
             search_rounds=len(rounds), queries=len(used))
@@ -188,6 +190,17 @@ class LiteratureAgent:
         run.finish(report['status'], stop_reason)
         return report
 
+    def _fulltext(self, run, doc):
+        cfg = self.settings
+        url = doc['pdf_url']
+
+        def fetch():
+            data, final_url = self.tools.call(run, 'fetch_fulltext', url, timeout=cfg.search_timeout,
+                                              max_bytes=cfg.max_pdf_bytes)
+            return pdf_document(data, doc['title'], final_url, cfg.max_pdf_pages)
+
+        return self.store.get_or_compute('pdf-v1', [url, cfg.max_pdf_pages], cfg.search_ttl_seconds, fetch)
+
     def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget):
         start = time.perf_counter()
         cfg = self.settings
@@ -198,13 +211,7 @@ class LiteratureAgent:
         for index, doc in enumerate(selected):
             if cfg.fetch_fulltext and doc.get('pdf_url'):
                 try:
-                    key = doc['pdf_url']
-                    full = self.store.cached('pdf-v1', [key, cfg.max_pdf_pages])
-                    cached = full is not None
-                    if full is None:
-                        data, final_url = self.tools.call(run, 'fetch_fulltext', key, timeout=cfg.search_timeout, max_bytes=cfg.max_pdf_bytes)
-                        full = pdf_document(data, doc['title'], final_url, cfg.max_pdf_pages)
-                        self.store.cache('pdf-v1', [key, cfg.max_pdf_pages], full, cfg.search_ttl_seconds)
+                    full, cached = self._fulltext(run, doc)
                     selected[index] = {**doc, **{k: v for k, v in full.items() if k not in ('id', 'url', 'title')}, 'fulltext_url': full['url']}
                     fulltext_trace.append({'doc_id': doc['id'], 'cached': cached, 'status': 'extracted'})
                 except Exception as exc:
@@ -324,4 +331,5 @@ class LiteratureAgent:
             raise ValueError('claims must be a nonempty list within max_batch')
         # Validate the entire batch before starting any potentially billable model calls.
         normalized = [normalize_claim(c) for c in claims]
-        return [self.verify(c, dry_run=dry_run) for c in normalized]
+        with self.store.session():
+            return [self.verify(c, dry_run=dry_run) for c in normalized]

@@ -4,6 +4,8 @@
 
 **代码已实现，不代表科学准确度已验证。** 示例语料是明确标记的虚构软件测试数据。当前交付提供 FailureSensorIQ 正向关系的模板转换器，但不内置上游数据集、50 条人工金标准、商业模型密钥或 MATLAB 模型。真实研究需要导入论文、配置模型并在人工标注集上评估。
 
+[HPML 优化、实测数据与复现步骤](benchmarks/README.md) · 本地检索索引、缓存、并发请求合并和 SQLite 写入优化。建议复用同一个 Agent。
+
 ## 关系对 → 文献取证 → main simulator 输入
 
 `prepare` 直接接收 `asset / fault / sensor`，保留原来的清单、检索、抽取、引用校验和缺参补搜；原 `verify` 保留为 literature-only 对照。末尾的确定性适配层输出 main 的 **case 3.0** 请求，不运行 MATLAB，不输出 relation verdict。

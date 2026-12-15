@@ -64,7 +64,7 @@ def digest(value):
     return sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
-def load_corpus(path):
+def load_corpus(path, *, include_metadata=False):
     """Accept our JSONL format or SciFact corpus.jsonl. Never load gold labels."""
     documents, seen = [], set()
     with Path(path).open(encoding="utf-8") as stream:
@@ -107,6 +107,12 @@ def load_corpus(path):
                        "text_source": source_type, "sentences": sentences,
                        "synthetic_demo": demo}
                 doc["content_sha256"] = digest(doc)
+                if include_metadata:
+                    for key in ('doi', 'authors', 'year', 'study_group', 'locators'):
+                        if key in row:
+                            doc[key] = row[key]
+                    if 'locators' in doc and (not isinstance(doc['locators'], list) or len(doc['locators']) != len(sentences)):
+                        raise ValueError('locators must align with sentences')
                 documents.append(doc)
                 seen.add(doc_id)
             except (ValueError, TypeError) as exc:
