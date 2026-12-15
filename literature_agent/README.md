@@ -4,87 +4,111 @@
 
 **代码已实现，不代表科学准确度已验证。** 示例语料是明确标记的虚构软件测试数据。当前交付提供 FailureSensorIQ 正向关系的模板转换器，但不内置上游数据集、50 条人工金标准、商业模型密钥或 MATLAB 模型。真实研究需要导入论文、配置模型并在人工标注集上评估。
 
-## 关系对 → 必填清单 → simulator 输入准备
+## 关系对 → 文献取证 → main simulator 输入
 
-新增独立路径，直接输入 `asset / fault / sensor`，不要求先写完整 claim。原 `verify` 继续用于独立 literature-only 对照；`prepare` 不输出 relation verdict。
+`prepare` 直接接收 `asset / fault / sensor`，保留原来的清单、检索、抽取、引用校验和缺参补搜；原 `verify` 保留为 literature-only 对照。末尾的确定性适配层输出 main 的 **case 3.0** 请求，不运行 MATLAB，不输出 relation verdict。
 
 ```text
 原始关系对
-  → 确定性规则生成必填清单、单位、依赖原因和检索目标
-  → 所有待取证物理参数初始化为 null（包括基础参数）
-  → 按 common / fault / observation / module 交错安排查询
-  → 模型从文献原句提取参数值、单位、场景和句子编号
-  → 程序校验原文、数值、类型、单位换算、范围及冲突
-  → 未填写字段驱动下一轮补搜
-  → 返回参数、缺口、出处、阻塞原因及候选 simulator 输入
+  → 固定文献清单（全部待取证物理值从 null 开始）
+  → 预算内检索 → 原句参数抽取 → 引用/数值/单位/冲突检查
+  → 缺少文献字段则补搜
+  → 将明确选择的执行配置适配为 main case 3.0 JSON
+  → 返回 simulator_input、文献证据与两类缺口
 ```
 
-只查看清单，无检索、模型调用或数据库写入：
+**两类清单有不同用途：**
+
+- `requirements.required_inputs` 是 main 真正接受的请求字段：`schema_version / operation / run_id / fault_type / severity / variant / op / ambient_C`；`scenario_id` 在 main 可省略，但本适配器要求明确指定，避免静默选择 NOM。
+- `requirements.evidence_plan` 是原有的动态文献清单。其 `required_inputs / parameters / missing / retrieval_targets` 仅用于取证和补搜，不是 MATLAB 参数覆盖。目标 sensor 会改变文献清单和结果读取路径；main case 始终运行登记的组合模型，不按 sensor 关闭模块。
+
+main 从已登记 scenario/healthy seed 加载实际泵配置，拒绝任意物理参数覆盖。lit 查到的密度、曲线、间隙等保留在证据中；不会自动换成最近的严重度档位、OP 或 PB 情景。当前适配从原始关系确定 `fault_type`，从协议确定版本、operation 与唯一允许的 variant；工况、严重度、环境和情景由明确的 `simulation_config` 给出。密封/不对中有多个合法 variant，必须明确选择。没有执行配置时仍可照常检索，报告标出缺项。
+
+### 查看清单、准备和离线导出
+
+只看真实接口与文献清单，不检索、不调用模型、不创建数据库：
 
 ```bash
 python3 -m literature_agent requirements \
   --asset pump --fault 'bearing wear' --sensor temperature
 ```
 
-用已有虚构本地语料检查软件连接，不调用模型：
+用本地虚构语料 dry-run，并给出一组**演示用、人工明确选择**的执行配置：
 
 ```bash
 python3 -m literature_agent --config examples/config.local.json prepare \
-  --asset pump --fault 'bearing wear' --sensor temperature --dry-run
+  --asset pump --fault 'bearing wear' --sensor temperature \
+  --simulation-config examples/simulation.case-selection.json --dry-run > preparation.json
 ```
 
-真实检索/抽取使用配置好的模型和真实语料或文献源，去掉 `--dry-run`：
+示例配置为 `severity=3 / variant=primary / op=5 / ambient_C=25 / scenario_id=NOM`。这些是演示选择，不表示文献检索已经支持该场景。`--simulation-config` 可省略；省略的坐标不会补默认值。真实取证需要配置真实文献源和模型并移除 `--dry-run`，可能产生模型费用；密钥不会自动从 `.env` 加载。
+
+将已保存的准备报告或 requirements JSON 导出成可直接传入 MATLAB 的请求，无检索、模型或数据库调用：
 
 ```bash
-python3 -m literature_agent --config examples/config.openai.sol.multiround.json prepare \
-  --asset pump --fault 'bearing wear' --sensor temperature
+python3 -m literature_agent export-simulation preparation.json \
+  --simulation-config examples/simulation.case-selection.json --output simulator-input.json
 ```
 
-该命令可能调用收费模型。密钥按下文方式显式加载；程序不会自动读取 `.env`。全程沿用配置中的轮次、查询和模型调用上限。每次报告和事件写入 `data_dir`；准备报告为 JSON，包含 `requirements`、`simulation_handoff`、剩余 `retrieval_targets`、原文定位和调用记录。
-
-### 固定规则与状态
-
-默认规则位于 `literature_agent/rules/pump.json`，按工作区 `PUMP_SIMULATOR_REQUIREMENTS.md` 整理，识别上游 pump 的 8 个 fault 和 10 个 sensor 标签。**它是 `status=draft` 的设计清单，字段和故障映射仍需与 simulator 源码核对，不能作为已经实现全部物理机制的证明。** 草案模式下，即使提取齐全部字段，`ready_to_simulate` 仍为 false。
-
-规则包含版本、来源、字段定义、公共必填项、模块依赖、fault 和 sensor 对应表。程序只合并这些固定依赖；模型返回的字段列表或默认值不能修改它们。`execution=targeted` 选择本次依赖；`execution=full` 保留全部模块和观测依赖，即使目标 sensor 改变也不省略完整模型所需参数。
-
-可以在服务端配置中用 `requirements_path` 指定与实际 simulator 一致的规则文件，路径相对配置文件位置解析。客户端不能通过 REST/MCP 指定规则路径。按实际函数/配置接口、模型方程和后处理依赖逐项核对后，可将规则标为 `confirmed`；这只表示输入契约已核对，不代表模型已通过真实设备验证。
-
-每个字段的最小定义示例（无物理默认值）：
+若报告已经保存全部明确选择，可省略第二个参数。命令只输出原生请求，不带外层 evidence/report 字段；缺少选择、存在非法值或 fault 冲突则拒绝导出。输出文件不得已存在。自动生成新的安全 `run_id`；显式提供 run_id 时由调用方保证未使用。
 
 ```json
 {
-  "thermal_capacity": {
-    "label": "测温部件有效热容",
-    "type": "number",
-    "unit": "J/K",
-    "exclusive_minimum": 0,
-    "search_terms": "pump bearing thermal capacity experimental model"
-  }
+  "schema_version": "3.0",
+  "operation": "case",
+  "run_id": "lit_example_unique_id",
+  "fault_type": "bearing_wear",
+  "variant": "primary",
+  "severity": 3,
+  "op": 5,
+  "ambient_C": 25,
+  "scenario_id": "NOM"
 }
 ```
 
-支持 `number / string / table`；table 为原文明确给出的两列数值点。字符串必须是原文片段，数值必须出现在所引原句中。常见单位由显式转换表换算；未支持的单位返回缺口，不执行模型生成的公式。区间保留为抽取限制，不自动选取中点。零是有效值，布尔值、NaN、虚构引文和超范围值不算完成。
+在 MATLAB 中从 simulator 目录调用已有入口：
 
-`simulation_handoff` 区分：
-
-- `parameters` / `missing`：字段值及仍缺的字段；初始全部为 null。
-- `invalid` / `conflicts`：不合格证据和冲突参数，保留原因，不以多数票或后值覆盖前值。
-- `inputs_complete`：必填项均已获得通过机械检查的值。
-- `blockers`：规则草案、场景待协调、虚构语料或执行错误等。
-- `ready_to_simulate` / `simulator_input`：只有输入齐备且无上述阻塞才提供候选输入字典；不等于科学验证通过，也不运行 simulator。
-
-不同文档、设备或实验场景的参数不会静默拼成可运行配置；它们保留在证据中并标记 `parameter_scopes_require_reconciliation`。引用与数值检查不能机械证明适用性，模型的适用性判断仍需独立检查。未知 asset/fault/sensor 在检索前返回 unsupported，不以“无缺参”冒充支持。
-
-Python / REST / MCP 入口：
-
-```python
-relation = {"asset": "pump", "fault": "bearing wear", "sensor": "temperature"}
-plan = agent.requirements(relation)
-report = agent.prepare_simulation(relation, dry_run=True)
+```matlab
+addpath('src');
+r = v8_run('/absolute/path/simulator-input.json');
 ```
 
-REST：`POST /v1/requirements` 接收 `{"relation": {...}}`；`POST /v1/prepare` 接收 `{"relation": {...}, "dry_run": true}`。MCP 工具为 `get_simulation_requirements` 和 `prepare_simulation`。原始 relation 的 gold、已有参数值及其他评估字段不会进入规划或抽取提示词。
+### 报告字段与就绪状态
+
+准备报告版本为 `simulation-preparation-v2`；清单版本为 `simulation-requirements-v2`。
+
+| 字段 | 含义 |
+|---|---|
+| `simulation_handoff.simulator_input` | 完整且通过真实 case schema 检查的原生请求；否则 null |
+| `request_template / missing` | 可包含缺项的请求模板 / 待明确选择的执行字段；不能把未完成模板当请求 |
+| `request_valid / inputs_complete` | 原生请求完整、接口合法；不代表数值求解成功或物理适用性已证实 |
+| `parameters / evidence / missing_evidence` | 文献物理参数、原文定位与待补搜字段；不会注入 simulator 请求 |
+| `evidence_complete / evidence_ready` | 文献字段是否齐备 / 证据检查是否无阻塞 |
+| `ready_to_simulate` | 请求合法且证据无阻塞；draft、合成来源、冲突或执行错误均不能自动获准 |
+| `observation` | 对应 `outputs.*` 与 `relation_features.PAxxx.feature` 的读取路径和实际单位；不放进请求 |
+| `contract / selection_provenance` | main 接口版本、来源提交/文件哈希，以及请求字段来自协议、关系还是明确执行选择 |
+
+因此 dry-run 可以携带 `request_valid=true` 的原生请求，同时仍为 `ready_to_simulate=false`。这允许检查交付格式，不会声称已经查齐文献或完成 lit–sim 端到端实验。多篇文献/场景的参数仍保留待协调状态，不会靠改写标志强行拼接。
+
+数值原句现在还须支持相应的数值—单位对，例如原文 `5 mm` 不能被作为 `5 m` 放行。字符串仍须是原文片段；两列表格与适用性解释仍需人工复核。零有效，布尔/NaN/虚构引文不算完成，区间不会自动取中点。
+
+### 接口与维护
+
+```python
+from literature_agent.simulator import export_simulator_input
+relation = {"asset": "pump", "fault": "bearing wear", "sensor": "temperature"}
+selection = {"severity": 3, "variant": "primary", "op": 5, "ambient_C": 25, "scenario_id": "NOM"}
+plan = agent.requirements(relation, simulation_config=selection)
+report = agent.prepare_simulation(relation, dry_run=True, simulation_config=selection)
+request = export_simulator_input(report)
+```
+
+- REST：`POST /v1/requirements` 与 `/v1/prepare` 接收 `relation`、可选 `simulation_config`（prepare 另接收 dry_run）；`POST /v1/export-simulation` 接收 report 和可选 simulation_config，返回 simulator_input。
+- MCP：`get_simulation_requirements`、`prepare_simulation` 增加可选 simulation_config；`export_simulation_input` 只做离线导出。
+- 原始 relation 中夹带的参数、gold 和评估字段仍不会进入检索/抽取提示词。执行配置只在适配器使用，不交给 LLM 决定。
+- `literature_agent/rules/simulator_input.schema.json` 是 main 原生 schema 的字节副本；`simulator_contract.json` 固定 fault/观测映射、45 个情景、9 个 OP、严重度释义以及来源文件哈希。测试检查与仓库 simulator 的漂移；更新 simulator 后须复核这些快照。
+- `rules/pump.json` 保留原有取证目标，明确为 `literature_evidence_only`，仍是 draft；`requirements_path` 只替换服务端文献清单，不能改变原生请求校验或开放物理覆盖。
+- 本交付对齐 main 的实时 MATLAB case 接口；不使用其他分支中的归档 MCP/插值结果代替新仿真。油泄漏、磨屑、TIME、特定变体的覆盖情况以 runtime 返回的 `path_implemented / in_valid_range / formal_relation_feature_ready` 为准，不把可提交请求等同于所有观测均可用。
 
 ## 独立运行改进（v0.3）
 

@@ -22,6 +22,368 @@
         "type": "http",
         "scheme": "bearer"
       }
+    },
+    "schemas": {
+      "SimulatorInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "operation",
+          "run_id",
+          "fault_type",
+          "severity",
+          "variant",
+          "op",
+          "ambient_C"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "3.0"
+          },
+          "operation": {
+            "const": "case"
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "fault_type": {
+            "enum": [
+              "healthy",
+              "bearing_damage",
+              "bearing_wear",
+              "damaged_impeller",
+              "damaged_seals",
+              "eccentric_impeller",
+              "misalignment",
+              "mounting_fault",
+              "unbalance"
+            ]
+          },
+          "severity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "variant": {
+            "enum": [
+              "primary",
+              "face_opening",
+              "wear_ring",
+              "parallel_only",
+              "angular_only"
+            ]
+          },
+          "op": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "ambient_C": {
+            "enum": [
+              15,
+              25,
+              35
+            ]
+          },
+          "scenario_id": {
+            "enum": [
+              "NOM",
+              "PB01",
+              "PB02",
+              "PB03",
+              "PB04",
+              "PB05",
+              "PB06",
+              "PB07",
+              "PB08",
+              "PB09",
+              "PB10",
+              "PB11",
+              "PB12",
+              "PB13",
+              "PB14",
+              "PB15",
+              "PB16",
+              "PB17",
+              "PB18",
+              "PB19",
+              "PB20",
+              "PB21",
+              "PB22",
+              "PB23",
+              "PB24",
+              "PB25",
+              "PB26",
+              "PB27",
+              "PB28",
+              "PB29",
+              "PB30",
+              "PB31",
+              "PB32",
+              "PB33",
+              "PB34",
+              "PB35",
+              "PB36",
+              "PB37",
+              "PB38",
+              "PB39",
+              "PB40",
+              "PB41",
+              "PB42",
+              "PB43",
+              "PB44"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "const": "damaged_seals"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "primary",
+                    "face_opening",
+                    "wear_ring"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "const": "misalignment"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "enum": [
+                    "primary",
+                    "parallel_only",
+                    "angular_only"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "not": {
+                    "enum": [
+                      "damaged_seals",
+                      "misalignment"
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "variant": {
+                  "const": "primary"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "fault_type": {
+                  "const": "healthy"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "severity": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "SimulationConfig": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Explicit native execution selections, not physical parameter overrides. Scenario is required by the lit adapter even though main permits omission. No nearest-value or default selection.",
+        "properties": {
+          "schema_version": {
+            "const": "3.0"
+          },
+          "operation": {
+            "const": "case"
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "fault_type": {
+            "enum": [
+              "healthy",
+              "bearing_damage",
+              "bearing_wear",
+              "damaged_impeller",
+              "damaged_seals",
+              "eccentric_impeller",
+              "misalignment",
+              "mounting_fault",
+              "unbalance"
+            ]
+          },
+          "severity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "variant": {
+            "enum": [
+              "primary",
+              "face_opening",
+              "wear_ring",
+              "parallel_only",
+              "angular_only"
+            ]
+          },
+          "op": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "ambient_C": {
+            "enum": [
+              15,
+              25,
+              35
+            ]
+          },
+          "scenario_id": {
+            "enum": [
+              "NOM",
+              "PB01",
+              "PB02",
+              "PB03",
+              "PB04",
+              "PB05",
+              "PB06",
+              "PB07",
+              "PB08",
+              "PB09",
+              "PB10",
+              "PB11",
+              "PB12",
+              "PB13",
+              "PB14",
+              "PB15",
+              "PB16",
+              "PB17",
+              "PB18",
+              "PB19",
+              "PB20",
+              "PB21",
+              "PB22",
+              "PB23",
+              "PB24",
+              "PB25",
+              "PB26",
+              "PB27",
+              "PB28",
+              "PB29",
+              "PB30",
+              "PB31",
+              "PB32",
+              "PB33",
+              "PB34",
+              "PB35",
+              "PB36",
+              "PB37",
+              "PB38",
+              "PB39",
+              "PB40",
+              "PB41",
+              "PB42",
+              "PB43",
+              "PB44"
+            ]
+          }
+        }
+      },
+      "SimulationHandoff": {
+        "type": "object",
+        "required": [
+          "request_valid",
+          "ready_to_simulate",
+          "simulator_input",
+          "missing",
+          "missing_evidence",
+          "evidence_complete",
+          "request_template"
+        ],
+        "properties": {
+          "request_valid": {
+            "type": "boolean",
+            "description": "Complete native case request accepted by the bundled main contract; no claim of scientific evidence readiness."
+          },
+          "ready_to_simulate": {
+            "type": "boolean",
+            "description": "Request valid and literature evidence checks clear."
+          },
+          "simulator_input": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SimulatorInput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "request_template": {
+            "type": "object",
+            "description": "May be partial. Use simulator_input or offline export, not an incomplete template."
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Missing execution selections."
+          },
+          "missing_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_complete": {
+            "type": "boolean"
+          },
+          "observation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "parameters": {
+            "type": "object",
+            "description": "Literature evidence only; never pass this dictionary to MATLAB."
+          }
+        }
+      }
     }
   },
   "paths": {
@@ -946,6 +1308,16 @@
                         "maxLength": 4000
                       }
                     }
+                  },
+                  "simulation_config": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/SimulationConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -1054,7 +1426,7 @@
             }
           }
         },
-        "summary": "Fixed requirements checklist; no model call"
+        "summary": "Main simulator request contract, missing selections, and separate literature evidence plan; offline"
       }
     },
     "/v1/prepare": {
@@ -1103,6 +1475,16 @@
                   "dry_run": {
                     "type": "boolean",
                     "default": false
+                  },
+                  "simulation_config": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/SimulationConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 }
               }
@@ -1115,7 +1497,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "simulation_handoff"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": "simulation-preparation-v2"
+                    },
+                    "simulation_handoff": {
+                      "$ref": "#/components/schemas/SimulationHandoff"
+                    }
+                  }
                 }
               }
             }
@@ -1211,7 +1605,151 @@
             }
           }
         },
-        "summary": "Prepare physical simulator inputs from a raw relation; no relation verdict"
+        "summary": "Existing bounded literature preparation plus native main case adapter; no solver execution"
+      }
+    },
+    "/v1/export-simulation": {
+      "post": {
+        "summary": "Offline export of native main simulator JSON; no retrieval or solver",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "report"
+                ],
+                "properties": {
+                  "report": {
+                    "type": "object"
+                  },
+                  "simulation_config": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/SimulationConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result; inspect report status for execution failures",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "simulator_input"
+                  ],
+                  "properties": {
+                    "simulator_input": {
+                      "$ref": "#/components/schemas/SimulatorInput"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

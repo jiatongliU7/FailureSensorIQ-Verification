@@ -1,3 +1,5 @@
+> The diagram below describes the independent `verify` baseline. The additional `prepare` path retains bounded parameter retrieval and adds a deterministic main case 3.0 output adapter. Native request fields and literature evidence requirements are separate; see [the operator manual](README.md#关系对--文献取证--main-simulator-输入).
+
 # Literature Agent: Evidence-Based Verification Workflow
 
 **Objective:** Verify an asset–fault–sensor claim against retrieved scientific literature and produce a traceable assessment with explicit operating conditions and limitations.

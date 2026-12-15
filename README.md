@@ -53,7 +53,7 @@ Failure–sensor relation (asset / fault / sensor / conditions)
 
 - **Literature agent → simulator:** provide values/ranges, units, conditions, mechanism justification, source passages, and gaps. Keep missing values missing; mark assumptions and run sensitivity analysis. Do not invent a new coupling topology for every relation.
 - **Simulator:** accept pump configuration, operating conditions, fault parameters, and model settings; run matched healthy/fault experiments; return sensor-level quantities or intermediates with an explicit conversion.
-- **In this repo today:** `literature_agent` already emits a `simulation_handoff` object (asset/fault/sensor, evidence conditions, required manual inputs, `ready_to_simulate: false`). It does **not** launch MATLAB or auto-fill pump coefficients from papers.
+- **Current handoff:** literature preparation preserves bounded retrieval/extraction and separates its evidence checklist from main’s native `case` schema 3.0. With explicit severity, OP, environment and scenario choices, `simulation_handoff.simulator_input` is directly accepted by the existing JSON interface; an offline `export-simulation` command writes the request alone. Missing choices remain explicit. Physical literature parameters are retained as evidence, never arbitrary overrides. `request_valid` means interface compatibility; `ready_to_simulate` also requires evidence checks. The agent does not launch MATLAB. See the [operator manual](literature_agent/README.md).
 
 A third verification idea—e.g. a VLM that inspects plotted time series and feeds text feedback back into the simulator—is under discussion for the project architecture. It is **not** implemented here yet.
 

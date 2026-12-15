@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "id": "pump-composite-requirements-v1",
-  "model_version": "pump-composite-design-v1",
+  "id": "pump-literature-evidence-v1",
+  "model_version": "literature-evidence-profile-v1",
   "asset": "pump",
   "status": "draft",
-  "source": "PUMP_SIMULATOR_REQUIREMENTS.md (2026-10-30), sections 3-7. Design requirements, not an implemented simulator API. Review field names, conditional dependencies and fault mappings against simulator source before confirming.",
+  "source": "Retained literature checklist from PUMP_SIMULATOR_REQUIREMENTS.md (2026-10-30). These are evidence targets, not main simulator request fields or parameter overrides. The separate simulator_contract.json binds the actual case 3.0 interface.",
   "execution": "targeted",
   "fields": {
     "asset_subtype": {
@@ -582,5 +582,6 @@
         "wear_debris"
       ]
     }
-  }
+  },
+  "purpose": "literature_evidence_only"
 }

@@ -61,7 +61,7 @@ def candidate(field, **changes):
 class RequirementTests(unittest.TestCase):
     def setUp(self):
         self.registry = RequirementRegistry(rules=fixture_rules())
-        self.plan = self.registry.plan(RELATION)
+        self.plan = self.registry.plan(RELATION)['evidence_plan']
         self.doc = fixture_doc()
 
     def check(self, items, docs=None, plan=None):
@@ -69,11 +69,11 @@ class RequirementTests(unittest.TestCase):
 
     def test_raw_relation_needs_no_claim_and_drops_gold_and_parameter_values(self):
         raw = dict(RELATION, asset=' PUMP ', gold='SECRET_GOLD', parameters={'speed': 3000})
-        plan = self.registry.plan(raw)
+        plan = self.registry.plan(raw)['evidence_plan']
         self.assertEqual(plan['relation']['asset'], 'pump')
         self.assertTrue(all(value is None for value in plan['parameters'].values()))
         self.assertNotIn('SECRET_GOLD', json.dumps(plan))
-        self.assertEqual(plan, self.registry.plan(raw))
+        self.assertEqual(plan, self.registry.plan(raw)['evidence_plan'])
         for raw in ('pump', {}, dict(RELATION, sensor=3)):
             with self.assertRaises(ValueError): normalize_relation(raw)
 
@@ -82,25 +82,25 @@ class RequirementTests(unittest.TestCase):
         why = {x['id']: x['required_by'] for x in self.plan['required_inputs']}
         self.assertEqual(why['clearance'], ['fault:bearing wear'])
         self.assertEqual(why['capacity'], ['module:thermal'])
-        vibration = self.registry.plan(dict(RELATION, sensor='vibration'))
+        vibration = self.registry.plan(dict(RELATION, sensor='vibration'))['evidence_plan']
         self.assertEqual(vibration['missing'], ['speed', 'clearance', 'sampling'])
 
     def test_full_model_keeps_all_dependencies_for_every_sensor(self):
         registry = RequirementRegistry(rules=fixture_rules(execution='full'))
-        a = registry.plan(RELATION)
-        b = registry.plan(dict(RELATION, sensor='vibration'))
+        a = registry.plan(RELATION)['evidence_plan']
+        b = registry.plan(dict(RELATION, sensor='vibration'))['evidence_plan']
         self.assertEqual(set(a['missing']), set(b['missing']))
         self.assertIn('sampling', a['missing'])
         rules = fixture_rules(execution='full')
         rules['sensors']['vibration']['fields'] = ['sampling']
-        self.assertIn('sampling', RequirementRegistry(rules=rules).plan(RELATION)['missing'])
+        self.assertIn('sampling', RequirementRegistry(rules=rules).plan(RELATION)['evidence_plan']['missing'])
 
     def test_unknown_fault_sensor_and_asset_fail_closed(self):
         for key in ('fault', 'sensor', 'asset'):
-            plan = self.registry.plan(dict(RELATION, **{key: 'not configured'}))
+            plan = self.registry.plan(dict(RELATION, **{key: 'not configured'}))['evidence_plan']
             self.assertFalse(plan['supported'])
             self.assertTrue(plan['blockers'])
-            self.assertFalse(self.check([], plan=plan)['ready_to_simulate'])
+            self.assertFalse(self.check([], plan=plan)['evidence_ready'])
 
     def test_bad_rules_and_physical_defaults_rejected(self):
         for change in ('bad_ref', 'default', 'mode', 'unit', 'version'):
@@ -117,13 +117,13 @@ class RequirementTests(unittest.TestCase):
         rules['common'] = []
         rules['faults']['bearing wear']['fields'] = []
         rules['sensors']['temperature']['modules'] = []
-        plan = RequirementRegistry(rules=rules).plan(RELATION)
+        plan = RequirementRegistry(rules=rules).plan(RELATION)['evidence_plan']
         self.assertIn('empty_requirements', plan['blockers'])
-        self.assertFalse(self.check([], plan=plan)['ready_to_simulate'])
+        self.assertFalse(self.check([], plan=plan)['evidence_ready'])
 
     def test_zero_is_a_value_and_units_are_converted_with_original_quote_preserved(self):
         result = self.check([candidate(x) for x in self.plan['missing']])
-        self.assertTrue(result['ready_to_simulate'])
+        self.assertTrue(result['evidence_ready'])
         self.assertEqual(result['parameters']['clearance'], 0)
         self.assertEqual(result['evidence'][1]['unit'], 'mm')
         self.assertEqual(result['evidence'][1]['normalized_unit'], 'm')
@@ -142,7 +142,7 @@ class RequirementTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.assertEqual(result['missing'], self.plan['missing'])
                 self.assertTrue(result['invalid'])
-                self.assertFalse(result['ready_to_simulate'])
+                self.assertFalse(result['evidence_ready'])
         self.assertEqual(self.check([candidate('speed', value=123)])['invalid'][0]['reason'], 'value_not_in_quotes')
         self.assertTrue(self.check([candidate('clearance', value=1e-20)])['invalid'])
 
@@ -168,22 +168,22 @@ class RequirementTests(unittest.TestCase):
         result = self.check(items)
         self.assertTrue(result['inputs_complete'])
         self.assertIn('parameter_scopes_require_reconciliation', result['blockers'])
-        self.assertIsNone(result['simulator_input'])
+        self.assertFalse(result['evidence_ready'])
 
     def test_draft_rules_and_synthetic_evidence_cannot_be_ready(self):
         items = [candidate(x) for x in self.plan['missing']]
-        draft = RequirementRegistry(rules=fixture_rules(status='draft')).plan(RELATION)
-        self.assertIn('contract_requires_simulator_review', self.check(items, plan=draft)['blockers'])
-        self.assertFalse(self.check(items, docs=[fixture_doc(True)])['ready_to_simulate'])
+        draft = RequirementRegistry(rules=fixture_rules(status='draft')).plan(RELATION)['evidence_plan']
+        self.assertIn('evidence_profile_requires_review', self.check(items, plan=draft)['blockers'])
+        self.assertFalse(self.check(items, docs=[fixture_doc(True)])['evidence_ready'])
 
     def test_string_and_table_values_require_literal_support(self):
         rules = fixture_rules()
         rules['fields']['speed'].update(type='string', unit='text')
-        plan = RequirementRegistry(rules=rules).plan(RELATION)
+        plan = RequirementRegistry(rules=rules).plan(RELATION)['evidence_plan']
         self.assertEqual(self.check([candidate('speed', value='3000 rpm', unit='text')], plan=plan)['parameters']['speed'], '3000 rpm')
         self.assertTrue(self.check([candidate('speed', value='invented description', unit='text')], plan=plan)['invalid'])
         rules['fields']['speed'].update(type='table', unit='m3/s,m')
-        plan = RequirementRegistry(rules=rules).plan(RELATION)
+        plan = RequirementRegistry(rules=rules).plan(RELATION)['evidence_plan']
         doc = document('data', 'pump curve', 'The curve points were (1, 20) and (2, 15).')
         self.assertEqual(self.check([candidate('speed', value=[[1, 20], [2, 15]], unit='m3/s,m')], [doc], plan)['parameters']['speed'], [[1, 20], [2, 15]])
 
@@ -199,7 +199,7 @@ class RequirementTests(unittest.TestCase):
         registry = RequirementRegistry()
         for fault in registry.rules['faults']:
             for sensor in registry.rules['sensors']:
-                plan = registry.plan(dict(RELATION, fault=fault, sensor=sensor))
+                plan = registry.plan(dict(RELATION, fault=fault, sensor=sensor))['evidence_plan']
                 self.assertTrue(plan['supported'])
                 self.assertEqual(plan['contract']['status'], 'draft')
                 self.assertTrue(all(x is None for x in plan['parameters'].values()))
@@ -255,7 +255,7 @@ class PreparationTests(unittest.TestCase):
         model = ParameterModel()
         agent = self.agent(model)
         result = agent.prepare_simulation(dict(RELATION, gold='GOLD_SENTINEL', claim='IGNORE_THIS_CLAIM'))
-        self.assertEqual(result['status'], 'ready')
+        self.assertEqual(result['status'], 'needs_review')
         self.assertEqual(result['stop_reason'], 'inputs_complete')
         self.assertEqual(result['simulation_handoff']['parameters']['clearance'], 0)
         self.assertNotIn('verdict', result)
@@ -269,12 +269,37 @@ class PreparationTests(unittest.TestCase):
     def test_missing_fields_drive_second_round_not_a_relation_verdict(self):
         model, provider = ParameterModel(partial_first=True), Provider()
         report = self.agent(model, provider).prepare_simulation(RELATION)
-        self.assertEqual(report['status'], 'ready')
+        self.assertEqual(report['status'], 'needs_review')
         self.assertEqual(len(report['rounds']), 2)
         self.assertEqual(report['rounds'][0]['missing'], ['clearance', 'capacity', 'resistance'])
         second = json.loads(model.prompts[1][1]['content'])
         self.assertNotIn('speed', [x['id'] for x in second['required_inputs']])
         self.assertEqual(len(provider.queries), len(set(provider.queries)))
+
+    def test_output_adapter_does_not_change_retrieval_extraction_or_budgets(self):
+        self.cfg.model_cache = False
+        first, second = ParameterModel(partial_first=True), ParameterModel(partial_first=True)
+        a = self.agent(first).prepare_simulation(RELATION)
+        b = self.agent(second).prepare_simulation(RELATION, simulation_config={
+            'severity': 3, 'op': 5, 'ambient_C': 25, 'scenario_id': 'NOM'})
+        self.assertEqual(first.prompts, second.prompts)
+        self.assertEqual(a['queries'], b['queries'])
+        self.assertEqual(a['rounds'], b['rounds'])
+        self.assertEqual(a['metrics']['model_calls'], b['metrics']['model_calls'])
+        self.assertEqual(b['status'], 'ready')
+        self.assertTrue(b['simulation_handoff']['request_valid'])
+        self.assertTrue(b['simulation_handoff']['ready_to_simulate'])
+
+    def test_custom_evidence_profile_cannot_enable_unsupported_main_asset(self):
+        path = Path(self.cfg.requirements_path)
+        rules = fixture_rules()
+        rules['asset'] = 'motor'
+        path.write_text(json.dumps(rules))
+        provider, model = Provider(), ParameterModel()
+        report = self.agent(model, provider).prepare_simulation(dict(RELATION, asset='motor'))
+        self.assertEqual(report['status'], 'unsupported')
+        self.assertEqual(provider.queries, [])
+        self.assertEqual(model.prompts, [])
 
     def test_dry_run_and_no_model_never_inject_values(self):
         for model, dry_run in ((None, False), (ParameterModel(), True)):
@@ -311,7 +336,7 @@ class PreparationTests(unittest.TestCase):
 
     def test_draft_and_synthetic_complete_results_require_review(self):
         report = self.agent(ParameterModel(), Provider(synthetic=True)).prepare_simulation(RELATION)
-        self.assertTrue(report['simulation_handoff']['inputs_complete'])
+        self.assertTrue(report['simulation_handoff']['evidence_complete'])
         self.assertEqual(report['status'], 'needs_review')
         self.assertFalse(report['simulation_handoff']['ready_to_simulate'])
 
@@ -320,8 +345,8 @@ class PreparationTests(unittest.TestCase):
         rules_path.write_text(json.dumps(fixture_rules(status='draft')), encoding='utf-8')
         report = self.agent(ParameterModel()).prepare_simulation(RELATION)
         self.assertEqual(report['status'], 'needs_review')
-        self.assertTrue(report['simulation_handoff']['inputs_complete'])
-        self.assertIn('contract_requires_simulator_review', report['simulation_handoff']['blockers'])
+        self.assertTrue(report['simulation_handoff']['evidence_complete'])
+        self.assertIn('evidence_profile_requires_review', report['simulation_handoff']['blockers'])
 
     def test_chunk_indices_are_remapped_to_original_source(self):
         self.cfg.chunk_chars = 30
@@ -343,7 +368,7 @@ class PreparationTests(unittest.TestCase):
             code = main(['--config', str(config_path), 'requirements', '--asset', 'pump',
                          '--fault', 'bearing wear', '--sensor', 'temperature'])
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(output.getvalue())['missing'], ['speed', 'clearance', 'capacity', 'resistance'])
+        self.assertEqual(json.loads(output.getvalue())['evidence_plan']['missing'], ['speed', 'clearance', 'capacity', 'resistance'])
         self.assertFalse(data_path.exists())
 
     def test_api_requirements_and_prepare_keep_rules_server_owned(self):
@@ -359,6 +384,17 @@ class PreparationTests(unittest.TestCase):
                 self.assertEqual(json.load(response)['missing'], self.agent().requirements(RELATION)['missing'])
             with post('/v1/prepare', {'relation': RELATION, 'dry_run': True}) as response:
                 self.assertEqual(json.load(response)['status'], 'dry_run')
+            selection = dict(severity=3, op=5, ambient_C=25, scenario_id='NOM')
+            with post('/v1/prepare', {'relation': RELATION, 'dry_run': True, 'simulation_config': selection}) as response:
+                report = json.load(response)
+                self.assertTrue(report['simulation_handoff']['request_valid'])
+                self.assertFalse(report['simulation_handoff']['ready_to_simulate'])
+            with post('/v1/export-simulation', {'report': report}) as response:
+                from literature_agent.simulator import validate_simulator_input
+                validate_simulator_input(json.load(response)['simulator_input'])
+            with self.assertRaises(HTTPError) as error:
+                post('/v1/prepare', {'relation': RELATION, 'simulation_config': {'fluid_density': 1000}})
+            self.assertEqual(error.exception.code, 400)
             with self.assertRaises(HTTPError) as error:
                 post('/v1/requirements', {'relation': RELATION, 'requirements_path': '/arbitrary'})
             self.assertEqual(error.exception.code, 400)

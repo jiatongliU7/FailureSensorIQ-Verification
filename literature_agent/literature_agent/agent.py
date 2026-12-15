@@ -13,6 +13,7 @@ from .sources import SearchEngine
 from .storage import Store
 from .transport import fetch_public_pdf
 from .requirements import RequirementRegistry
+from .simulator import adapt_simulation
 
 
 def normalize_claim(value):
@@ -54,14 +55,14 @@ class LiteratureAgent:
             self.tools.register('judge_evidence', self.model.generate)
             self.tools.register('extract_parameters', self.model.generate)
 
-    def requirements(self, relation):
-        """Generate the server-owned checklist, with every physical value initially unknown."""
-        return self.requirement_registry.plan(relation)
+    def requirements(self, relation, *, simulation_config=None):
+        """Describe main's request contract and the separate literature checklist."""
+        return self.requirement_registry.plan(relation, simulation_config=simulation_config)
 
-    def prepare_simulation(self, relation, *, dry_run=False):
+    def prepare_simulation(self, relation, *, dry_run=False, simulation_config=None):
         """Prepare simulator input from a raw relation; does not produce a relation verdict."""
         from .preparation import prepare_simulation
-        return prepare_simulation(self, relation, dry_run=dry_run)
+        return prepare_simulation(self, relation, dry_run=dry_run, simulation_config=simulation_config)
 
     def search(self, query):
         if not isinstance(query, str) or not query.strip() or len(query) > 4000:
@@ -305,10 +306,10 @@ class LiteratureAgent:
             'source_independence': {'distinct_publications': len({e['doc_id'] for e in evidence}),
                                     'curated_study_groups': sorted({str(e['study_group']) for e in evidence if e.get('study_group')}),
                                     'independence_verified': False},
-            'simulation_handoff': {'asset': claim['asset'], 'fault': claim['fault'], 'sensor': claim['sensor'],
+            'simulation_handoff': {**adapt_simulation(claim, {}, run_id='lit_' + run_id),
+                'asset': claim['asset'], 'fault': claim['fault'], 'sensor': claim['sensor'],
                 'claim_conditions': claim['conditions'],
                 'evidence_conditions': [{'evidence_id': e['evidence_id'], 'conditions': e['conditions']} for e in evidence],
-                'required_manual_inputs': ['physical model', 'fault severity', 'operating point', 'sensor placement', 'sampling rate', 'parameter units and ranges'],
                 'ready_to_simulate': False},
             'provenance': {'prompt_version': 'literature-pipeline-v2', 'settings': cfg.public(),
                            'model_identity': self.model.identity if self.model else None, 'corpus_sha256': digest(docs)},

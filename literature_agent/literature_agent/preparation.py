@@ -8,6 +8,7 @@ from .core import digest, retrieve
 from .documents import chunks, deduplicate, pdf_document
 from .requirements import check_parameters
 from .runtime import RunContext
+from .simulator import adapt_simulation
 
 
 _ITEM = {
@@ -99,14 +100,19 @@ def _source(agent, run, doc, fulltext_trace):
     return {**doc, 'source_id': doc['id'], 'id': 'src_' + digest([doc['id'], doc['sentences']])[:24]}
 
 
-def prepare_simulation(agent, value, *, dry_run=False):
+def prepare_simulation(agent, value, *, dry_run=False, simulation_config=None):
     if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
-    plan = agent.requirements(value)
+    requirements = agent.requirements(value, simulation_config=simulation_config)
+    plan = requirements['evidence_plan']
+    if not requirements['supported']:
+        plan = {**plan, 'supported': False, 'blockers': requirements['blockers']}
     cfg = agent.settings
     run = RunContext(agent.store, uuid4().hex, plan['relation'], cfg)
     started = time.perf_counter()
     candidates, documents, used, rounds, calls, errors, trace, fulltext_trace = [], [], [], [], [], [], [], []
     limitations = ['Parameters start unknown; no physical defaults are injected.',
+                   'The literature checklist is distinct from the native main simulator request contract.',
+                   'Retrieved physical values do not override the registered simulator configuration.',
                    'Exact quotation checks do not prove physical applicability or model validity.',
                    'Parameters from different source scenarios are retained for reconciliation, never silently combined.']
     processed = set()
@@ -186,26 +192,29 @@ def prepare_simulation(agent, value, *, dry_run=False):
             if run.state['model_calls'] >= cfg.max_model_calls:
                 stop_reason = 'model_budget'; break
         if errors:
-            checked['ready_to_simulate'], checked['simulator_input'] = False, None
+            checked['evidence_ready'] = False
             checked['blockers'].append('execution_error')
+        handoff = adapt_simulation(plan['relation'], checked, simulation_config,
+                                   run_id='lit_' + run.run_id)
         status = ('unsupported' if not plan['supported'] else 'partial_error' if errors else
-                  'dry_run' if stop_reason == 'dry_run' else 'ready' if checked['ready_to_simulate'] else
+                  'dry_run' if stop_reason == 'dry_run' else 'ready' if handoff['ready_to_simulate'] else
                   'needs_review' if checked['inputs_complete'] else 'incomplete')
 
         def total(key):
             values = [c.get('usage', {}).get(key) for c in calls]
             return sum(values) if all(v is not None for v in values) else None
         report = {
-            'schema_version': 'simulation-preparation-v1', 'run_id': run.run_id,
+            'schema_version': 'simulation-preparation-v2', 'run_id': run.run_id,
             'created_at': datetime.now(timezone.utc).isoformat(), 'input': plan['relation'],
-            'status': status, 'stop_reason': stop_reason, 'requirements': plan,
-            'simulation_handoff': checked,
+            'status': status, 'stop_reason': stop_reason, 'requirements': requirements,
+            'simulation_handoff': handoff,
             'retrieval_targets': [t for t in plan['retrieval_targets'] if t['field_id'] in checked['missing']],
             'parameter_candidates': candidates, 'retrieved_documents': documents,
             'queries': used, 'rounds': rounds, 'search_trace': trace, 'fulltext_trace': fulltext_trace,
             'model_calls': calls, 'errors': errors, 'limitations': list(dict.fromkeys(limitations)),
             'demo_only': any(d.get('synthetic_demo') for d in documents),
             'provenance': {'prompt_version': 'parameter-extraction-v1', 'rules_sha256': plan['rules_sha256'],
+                           'simulator_contract': handoff['contract'],
                            'model_identity': agent.model.identity if agent.model else None},
             'metrics': {'total_seconds': time.perf_counter() - started, 'search_rounds': len(rounds),
                         'queries': len(used), 'model_calls': run.state['model_calls'],

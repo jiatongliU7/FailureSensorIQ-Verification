@@ -79,7 +79,26 @@ class RequirementRegistry:
                 if not isinstance(rule.get('modules'), list) or any(not isinstance(m, str) or m not in r['modules'] for m in rule['modules']):
                     raise ValueError('Rule references an unknown module')
 
-    def plan(self, value):
+    def plan(self, value, *, simulation_config=None):
+        """Expose main's request contract separately from the literature checklist."""
+        from .simulator import adapt_simulation, describe_requirements
+        evidence_plan = self._evidence_plan(value)
+        description = describe_requirements(evidence_plan['relation'])
+        handoff = adapt_simulation(evidence_plan['relation'], {}, simulation_config,
+                                   run_id='lit_pending')
+        return {
+            'schema_version': 'simulation-requirements-v2',
+            'relation': evidence_plan['relation'], **description,
+            'supported': evidence_plan['supported'] and description['supported'],
+            'blockers': evidence_plan['blockers'] + ([] if description['supported'] else ['unsupported_simulator_relation']),
+            'request_template': handoff['request_template'],
+            'missing': handoff['missing'], 'selection_provenance': handoff['selection_provenance'],
+            'ready_to_simulate': False,
+            'evidence_plan': evidence_plan,
+            'retrieval_targets': evidence_plan['retrieval_targets'],
+        }
+
+    def _evidence_plan(self, value):
         relation = normalize_relation(value)
         r = self.rules
         blockers = []
@@ -181,6 +200,18 @@ def _numbers(text):
     return [float(x) for x in re.findall(r'(?<![\w.])[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?', text)]
 
 
+def _quoted_quantity(text, raw, unit):
+    """Require an actual number/unit pair, not just the number somewhere in text."""
+    canonical = _ALIASES.get(unit.strip(), unit.strip())
+    spellings = {canonical, unit.strip()} | {k for k, v in _ALIASES.items() if v == canonical}
+    units = '(?:' + '|'.join(re.escape(x) for x in sorted(spellings, key=len, reverse=True)) + r')(?![\w/*^])'
+    number = r'(?<![\w.])([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+    text = re.sub(r'(?<=\d),(?=\d{3}(?:\D|$))', '', text)
+    patterns = [number + r'\s*' + units, units + r'\s*[=:]\s*' + number]
+    return any(math.isclose(raw, float(m.group(1)), rel_tol=1e-12, abs_tol=0)
+               for pattern in patterns for m in re.finditer(pattern, text))
+
+
 def check_parameters(plan, candidates, documents):
     """Recheck raw candidates against exact supplied text. Never trust validation flags."""
     if not isinstance(candidates, list): raise ValueError('parameters must be a list')
@@ -212,6 +243,8 @@ def check_parameters(plan, candidates, documents):
                 raise ValueError('value_not_in_quotes')
             if isinstance(raw, str) and ' '.join(raw.casefold().split()) not in ' '.join(text.casefold().split()):
                 raise ValueError('value_not_in_quotes')
+            if type(raw) in (int, float) and not _quoted_quantity(text, raw, item['unit']):
+                raise ValueError('quantity_unit_not_in_quotes')
             value = _value(spec, _convert(raw, item['unit'], spec['unit']))
             card = {**deepcopy(item), 'normalized_value': value, 'normalized_unit': spec['unit'],
                     'quotes': quotes, 'content_sha256': digest(doc['sentences']),
@@ -233,7 +266,7 @@ def check_parameters(plan, candidates, documents):
     missing = [key for key, value in parameters.items() if value is None]
     scopes = {(x['doc_id'], x['scenario'], x['conditions']) for x in evidence}
     blockers = list(plan['blockers'])
-    if plan['contract']['status'] != 'confirmed': blockers.append('contract_requires_simulator_review')
+    if plan['contract']['status'] != 'confirmed': blockers.append('evidence_profile_requires_review')
     if len(scopes) > 1: blockers.append('parameter_scopes_require_reconciliation')
     if any(x['synthetic_demo'] for x in evidence): blockers.append('synthetic_evidence')
     if conflicts: blockers.append('conflicting_parameters')
@@ -242,6 +275,5 @@ def check_parameters(plan, candidates, documents):
     ready = complete and not blockers
     return {'parameters': parameters, 'missing': missing, 'conflicts': conflicts,
             'invalid': invalid, 'evidence': evidence, 'blockers': blockers,
-            'inputs_complete': complete, 'ready_to_simulate': ready,
-            'simulator_input': parameters if ready else None,
+            'inputs_complete': complete, 'evidence_ready': ready,
             'checks': 'Types, units, bounds, exact references and stated values checked; applicability remains a model judgement, not independent physical validation.'}
