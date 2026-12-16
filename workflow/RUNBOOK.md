@@ -201,7 +201,9 @@ Download and unpack the result zip using the MATLAB Files panel, then import it:
 ```
 
 The importer checks receipt status, fixed filenames, report hashes, distinct run
-identities and native success statuses before applying the ordinary judge gates.
+identities, matching native source digests/resolved parameter scenarios and native
+success statuses before applying the ordinary judge gates. Compact historical
+previews without that source proof cannot be presented as fresh exports.
 It does not change validation flags. `simulation_executed=false` correctly means
 this local Python invocation did not execute MATLAB; a separate
 `external_native_receipt_verified=true` records the supplied execution evidence.

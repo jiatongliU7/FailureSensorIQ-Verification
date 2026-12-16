@@ -1,6 +1,7 @@
 # Literature and pump verification
 
 Run the decision layer from the repository root with Python 3.11 or later.
+For the exact branch rules and merge table, see [judgment logic](JUDGMENT.md).
 For the integrated CLI, exact MCP adapter, dependency installation, preflight,
 manual evidence review and native MATLAB execution, see [the runbook](RUNBOOK.md).
 

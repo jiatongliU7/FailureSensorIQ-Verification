@@ -92,6 +92,16 @@ class ReviewChecks(unittest.TestCase):
         self.assertEqual(result["verdict"], "INCONCLUSIVE")
         self.assertIn("completed without usable evidence", result["reason"])
 
+    def test_native_source_change_with_same_revision_label_cannot_vote(self):
+        healthy,fault=pair()
+        paths=['src/v8_run.m','src/vs_case.m','src/python/case_features.py']
+        for report in (healthy,fault):report['provenance']={'files':[{'path':p,'sha256':'0'*64} for p in paths]}
+        fault['provenance']['files'][0]['sha256']='1'*64
+        spec={**CLAIM['simulation'],'threshold':.001,'threshold_source':'test'}
+        result=simulation_result(spec,healthy,fault)
+        self.assertEqual(result['error_code'],'MISMATCHED_NATIVE_SOURCE')
+        self.assertNotIn('delta',result)
+
     def test_demo_literature_rejected(self):
         claim, report = literature()
         report["demo_only"] = True

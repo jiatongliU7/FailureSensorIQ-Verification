@@ -152,6 +152,17 @@ def simulation_result(spec, healthy, fault):
         result["reason"] = "Healthy and fault runs must match the configured conditions and model"
         return result
 
+    try:
+        try:
+            from .provenance import matched_sources
+        except ImportError:
+            from provenance import matched_sources
+        verified = matched_sources(healthy, fault)
+        result["source_identity"] = "HASH_MATCHED" if verified else "VERSION_ONLY_HISTORICAL_PREVIEW"
+    except ValueError as error:
+        result.update(error_code="MISMATCHED_NATIVE_SOURCE", reason=str(error))
+        return result
+
     sensor, name = spec["feature"].split(".", 1)
     features = [report.get("outputs", {}).get(sensor, {}).get(name, {}) for report in pair]
     result["feature_records"] = features

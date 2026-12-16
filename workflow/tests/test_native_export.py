@@ -19,7 +19,11 @@ class ExportTests(unittest.TestCase):
         self.receipt=dict(schema_version='1.0',producer='workflow.run_matlab_online',execution_mode='new_native_pair',
             status='COMPLETED',matlab_version='synthetic receipt for contract test only',started_utc='test-start',finished_utc='test-finish',reports={})
         for label,name in [('healthy','healthy'),('fault','unbalance_L1')]:
-            raw=(ROOT/'pump_simulator/examples/results'/f'case_{name}_OP05.output.json').read_bytes()
+            report=json.loads((ROOT/'pump_simulator/examples/results'/f'case_{name}_OP05.output.json').read_text())
+            # Synthetic code digests only for export-contract tests; values/validation remain real saved data.
+            report['provenance']={'files':[{'path':p,'sha256':'0'*64} for p in ['src/v8_run.m','src/vs_case.m','src/python/case_features.py']]}
+            report['scenario']={'id':report['request']['scenario_id'],'values':{'fixture_only':1}}
+            raw=json.dumps(report).encode()
             (self.root/f'{label}.json').write_bytes(raw)
             self.receipt['reports'][label]=dict(file=f'{label}.json',sha256=hashlib.sha256(raw).hexdigest(),run_id=json.loads(raw)['request']['run_id'])
         self.save()
@@ -50,6 +54,20 @@ class ExportTests(unittest.TestCase):
         self.assertFalse(summary['stages'][-1]['simulation_executed'])
         self.assertTrue(summary['stages'][-1]['external_native_receipt_verified'])
         self.assertEqual(json.loads((out/'judgment.json').read_text())['simulation']['detection'],'NOT_DETECTABLE')
+
+    def test_same_model_label_with_different_source_is_rejected(self):
+        path=self.root/'fault.json';report=json.loads(path.read_text())
+        report['provenance']['files'][0]['sha256']='1'*64
+        raw=json.dumps(report).encode();path.write_bytes(raw)
+        self.receipt['reports']['fault']['sha256']=hashlib.sha256(raw).hexdigest();self.save()
+        with self.assertRaises(ValueError):read_export(self.root)
+
+    def test_same_scenario_label_with_different_resolved_parameters_rejected(self):
+        path=self.root/'fault.json';report=json.loads(path.read_text())
+        report['scenario']['values']['fixture_only']=2
+        raw=json.dumps(report).encode();path.write_bytes(raw)
+        self.receipt['reports']['fault']['sha256']=hashlib.sha256(raw).hexdigest();self.save()
+        with self.assertRaises(ValueError):read_export(self.root)
 
     def test_preflight_import_needs_no_local_matlab(self):
         claim=json.loads((ROOT/'workflow/op05_unbalance_registered.json').read_text())

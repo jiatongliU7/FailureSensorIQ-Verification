@@ -26,4 +26,6 @@ def read_export(directory):
         reports.append(report)
     if receipt['reports']['healthy']['run_id']==receipt['reports']['fault']['run_id']:
         raise ValueError('Native pair must have distinct run IDs')
+    from .provenance import matched_sources
+    matched_sources(*reports, required=True)
     return reports,receipt
