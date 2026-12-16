@@ -228,3 +228,66 @@ validation and independent applicability review remain separate steps. An
 article describing general imbalance does not establish this project's exact
 OP05/L1/X-axis claim. More papers and held-out evaluation are required for any
 scientific performance claim.
+
+
+## One command: fresh literature + fast simulation
+
+Requirements: Python 3.11+ and official [Ollama](https://ollama.com/download)
+installed (or an already-running local Ollama server with qwen3:4b). From a
+fresh checkout:
+
+```sh
+./workflow/auto.sh
+```
+
+The launcher installs declared Python dependencies into `.venv-workflow` when
+missing, starts local Ollama if necessary, pulls qwen3:4b when missing, and writes
+a new `local_runs/auto_<id>` directory. First use needs network access for packages
+and model weights and can take several minutes. Later runs use installed weights
+but make fresh uncached model calls. No API key or MATLAB is required. An existing
+Ollama service is reused; an automatically started local service remains running.
+Windows users can run the shell entry in an appropriate shell/WSL environment.
+
+The tracked `workflow/ollama.auto.json` and `workflow/corpus/unbalance_excerpt.jsonl`
+replace any dependence on private `local_runs` files. The corpus is one attributed
+background sentence from Chen et al., Sensors 2022, DOI 10.3390/s22062106, section
+2.1.3. It is intentionally insufficient to prove the precise claim; expect an
+INCONCLUSIVE result. This is a portable integration example, not a comprehensive
+literature search. To use a larger local corpus or supported search sources,
+provide your own config:
+
+```sh
+./workflow/auto.sh --config /absolute/path/config.json --claim /absolute/path/claim.json
+```
+
+Set `model_cache: false`. Config file corpus paths are relative to that config.
+The automatic launcher supports a local Ollama backend only. A missing dependency,
+provider failure, invalid citation report or unqualified simulation returns a
+nonzero exit; it never silently changes to demo data. Outputs include
+`literature.json`, `literature-receipt.json`, `review.json`, `healthy.json`,
+`fault.json`, `judgment.json`, and `summary.json`.
+
+The launcher explicitly chooses `--review-policy model`: it uses the upstream
+model's scope assessment of non-synthetic SUPPORTS/CONTRADICTS evidence with
+nonempty quotations. It retains conflicts and never upgrades upstream
+INCONCLUSIVE from background support. The review record states
+`human_domain_validation: false`; the judgment states
+`MODEL_ONLY_NOT_HUMAN_REVIEWED`. This is not independent human scientific review.
+The ordinary workflow CLI still defaults to manual scope review.
+
+### What goes into each branch
+
+The default `op05_unbalance_archive.json` supplies both branches with the same
+OP05/L1 unbalance Y-axis 1x acceleration claim. The literature branch receives the
+claim, asset, fault, sensor, operating conditions and configured source texts.
+The MCP branch receives matched healthy (severity 0) and unbalance (severity 1)
+requests at OP05, 25 C, NOM, primary. It retrieves existing exact-case measurements;
+it does not rerun a physical simulation. The judge checks the exact
+`vibration.housing_y_1x_peak` in m/s2, paired numerical bounds and archived threshold,
+then combines its qualified simulation vote with the literature vote. Literature
+outputs do not automatically set simulation coefficients.
+
+`pipeline_status: COMPLETED` means that this fast joint software path completed.
+`full_acceptance_passed` stays false for archived MCP runs because that legacy flag
+specifically requires a new native simulation pair. This is expected and does not
+mean the fast workflow failed. Neither flag establishes physical-pump accuracy.

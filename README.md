@@ -22,6 +22,14 @@ This work complements the public [FailureSensorIQ](https://github.com/IBM/Failur
 
 ## Decision workflow
 
+For a fresh local literature model call plus fast archived pump MCP and joint
+judgment, run **`./workflow/auto.sh`**. Requires Python 3.11+ and official Ollama;
+the command sets up Python dependencies and downloads the model on first use.
+It uses a bundled, limited real-paper excerpt and explicitly model-assessed scope
+(no human review). See the [one-command runbook](workflow/RUNBOOK.md#one-command-fresh-literature--fast-simulation)
+for inputs, outputs and custom literature configuration.
+
+
 Use the [decision workflow](workflow/README.md) to combine a literature report with matched healthy and fault simulation outputs. The OP05 example runs directly from the saved simulator outputs.
 
 ## Motivation
