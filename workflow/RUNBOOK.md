@@ -176,3 +176,36 @@ Nothing in this runner merges pull requests or changes validation flags.
   formula policy. A different instrument needs its own threshold and source.
   Human review of the returned citations is still required. Native MATLAB qualification still needs to
   be executed on the selected machine before full acceptance can pass.
+
+## MATLAB Online
+
+MATLAB Online can run the native model without a desktop MATLAB installation.
+Upload the repository (or the pump_simulator and workflow directories) to MATLAB
+Drive, add `workflow` to the MATLAB path, and run `run_matlab_online`. It creates
+unique healthy/fault OP05 cases, retains native responses, and writes a zip under
+`local_runs/` containing both reports and `native_receipt.json` with SHA-256 hashes,
+run IDs, MATLAB version and timestamps. A failed numerical case yields a failed
+receipt and cannot pass import validation.
+
+The Online Python must have NumPy and SciPy available to `python3` for complete
+case postprocessing. Set up those dependencies in that environment before
+starting the pair; local Python installation does not install Online packages.
+The export helper sets V8_PYTHON to the Online executable found on PATH.
+
+Download and unpack the result zip using the MATLAB Files panel, then import it:
+
+```sh
+./workflow/start.sh run --claim workflow/op05_unbalance_registered.json \
+  --simulation online-export --native-export /absolute/path/unpacked-export \
+  --literature none --out local_runs/online_check_001
+```
+
+The importer checks receipt status, fixed filenames, report hashes, distinct run
+identities and native success statuses before applying the ordinary judge gates.
+It does not change validation flags. `simulation_executed=false` correctly means
+this local Python invocation did not execute MATLAB; a separate
+`external_native_receipt_verified=true` records the supplied execution evidence.
+Hashes bind the supplied receipt to the files; they do not authenticate an
+operator or certify physical validity. Plain saved reports cannot claim this
+export status. Pair with live or hash-resumed live literature and manual review
+for `LIVE_WITH_NATIVE_EXPORT` acceptance, without requiring desktop MATLAB.

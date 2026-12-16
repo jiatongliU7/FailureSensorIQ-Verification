@@ -119,6 +119,15 @@ def preflight(args, claim):
                         missing('CORPUS', 'A configured corpus file does not exist')
             except (OSError, ValueError, TypeError) as error:
                 missing('MODEL_CONFIG', f'Invalid literature configuration ({type(error).__name__})')
+    if args.simulation == 'online-export':
+        if not args.native_export:
+            missing('NATIVE_EXPORT', 'Provide --native-export with a completed MATLAB Online export directory')
+        else:
+            try:
+                from .native_export import read_export
+                read_export(args.native_export)
+            except (OSError, ValueError, KeyError, TypeError):
+                missing('NATIVE_EXPORT', 'Native export is incomplete, unsuccessful or its hashes/identities do not match')
     if args.simulation == 'saved' and not (args.healthy_report and args.fault_report):
         missing('SIMULATION_REPORTS', 'saved simulation requires --healthy-report and --fault-report')
     if args.simulation == 'mcp':
@@ -141,7 +150,7 @@ def preflight(args, claim):
                 missing('DEPENDENCY', f'MATLAB case postprocessing needs Python {package}')
     return {'ready': not issues, 'issues': issues,
             'scope': {'literature': args.literature, 'simulation': args.simulation},
-            'full_acceptance_candidate': args.literature == 'live' and args.simulation == 'matlab',
+            'full_acceptance_candidate': args.literature == 'live' and args.simulation in ('matlab', 'online-export'),
             'note': 'Configuration checks do not prove provider connectivity, license availability or scientific validity'}
 
 
@@ -254,6 +263,13 @@ def execute(args):
             healthy, fault = asyncio.run(mcp_pair(spec, args.timeout))
         elif args.simulation == 'matlab':
             healthy, fault = matlab_pair(spec, out, args)
+        elif args.simulation == 'online-export':
+            from .native_export import read_export
+            (healthy, fault), receipt = read_export(args.native_export)
+            write(out / 'native_receipt.json', receipt)
+            summary['native_export'] = {'hashes_verified': True, 'producer': receipt['producer'],
+                                        'matlab_version': receipt['matlab_version'], 'execution_mode': receipt['execution_mode'],
+                                        'started_utc': receipt['started_utc'], 'finished_utc': receipt['finished_utc']}
         else:
             healthy, fault = read_json(args.healthy_report), read_json(args.fault_report)
         write(out / 'healthy.json', healthy)
@@ -266,11 +282,12 @@ def execute(args):
         summary['final'] = judgment['final']
         summary['stages'].append({'stage': 'simulation', 'source': simulation.get('source', 'native_report'),
                                   'simulation_executed': args.simulation == 'matlab',
+                                  'external_native_receipt_verified': args.simulation == 'online-export',
                                   'qualified_pair_evaluated': 'r_lo' in simulation})
         if 'r_lo' not in simulation:
             raise Blocked(simulation.get('error_code', 'SIMULATION_NOT_READY'), simulation.get('reason', 'Simulation feature not qualified'))
         summary['pipeline_status'] = 'COMPLETED'
-        summary['scope'] = 'LIVE_NEW_SIMULATION' if check['full_acceptance_candidate'] else 'OFFLINE_OR_REPLAY'
+        summary['scope'] = ('LIVE_WITH_NATIVE_EXPORT' if args.simulation == 'online-export' else 'LIVE_NEW_SIMULATION') if check['full_acceptance_candidate'] else 'OFFLINE_OR_REPLAY'
         summary['full_acceptance_passed'] = check['full_acceptance_candidate'] and bool(literature.get('model_calls'))
         summary['note'] = 'Completion does not imply a conclusive verdict or real-pump validation; archive/replay runs cannot satisfy live acceptance'
         code = 0
@@ -293,7 +310,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('command', choices=('preflight', 'run'))
     p.add_argument('--claim', required=True)
-    p.add_argument('--simulation', choices=('mcp', 'saved', 'matlab'), default='mcp')
+    p.add_argument('--simulation', choices=('mcp', 'saved', 'matlab', 'online-export'), default='mcp')
     p.add_argument('--literature', choices=('live', 'saved', 'none'), default='live')
     p.add_argument('--literature-config')
     p.add_argument('--literature-report')
@@ -301,6 +318,7 @@ def parser():
     p.add_argument('--review', help='JSON: claim_id, report_run_id, applicable_evidence_ids')
     p.add_argument('--healthy-report')
     p.add_argument('--fault-report')
+    p.add_argument('--native-export', help='Directory containing native_receipt.json and the paired reports')
     p.add_argument('--matlab', default='matlab')
     p.add_argument('--timeout', type=float, default=3600, help='Per MATLAB process / MCP session timeout in seconds')
     p.add_argument('--out', help='New output directory; never overwrites a prior run')
