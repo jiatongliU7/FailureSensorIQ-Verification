@@ -19,7 +19,7 @@ def read_json(path):
 
 
 def literature_result(claim, report):
-    result = {"verdict": INCONCLUSIVE, "reason": "No literature report supplied"}
+    result = {"verdict": INCONCLUSIVE, "conflict": False, "reason": "No literature report supplied"}
     if report is None:
         return result
 
@@ -28,29 +28,83 @@ def literature_result(claim, report):
                   reported_reason=report.get("reason"), evidence=report.get("evidence", []))
     if report.get("input") != claim["literature_input"]:
         result["reason"] = "Literature input differs from the configured claim"
-    elif report.get("status") != "completed" or verdict not in STANCES:
-        result["reason"] = "Literature report has no completed conclusive verdict"
+    elif report.get("status") != "completed":
+        result["reason"] = "Literature report did not complete"
     elif report.get("demo_only") or report.get("errors"):
         result["reason"] = "Literature report contains demo evidence or execution errors"
     else:
         reviewed = set(claim.get("applicable_evidence_ids", []))
-        applicable = [item for item in result["evidence"]
-                      if item.get("evidence_id") in reviewed and item.get("quotes")
-                      and not item.get("synthetic_demo")]
-        matching = [item for item in applicable if item.get("stance") == STANCES[verdict]]
-        opposed = [item for item in applicable
-                   if item.get("stance") in STANCES.values()
-                   and item.get("stance") != STANCES[verdict]]
+        applicable = [item for item in (result["evidence"] or [])
+                      if isinstance(item, dict) and item.get("evidence_id") in reviewed
+                      and not item.get("synthetic_demo")
+                      and any(isinstance(q, dict) and isinstance(q.get("text"), str)
+                              and q["text"].strip() for q in (item.get("quotes") or []))]
         result["applicable_evidence_ids"] = [item["evidence_id"] for item in applicable]
-        if matching and not opposed:
+        # Check reviewed evidence even when the upstream verdict was inconclusive.
+        stances = {item.get("stance") for item in applicable}
+        if {"SUPPORTS", "CONTRADICTS"} <= stances:
+            result.update(conflict=True, reason="Reviewed citations include opposing evidence")
+        elif verdict in STANCES and STANCES[verdict] in stances:
             result.update(verdict=verdict, reason="Reviewed citations support the reported verdict")
         else:
-            result["reason"] = "Reviewed citations are missing or include opposing evidence"
+            result["reason"] = "No conclusive verdict backed by reviewed citations"
     return result
 
 
 def finite(value):
     return type(value) in (int, float) and math.isfinite(value)
+
+
+def window_error(report, name):
+    """Read a qualified absolute error for this V8 window feature, never a default zero."""
+    gates = report.get("numerical_gates")
+    if not isinstance(gates, dict) or any(
+            not isinstance(gates.get(key), dict) or gates[key].get("passed") is not True
+            for key in ("steady", "fine_steady", "window")):
+        return None
+    window = gates["window"]
+    try:
+        error = window["combined_error"][name]
+        budget = window["budget"][name]
+    except (KeyError, TypeError):
+        return None
+    return error if finite(error) and finite(budget) and 0 <= error <= budget else None
+
+
+def paired_detection(delta, threshold, errors, bounds=None):
+    """Classify the paired change. A scalar T is fixed unless bounds are supplied."""
+    result = {"detection": INCONCLUSIVE}
+    if bounds is None:
+        bounds = (threshold, threshold)
+    if (not finite(delta) or not finite(threshold)
+            or not isinstance(bounds, (list, tuple)) or len(bounds) != 2
+            or not all(finite(t) for t in bounds)
+            or not 0 < bounds[0] <= threshold <= bounds[1]
+            or not isinstance(errors, (list, tuple)) or len(errors) != 2
+            or not all(finite(e) and e >= 0 for e in errors)):
+        result["reason"] = "Missing or invalid paired errors or threshold bounds"
+        return result
+    t_low, t_high = bounds
+    error = sum(errors)
+    if not finite(error) or error > 0.1 * t_low:
+        result["reason"] = "Paired error exceeds the numerical budget"
+        return result
+
+    lo = max(0.0, abs(delta) - error) / t_high
+    hi = (abs(delta) + error) / t_low
+    if not finite(hi):
+        result["reason"] = "Non-finite paired interval"
+        return result
+    result.update(paired_error=error, r=abs(delta) / threshold, err=error / threshold,
+                  r_lo=lo, r_hi=hi)
+    if lo > 1:
+        result["detection"] = "DETECTABLE"
+    elif hi < 1:
+        # A small response alone does not establish the opposite direction.
+        result.update(detection="NOT_DETECTABLE", reason="Paired interval below threshold")
+    else:
+        result["reason"] = "Paired interval touches or crosses the threshold"
+    return result
 
 
 def simulation_result(spec, healthy, fault):
@@ -59,6 +113,7 @@ def simulation_result(spec, healthy, fault):
     result = {
         "verdict": INCONCLUSIVE,
         "model_verdict": INCONCLUSIVE,
+        "detection": INCONCLUSIVE,
         "run_ids": [request.get("run_id") for request in requests],
         "feature": spec["feature"],
         "threshold": spec.get("threshold"),
@@ -104,11 +159,19 @@ def simulation_result(spec, healthy, fault):
 
     result["real_pump_validated"] = real_pump_validated
     threshold = spec.get("threshold")
-    if threshold is None:
-        result["reason"] = "No prespecified decision threshold for this feature"
+    if not finite(threshold) or threshold <= 0 or not spec.get("threshold_source"):
+        result["reason"] = "A positive prespecified threshold and source are required"
         return result
-    if abs(delta) < threshold or delta == 0:
-        result["reason"] = "Observed change falls below the decision threshold"
+    errors = [window_error(report, name) for report in pair]
+    if None in errors:
+        result["reason"] = "Both runs require passed numerical gates and in-budget feature errors"
+        return result
+    bounds = spec.get("threshold_numerical_bounds", [threshold, threshold])
+    if bounds is None:
+        result["reason"] = "Supplied threshold bounds are null"
+        return result
+    result.update(paired_detection(delta, threshold, errors, bounds))
+    if result["detection"] != "DETECTABLE":
         return result
 
     verdict = "SUPPORTED" if (delta > 0) == (spec["direction"] == "increase") else "REFUTED"
@@ -122,6 +185,8 @@ def simulation_result(spec, healthy, fault):
 
 def combine(literature, simulation):
     lit, sim = literature["verdict"], simulation["verdict"]
+    if literature.get("conflict"):
+        return {"verdict": INCONCLUSIVE, "basis": "conflict"}
     if lit in STANCES and sim in STANCES:
         if lit == sim:
             return {"verdict": lit, "basis": "agreement"}
