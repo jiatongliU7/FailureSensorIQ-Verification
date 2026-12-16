@@ -114,6 +114,44 @@ request = export_simulator_input(report)
 
 ## 独立运行改进（v0.3）
 
+### 跨关系有界并行与 Strong Scaling
+
+`batch()` 和新增 `prepare_batch()` 可并行调度独立关系，仍按输入顺序返回。
+每条内部使用原来的检索、抽取、补搜、引用校验、预算和停止条件。
+默认 `batch_workers=1`，启用并行需在服务端配置或 CLI 明确指定。
+
+```json
+{"batch_workers": 4, "max_search_concurrency": 8, "max_model_concurrency": 8}
+```
+
+- `batch_workers`：每批独立关系的 worker 数，1–16。
+- `max_search_concurrency`：同一 Agent 的提供者/PDF 实际调用并发上限，1–64，默认 8。
+- `max_model_concurrency`：同一 Agent 实际模型调用并发上限，1–64，默认 8；等待合并结果不占槽。
+- 原 `workers` 保留单次检索并行及 REST 接入限制。多个批次也受上述全局调用上限约束；
+  这些不是每分钟请求配额，多个 Agent/进程各有自己的上限。
+
+本地示例不会调用付费模型：
+
+```bash
+python3 -m literature_agent --config examples/config.batch.local.json prepare-batch \
+  examples/pump_relations.jsonl --dry-run \
+  --simulation-config examples/simulation.case-selection.json
+python3 -m literature_agent --config examples/config.local.json batch \
+  examples/claims.jsonl --batch-workers 4 --dry-run
+```
+
+Python：`agent.prepare_batch(relations, dry_run=True, simulation_config=selection)`。
+执行配置为该批共用，多条请求不能共用一个显式 run_id。缺少执行选择仍按单条路径报告缺口。
+REST 新增 `POST /v1/prepare-batch`，接收 `relations / dry_run / simulation_config`，返回 `reports`；
+MCP 新增 `prepare_simulation_batch` 和 `verify_claims`。客户端不能覆盖服务端 worker/调用上限。
+
+整个输入列表及执行配置会先校验再开始工作。每条结果照常持久化；意外异常时停止取新任务，
+等待已开始的任务收尾后抛出异常。自定义模型/提供者在启用并发后须支持并发调用。
+
+对应课程 Lecture 7 的 strong-scaling 方法，固定 80 条关系测 1/2/4/8 个 worker 的耗时、
+吞吐量、p95、加速比和效率，详见[实验说明](benchmarks/STRONG_SCALING.md)。
+本地 dry-run 与带可控等待的离线任务分别报告；模拟加速不是在线 LLM 或实泵仿真加速。
+
 本项目独立于 DeepSeek Harness：**不需要安装 Harness、Cordis、Node.js，也不需要 DeepSeek 账户**。运行时、规划策略和事件记录均为本项目自行实现。借鉴的是工具分离、显式执行循环和持久化事件的设计，未复制上游代码。
 
 新增行为：
@@ -367,7 +405,8 @@ python3 -m literature_agent --config examples/config.local.json \
 .venv/bin/python -m literature_agent --config examples/config.local.json evaluate examples/evaluation.jsonl --dry-run
 ```
 
-批处理逐条执行，先校验整个输入列表；单条检索任务可以并发，但模型调用有每条命题的预算。示例评估是**软件示范**，不是项目研究结果。
+批处理先校验整个输入列表，默认串行，可用 `batch_workers` 并行调度独立项，每条仍有独立预算。
+`evaluate` 和 pilot 的评测顺序保持原样。示例评估是**软件示范**，不是项目研究结果。
 
 评估行格式：
 
@@ -393,6 +432,10 @@ python3 -m literature_agent --config examples/config.local.json \
 | POST | `/v1/search` | 检索候选文献 |
 | POST | `/v1/verify` | 验证一条命题 |
 | POST | `/v1/batch` | 验证命题列表 |
+| POST | `/v1/requirements` | main 请求契约与文献取证清单 |
+| POST | `/v1/prepare` | 单条关系取证与原生请求适配 |
+| POST | `/v1/prepare-batch` | 有界并行准备关系列表，按输入顺序返回 |
+| POST | `/v1/export-simulation` | 离线导出原生 simulator 请求 |
 | GET | `/v1/reports/{run_id}` | 读取保存的报告 |
 | GET | `/v1/evidence/{evidence_id}` | 读取证据卡 |
 | GET | `/v1/runs/{run_id}` | 读取执行状态与持久化事件 |
@@ -415,7 +458,9 @@ curl -sS http://127.0.0.1:8765/v1/verify \
 .venv/bin/python -m literature_agent --config examples/config.local.json mcp
 ```
 
-提供 `search_literature`、`verify_claim`、`get_evidence`、`get_verification_report`、`get_run_trace` 五个工具。MCP 客户端配置示例（替换为实际绝对路径）：
+提供 `search_literature`、`verify_claim`、`verify_claims`、`get_simulation_requirements`、
+`prepare_simulation`、`prepare_simulation_batch`、`export_simulation_input`、`get_evidence`、
+`get_verification_report`、`get_run_trace`。MCP 客户端配置示例（替换为实际绝对路径）：
 
 ```json
 {

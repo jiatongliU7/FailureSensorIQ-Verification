@@ -64,11 +64,16 @@ class RemoteSearch:
 class SearchEngine:
     def __init__(self, settings, store, docs, providers=None):
         self.settings, self.store = settings, store
+        self.call_gate = threading.BoundedSemaphore(settings.max_search_concurrency)
         self.providers = providers if providers is not None else [
             LocalSearch(docs, settings.local_cache_size) if name == 'local'
             else RemoteSearch(name, settings.search_timeout)
             for name in settings.sources
         ]
+
+    def _search(self, provider, query):
+        with self.call_gate:
+            return provider.search(query, self.settings.per_source_limit)
 
     def search(self, queries):
         def one(task):
@@ -78,11 +83,11 @@ class SearchEngine:
                 if type(provider) is LocalSearch:
                     docs, hit = provider.lookup(query, self.settings.per_source_limit)
                 elif provider.name == 'local':
-                    docs, hit = provider.search(query, self.settings.per_source_limit), False
+                    docs, hit = self._search(provider, query), False
                 else:
                     docs, hit = self.store.get_or_compute(
                         'search-v1', key, self.settings.search_ttl_seconds,
-                        lambda: provider.search(query, self.settings.per_source_limit))
+                        lambda: self._search(provider, query))
                 return docs, {'provider': provider.name, 'query': query, 'cached': hit, 'count': len(docs)}
             except Exception as exc:
                 event = {'provider': provider.name, 'query': query, 'error': type(exc).__name__}

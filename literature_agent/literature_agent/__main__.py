@@ -21,10 +21,14 @@ def main(argv=None):
         if name == 'verify':
             for field in ('asset', 'fault', 'sensor', 'conditions', 'question-id'): p.add_argument('--' + field, default='')
             p.add_argument('--dry-run', action='store_true')
-    for name in ('batch', 'evaluate'):
+    for name in ('batch', 'evaluate', 'prepare-batch'):
         p = subs.add_parser(name)
         p.add_argument('input', help='JSONL input file')
         p.add_argument('--dry-run', action='store_true')
+        if name != 'evaluate':
+            p.add_argument('--batch-workers', type=int, help='Independent run workers, 1–16; default from config')
+        if name == 'prepare-batch':
+            p.add_argument('--simulation-config', help='Shared explicit native execution selections')
     for name in ('requirements', 'prepare'):
         p = subs.add_parser(name)
         for field in ('asset', 'fault', 'sensor'):
@@ -58,6 +62,9 @@ def main(argv=None):
             print(body)
             return 0
         cfg = Settings.load(args.config)
+        if getattr(args, 'batch_workers', None) is not None:
+            cfg.batch_workers = args.batch_workers
+            cfg.validate()
         if args.command == 'requirements':
             from .requirements import RequirementRegistry
             result = RequirementRegistry(cfg.requirements_path).plan({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')}, simulation_config=simulation_config)
@@ -75,9 +82,11 @@ def main(argv=None):
             elif args.command == 'search': result = agent.search(args.text)
             elif args.command == 'prepare': result = agent.prepare_simulation({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')}, dry_run=args.dry_run, simulation_config=simulation_config)
             elif args.command == 'trace': result = agent.store.events(args.run_id)
-            elif args.command in ('batch', 'evaluate'):
+            elif args.command in ('batch', 'evaluate', 'prepare-batch'):
                 cases = [json.loads(line) for line in Path(args.input).read_text().splitlines() if line.strip()]
                 if args.command == 'batch': result = agent.batch(cases, dry_run=args.dry_run)
+                elif args.command == 'prepare-batch':
+                    result = agent.prepare_batch(cases, dry_run=args.dry_run, simulation_config=simulation_config)
                 else:
                     from .evaluation import evaluate
                     result = evaluate(agent, cases, dry_run=args.dry_run)

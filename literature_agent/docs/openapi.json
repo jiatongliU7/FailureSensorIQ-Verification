@@ -3,7 +3,7 @@
   "info": {
     "title": "FailureSensorIQ Literature Agent",
     "version": "0.3.0",
-    "description": "Synchronous research API. Bearer token required if configured. A successful HTTP response is not a conclusive scientific verdict."
+    "description": "Synchronous research API. Bearer token required if configured. A successful HTTP response is not a conclusive scientific verdict. Independent-run parallelism is opt-in via server-owned batch_workers; actual model and search concurrency also have agent-wide limits."
   },
   "servers": [
     {
@@ -989,7 +989,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Verify independent claims in input order with server-owned batch_workers (default 1)"
       }
     },
     "/v1/reports/{run_id}": {
@@ -1750,6 +1751,227 @@
             }
           }
         }
+      }
+    },
+    "/v1/prepare-batch": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "relations"
+                ],
+                "properties": {
+                  "dry_run": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "simulation_config": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/SimulationConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "relations": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "asset",
+                        "fault",
+                        "sensor"
+                      ],
+                      "properties": {
+                        "asset": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "fault": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "sensor": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "conditions": {
+                          "type": "string",
+                          "maxLength": 4000
+                        },
+                        "question_id": {
+                          "type": "string",
+                          "maxLength": 4000
+                        }
+                      }
+                    }
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "relations": {
+                          "minItems": 2
+                        }
+                      },
+                      "required": [
+                        "relations"
+                      ]
+                    },
+                    "then": {
+                      "properties": {
+                        "simulation_config": {
+                          "not": {
+                            "type": "object",
+                            "required": [
+                              "run_id"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation result; inspect report status for execution failures",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "reports"
+                  ],
+                  "properties": {
+                    "reports": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "schema_version",
+                          "simulation_handoff"
+                        ],
+                        "properties": {
+                          "schema_version": {
+                            "const": "simulation-preparation-v2"
+                          },
+                          "simulation_handoff": {
+                            "$ref": "#/components/schemas/SimulationHandoff"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Request rejected or server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Independent relation preparation in input order; server-owned bounded workers; no solver",
+        "description": "All relations and shared execution selections are checked before work. Concurrency limits are server-owned. Every report keeps independent trace/budgets. A shared run_id is refused for multiple requests."
       }
     }
   }

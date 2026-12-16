@@ -1,5 +1,9 @@
 # Literature Agent HPML benchmarks
 
+The additional [fixed 80-relation strong-scaling experiment](STRONG_SCALING.md)
+measures workers 1/2/4/8 on top of these optimizations. Its local dry-run and
+synthetic I/O measurements have separate scopes from the results below.
+
 Base commit `a3a560d1794f6992e47098aa85604435a1b28d5f` on `codex/lit-agent-input-requirements`. Measurements use Python 3.12.14 on Windows, three trials per version, fresh temporary SQLite database and agent per task and trial. Each trial runs a first pass and repeats the same inputs on the same agent. Results below are medians across trials. No external service, model inference or MATLAB solver ran in the pipeline benchmark.
 
 | Task | Pass | Baseline → optimized (s) | Speedup | p95 request (ms) | Requests/s | Optimized search hits |

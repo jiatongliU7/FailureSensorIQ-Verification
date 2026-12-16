@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import json
 import time
+from threading import BoundedSemaphore
 from uuid import uuid4
 from .config import Settings
 from .core import SCHEMA, digest, make_messages, retrieve, validate_decision, write_report
@@ -14,6 +15,7 @@ from .storage import Store
 from .transport import fetch_public_pdf
 from .requirements import RequirementRegistry
 from .simulator import adapt_simulation
+from .concurrency import ordered_batch
 
 
 def normalize_claim(value):
@@ -46,11 +48,15 @@ class LiteratureAgent:
         docs = [d for path in self.settings.corpus_paths for d in read_corpus(path)]
         self.search_engine = SearchEngine(self.settings, self.store, docs, providers)
         if model is None and self.settings.model_backend != 'none': model = HTTPModel(self.settings)
-        self.model = CachedModel(model, self.store, self.settings.model_cache) if model else None
+        self.model = CachedModel(model, self.store, self.settings.model_cache,
+                                 call_gate=BoundedSemaphore(self.settings.max_model_concurrency)) if model else None
         self.tools = ToolRegistry()
         self.tools.register('search_literature', self.search_engine.search)
         self.tools.register('plan_followup', followup_queries)
-        self.tools.register('fetch_fulltext', fetch_public_pdf)
+        def limited_pdf(*args, **kwargs):
+            with self.search_engine.call_gate:
+                return fetch_public_pdf(*args, **kwargs)
+        self.tools.register('fetch_fulltext', limited_pdf)
         if self.model:
             self.tools.register('judge_evidence', self.model.generate)
             self.tools.register('extract_parameters', self.model.generate)
@@ -327,9 +333,26 @@ class LiteratureAgent:
         return report
 
     def batch(self, claims, *, dry_run=False):
+        if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
         if not isinstance(claims, list) or not 1 <= len(claims) <= self.settings.max_batch:
             raise ValueError('claims must be a nonempty list within max_batch')
         # Validate the entire batch before starting any potentially billable model calls.
         normalized = [normalize_claim(c) for c in claims]
-        with self.store.session():
-            return [self.verify(c, dry_run=dry_run) for c in normalized]
+        return ordered_batch(normalized, lambda c: self.verify(c, dry_run=dry_run),
+                             self.settings.batch_workers, self.store)
+
+    def prepare_batch(self, relations, *, dry_run=False, simulation_config=None):
+        """Prepare independent relations in input order, with server-owned limits."""
+        from .requirements import normalize_relation
+        from .simulator import check_selection
+        if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
+        if not isinstance(relations, list) or not 1 <= len(relations) <= self.settings.max_batch:
+            raise ValueError('relations must be a nonempty list within max_batch')
+        # Validate every relation and shared execution selection before any work.
+        normalized = [normalize_relation(r) for r in relations]
+        jobs = [(r, check_selection(r, simulation_config)) for r in normalized]
+        if len(jobs) > 1 and any('run_id' in config for _, config in jobs):
+            raise ValueError('A shared run_id cannot be used for multiple simulator requests')
+        return ordered_batch(jobs, lambda job: self.prepare_simulation(
+            job[0], dry_run=dry_run, simulation_config=job[1]),
+            self.settings.batch_workers, self.store)

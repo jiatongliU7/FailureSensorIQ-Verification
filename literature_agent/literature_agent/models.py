@@ -1,5 +1,6 @@
 """Replaceable model interface. Authentication is supplied via environment variables."""
 from dataclasses import dataclass, field
+from contextlib import nullcontext
 import os
 from typing import Protocol
 from .core import SCHEMA, digest
@@ -80,17 +81,23 @@ class HTTPModel:
 
 
 class CachedModel:
-    def __init__(self, client, store, enabled=True):
+    def __init__(self, client, store, enabled=True, *, call_gate=None):
         self.client, self.store, self.enabled = client, store, enabled
         self.model, self.identity = client.model, client.identity
+        self.call_gate = call_gate
+
+    def _generate(self, messages, schema):
+        # The cache owner takes a slot; coalesced waiters do not consume slots.
+        with self.call_gate if self.call_gate is not None else nullcontext():
+            return self.client.generate(messages, schema)
 
     def generate(self, messages, schema):
         key = {"identity": self.identity, "messages": messages, "schema": schema}
         if not self.enabled:
-            return self.client.generate(messages, schema)
+            return self._generate(messages, schema)
 
         def generate():
-            result = self.client.generate(messages, schema)
+            result = self._generate(messages, schema)
             return {"text": result.text, "usage": result.usage}
 
         saved, hit = self.store.get_or_compute("model-v2", key, 604800, generate)

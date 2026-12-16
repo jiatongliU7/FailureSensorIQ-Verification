@@ -14,6 +14,11 @@ def create_mcp(agent):
         return agent.verify(dict(claim=claim, asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id), dry_run=dry_run)
 
     @mcp.tool()
+    def verify_claims(claims: list[dict | str], dry_run: bool = False) -> dict:
+        """Verify independent claims in input order using server-owned batch and call limits."""
+        return {'reports': agent.batch(claims, dry_run=dry_run)}
+
+    @mcp.tool()
     def get_simulation_requirements(asset: str, fault: str, sensor: str, conditions: str = '', question_id: str = '', simulation_config: dict | None = None) -> dict:
         """List main case request fields, missing selections and a separate literature evidence checklist."""
         return agent.requirements(dict(asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id), simulation_config=simulation_config)
@@ -22,6 +27,11 @@ def create_mcp(agent):
     def prepare_simulation(asset: str, fault: str, sensor: str, conditions: str = '', question_id: str = '', dry_run: bool = False, simulation_config: dict | None = None) -> dict:
         """Retrieve physical evidence; adapt explicit execution selections to native main case JSON, no verdict."""
         return agent.prepare_simulation(dict(asset=asset, fault=fault, sensor=sensor, conditions=conditions, question_id=question_id), dry_run=dry_run, simulation_config=simulation_config)
+
+    @mcp.tool()
+    def prepare_simulation_batch(relations: list[dict], dry_run: bool = False, simulation_config: dict | None = None) -> dict:
+        """Prepare independent raw relations in input order; execution selection is shared; no solver runs."""
+        return {'reports': agent.prepare_batch(relations, dry_run=dry_run, simulation_config=simulation_config)}
 
     @mcp.tool()
     def export_simulation_input(report: dict, simulation_config: dict | None = None) -> dict:
