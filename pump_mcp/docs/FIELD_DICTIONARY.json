@@ -1,0 +1,931 @@
+{
+  "export_version": "MCP-V1.10-DATA-v0.3",
+  "table": "sensor_responses.parquet",
+  "layout": "One case per row; ten named sensor structs; measurements is a list of typed features.",
+  "top_level": {
+    "case_id": "Immutable archived case identifier, unique across experiments.",
+    "healthy_id": "Exact paired reference case, matching operating point, ambient temperature and experiment.",
+    "batch": "Original v1.10 batch or descriptive V1.11-SEV-L1L2",
+    "index": "One-based index within batch.",
+    "scenario_id": "NOM parameter scenario only.",
+    "fault_type": "Exact fault enum in tools.json; healthy is not a fault.",
+    "severity": "Integer registered level, healthy=0. Not a universal severity scale across fault families.",
+    "ambient_C": "Ambient temperature in degC; inlet liquid remains at its separately registered 25 degC.",
+    "status": "Final campaign COMPLETE or CANCELLED; COMPLETE does not imply every sensor is implemented.",
+    "run_status": "Original execution result; distinct from sensor numerical readiness and verdict.",
+    "wall_s": "Elapsed selected archived attempt in seconds, excluding queue; not total campaign or all retries.",
+    "numerical_policy": "Registered numerical refinement policy for this case.",
+    "reason": "Original final case completion or cancellation explanation.",
+    "export_version": "Version of this data adapter/export; does not replace the model protocol.",
+    "model_version": "Frozen v1.10 model/campaign registration identifier.",
+    "operations_version": "Separate reader/resume operations registration.",
+    "closeout_version": "Separate final aggregation/closeout registration.",
+    "source_code_sha256": "Archived v1.10 source fingerprint, not an individual file hash.",
+    "op": "OP01..OP09; see INTERFACE.md for synchronous setting, resistance and static head. Actual speeds are output values.",
+    "experiment": "steady powered window or independent coast-down test; required to disambiguate lookup.",
+    "variant": "Only primary in this final table.",
+    "raw_features_available": "Original v1.10 response available locally; false can coexist with preserved final paired metrics.",
+    "raw_source": "Local provenance location of archived response; null if missing.",
+    "archived_attempt": "Historical cloud archive path for final selected attempt; not an instruction to connect.",
+    "paired_source": "JSON pointer into final summary.json; retained independently of raw-feature availability.",
+    "real_pump_validated": "Always false; numerical qualification is not experimental pump validation."
+  },
+  "sensor_fields": {
+    "claim_id": "Frozen PA001..PA080 relation; null for baseline.",
+    "coverage": "直接输出=direct; 可推导=derived; 机制代理=mechanism proxy; 未实现=unimplemented/not-ready path. Original status retained.",
+    "coverage_original": "Original frozen coverage label, verbatim.",
+    "coverage_scope": "fault_to_sensor_path or baseline_output; path absence is not a zero response.",
+    "path_status": "Original 接通, 未实现 or NOT_READY.",
+    "verdict": "Per-condition DETECTABLE/NOT_DETECTABLE/INCONCLUSIVE; BASELINE, CANCELLED, NOT_APPLICABLE and NO_MODELED_PATH are explicit statuses.",
+    "r": "Dimensionless |fault-healthy| / primary instrument threshold. PA010 uses minimum of three qualified BPFO harmonic ratios.",
+    "numerical_r_bounds": "Two propagated numerical-error bounds, dimensionless; NOT a statistical confidence interval.",
+    "numerical_r_error": "max(abs(r-lower),abs(upper-r)), dimensionless.",
+    "numerical_state": "Qualification state; simulation completion is distinct from feature/ratio readiness.",
+    "eligible": "All required components meet their unchanged numerical and readiness rules.",
+    "reason": "Verdict/status explanation; includes absence/cancellation reasons.",
+    "definition_dependent": "Length definitions are separated from general label-agreement statistics.",
+    "measurements": "feature; optional fluid temperature auxiliary; BPFO harmonic2/harmonic3; healthy baseline lists all available channels.",
+    "relation_assessment": "Old and revised L3/25C relation-level evidence, with policy IDs, exact scope, applicable OPs and post-hoc disclosure. Independent of single-case verdict. Null for healthy baselines.",
+    "relation_assessment_missing_reason": "BASELINE_NO_FAULT_RELATION for healthy rows; null otherwise."
+  },
+  "measurement_fields": {
+    "component": "feature, fluid, harmonic2, harmonic3, or baseline.",
+    "feature_key": "Exact frozen output leaf key.",
+    "unit": "Unit applies to value, healthy_value, deltas, thresholds and feature/delta errors.",
+    "value": "Absolute modeled feature; null with value_missing_reason when unavailable.",
+    "healthy_value": "Same feature from exact healthy_id; null on healthy rows.",
+    "signed_delta": "value minus healthy_value, only if both absolute values are locally available.",
+    "absolute_delta": "Frozen abs(fault-healthy), or descriptive t5 difference explicitly labeled.",
+    "delta_kind": "frozen_absolute_effect or descriptive_t5_only (not instrument qualified).",
+    "threshold_main": "Frozen primary instrument threshold, in feature units; never a statistical variability threshold.",
+    "threshold_profile": "Frozen conversion profile: TIME/WATER/DISP/POWER/P/N/TEMP_BEARING/TEMP_FLUID/ACC_RMS/ACC_ORD/ACC_ENV.",
+    "r": "Component absolute_delta/threshold_main; no healthy ratio or sign inferred.",
+    "numerical_r_bounds": "Component propagated numerical interval, dimensionless.",
+    "numerical_r_error": "Component maximum absolute distance to numerical bounds, dimensionless.",
+    "feature_numerical_error": "Archived per-feature numerical error in feature units; measured zero is retained.",
+    "healthy_numerical_error": "Archived exact healthy feature error, same units.",
+    "delta_numerical_error": "Sum of fault and healthy error bounds, same units.",
+    "numerical_budget": "Frozen allowance for delta error, same units (0.1 times threshold lower bound).",
+    "threshold_numerical_bounds": "Threshold input uncertainty propagated into lower/upper bounds, same units.",
+    "formal_feature_ready": "Per-feature readiness from raw response; null when raw response absent, false for descriptive t5.",
+    "component_eligible": "Frozen paired component qualified; false for descriptive-only or unsupported outputs.",
+    "component_numerical_state": "Archived component state; NOT_READY, PASS, etc.",
+    "component_reason": "Frozen component reason or explicit unavailability reason.",
+    "value_missing_reason": "Null only when value exists; UNIMPLEMENTED/NO_MODELED_PATH/NOT_READY/LOCAL_ARCHIVE_MISSING/NOT_APPLICABLE/CANCELLED.",
+    "healthy_missing_reason": "Why healthy absolute value is null; not applicable on baseline rows.",
+    "error_missing_reason": "Why per-feature numerical error is null; paired delta error may still exist.",
+    "value_source": "Source file plus JSON pointer for absolute value, or null.",
+    "healthy_source": "Source of the exact healthy feature, or null.",
+    "measurement_point": "Frozen sensor location and direction context.",
+    "value_kind": "Original modeled value kind; derived is not independently measured."
+  },
+  "feature_definitions": {
+    "coast_down_time": [
+      {
+        "feature_key": "t5_s",
+        "unit": "s",
+        "measurement_point": "same shaft",
+        "value_kind": "event"
+      }
+    ],
+    "fluid_leakage": [
+      {
+        "feature_key": "mean_mL_min",
+        "unit": "mL/min",
+        "measurement_point": "process face-seal external collection",
+        "value_kind": "derived"
+      }
+    ],
+    "length_measurement": [
+      {
+        "feature_key": "relative_y_ac_rms",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "relative_y_1x_peak",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "relative_x_mean",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "relative_x_ac_rms",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "rotor_axial_mean",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "static_relative_y",
+        "unit": "um",
+        "measurement_point": "shaft relative to housing at pump-side 6308",
+        "value_kind": "derived"
+      }
+    ],
+    "oil_debris": [
+      {
+        "feature_key": "ferromagnetic_concentration_mg_L",
+        "unit": "mg/L",
+        "measurement_point": "representative bath sample",
+        "value_kind": "derived"
+      }
+    ],
+    "oil_leakage": [
+      {
+        "feature_key": "mean_mL_min",
+        "unit": "mL/min",
+        "measurement_point": "two bearing-box oil-seal collection ports",
+        "value_kind": "derived"
+      }
+    ],
+    "power": [
+      {
+        "feature_key": "shaft_mean_W",
+        "unit": "W",
+        "measurement_point": "pump-side shaft cross-section including pump inertia",
+        "value_kind": "derived"
+      }
+    ],
+    "pressure": [
+      {
+        "feature_key": "flange_difference_mean_Pa",
+        "unit": "Pa",
+        "measurement_point": "EBARA suction/discharge flange static taps",
+        "value_kind": "derived"
+      }
+    ],
+    "speed": [
+      {
+        "feature_key": "mean_rpm",
+        "unit": "rpm",
+        "measurement_point": "actual shaft",
+        "value_kind": "state"
+      }
+    ],
+    "temperature": [
+      {
+        "feature_key": "bearing_mean_C",
+        "unit": "degC",
+        "measurement_point": "aggregate bearing thermal node",
+        "value_kind": "state"
+      },
+      {
+        "feature_key": "fluid_mean_C",
+        "unit": "degC",
+        "measurement_point": "mixed pump-fluid node; candidate outlet sensor",
+        "value_kind": "state"
+      }
+    ],
+    "vibration": [
+      {
+        "feature_key": "housing_x_ac_rms",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_ac_rms",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_x_1x_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_1x_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_x_2x_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_2x_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_x_bpfo1_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_bpfo1_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_x_bpfo2_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_bpfo2_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_x_bpfo3_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_y_bpfo3_env_peak",
+        "unit": "m/s2",
+        "measurement_point": "pump-side bearing housing",
+        "value_kind": "derived"
+      },
+      {
+        "feature_key": "housing_z",
+        "unit": "m/s2",
+        "measurement_point": "pump-side housing Z",
+        "value_kind": "state"
+      }
+    ]
+  },
+  "relation_features": {
+    "PA001": {
+      "fault": "bearing_damage",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "Dynamic-load contribution not modeled by approved QS reaction balance"
+    },
+    "PA002": {
+      "fault": "bearing_damage",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA003": {
+      "fault": "bearing_damage",
+      "sensor": "length_measurement",
+      "feature_key": "relative_y_ac_rms",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA004": {
+      "fault": "bearing_damage",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "未实现/结构不适用；留步骤4或无工艺→油路机制"
+    },
+    "PA005": {
+      "fault": "bearing_damage",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "未实现/结构不适用；留步骤4或无工艺→油路机制"
+    },
+    "PA006": {
+      "fault": "bearing_damage",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA007": {
+      "fault": "bearing_damage",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA008": {
+      "fault": "bearing_damage",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA009": {
+      "fault": "bearing_damage",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA010": {
+      "fault": "bearing_damage",
+      "sensor": "vibration",
+      "feature_key": "housing_y_bpfo1_env_peak",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA011": {
+      "fault": "bearing_wear",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No clearance-to-friction law under prescribed QS forces; contact redistribution not modeled"
+    },
+    "PA012": {
+      "fault": "bearing_wear",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA013": {
+      "fault": "bearing_wear",
+      "sensor": "length_measurement",
+      "feature_key": "static_relative_y",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA014": {
+      "fault": "bearing_wear",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "未实现；磨屑产生/输运/浓度转换留步骤4"
+    },
+    "PA015": {
+      "fault": "bearing_wear",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA016": {
+      "fault": "bearing_wear",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA017": {
+      "fault": "bearing_wear",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA018": {
+      "fault": "bearing_wear",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA019": {
+      "fault": "bearing_wear",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA020": {
+      "fault": "bearing_wear",
+      "sensor": "vibration",
+      "feature_key": "housing_y_ac_rms",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA021": {
+      "fault": "damaged_impeller",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "QS trimming, mass and polar inertia; dynamic unbalance absent. Await independent TIME PB44/OA16 and full threshold/numerical gates."
+    },
+    "PA022": {
+      "fault": "damaged_impeller",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA023": {
+      "fault": "damaged_impeller",
+      "sensor": "length_measurement",
+      "feature_key": "relative_y_1x_peak",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA024": {
+      "fault": "damaged_impeller",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "未实现/结构不适用；留步骤4或无工艺→油路机制"
+    },
+    "PA025": {
+      "fault": "damaged_impeller",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA026": {
+      "fault": "damaged_impeller",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA027": {
+      "fault": "damaged_impeller",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA028": {
+      "fault": "damaged_impeller",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA029": {
+      "fault": "damaged_impeller",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA030": {
+      "fault": "damaged_impeller",
+      "sensor": "vibration",
+      "feature_key": "housing_y_ac_rms",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA031": {
+      "fault": "damaged_seals",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "机制代理",
+      "path_status": "接通",
+      "reason": "Film-friction mechanism proxy; transient external leakage port not implemented. Always INCONCLUSIVE."
+    },
+    "PA032": {
+      "fault": "damaged_seals",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA033": {
+      "fault": "damaged_seals",
+      "sensor": "length_measurement",
+      "feature_key": "rotor_axial_mean",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA034": {
+      "fault": "damaged_seals",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA035": {
+      "fault": "damaged_seals",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA036": {
+      "fault": "damaged_seals",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA037": {
+      "fault": "damaged_seals",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA038": {
+      "fault": "damaged_seals",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA039": {
+      "fault": "damaged_seals",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA040": {
+      "fault": "damaged_seals",
+      "sensor": "vibration",
+      "feature_key": "housing_y_ac_rms",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "主端面振动未实现；口环动态NOT_READY"
+    },
+    "PA041": {
+      "fault": "eccentric_impeller",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "Dynamic-load contribution not modeled by approved QS reaction balance"
+    },
+    "PA042": {
+      "fault": "eccentric_impeller",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA043": {
+      "fault": "eccentric_impeller",
+      "sensor": "length_measurement",
+      "feature_key": "relative_y_1x_peak",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA044": {
+      "fault": "eccentric_impeller",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA045": {
+      "fault": "eccentric_impeller",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA046": {
+      "fault": "eccentric_impeller",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA047": {
+      "fault": "eccentric_impeller",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "未实现",
+      "path_status": "NOT_READY",
+      "reason": "NOT_READY；按已批准范围保留压力桥接缺口"
+    },
+    "PA048": {
+      "fault": "eccentric_impeller",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA049": {
+      "fault": "eccentric_impeller",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA050": {
+      "fault": "eccentric_impeller",
+      "sensor": "vibration",
+      "feature_key": "housing_y_1x_peak",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA051": {
+      "fault": "misalignment",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "Dynamic-load contribution not modeled by approved QS reaction balance"
+    },
+    "PA052": {
+      "fault": "misalignment",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA053": {
+      "fault": "misalignment",
+      "sensor": "length_measurement",
+      "feature_key": "relative_x_mean",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA054": {
+      "fault": "misalignment",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA055": {
+      "fault": "misalignment",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA056": {
+      "fault": "misalignment",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA057": {
+      "fault": "misalignment",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA058": {
+      "fault": "misalignment",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA059": {
+      "fault": "misalignment",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA060": {
+      "fault": "misalignment",
+      "sensor": "vibration",
+      "feature_key": "housing_y_2x_peak",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA061": {
+      "fault": "mounting_fault",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "Dynamic-load contribution not modeled by approved QS reaction balance"
+    },
+    "PA062": {
+      "fault": "mounting_fault",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA063": {
+      "fault": "mounting_fault",
+      "sensor": "length_measurement",
+      "feature_key": "relative_x_ac_rms",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA064": {
+      "fault": "mounting_fault",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA065": {
+      "fault": "mounting_fault",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA066": {
+      "fault": "mounting_fault",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA067": {
+      "fault": "mounting_fault",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA068": {
+      "fault": "mounting_fault",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA069": {
+      "fault": "mounting_fault",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA070": {
+      "fault": "mounting_fault",
+      "sensor": "vibration",
+      "feature_key": "housing_x_ac_rms",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    },
+    "PA071": {
+      "fault": "unbalance",
+      "sensor": "coast_down_time",
+      "feature_key": "t5_s",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "Dynamic-load contribution not modeled by approved QS reaction balance"
+    },
+    "PA072": {
+      "fault": "unbalance",
+      "sensor": "fluid_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA073": {
+      "fault": "unbalance",
+      "sensor": "length_measurement",
+      "feature_key": "relative_y_1x_peak",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA074": {
+      "fault": "unbalance",
+      "sensor": "oil_debris",
+      "feature_key": "ferromagnetic_concentration_mg_L",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA075": {
+      "fault": "unbalance",
+      "sensor": "oil_leakage",
+      "feature_key": "mean_mL_min",
+      "coverage": "未实现",
+      "path_status": "未实现",
+      "reason": "No mechanism or not implemented in Step3"
+    },
+    "PA076": {
+      "fault": "unbalance",
+      "sensor": "power",
+      "feature_key": "shaft_mean_W",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA077": {
+      "fault": "unbalance",
+      "sensor": "pressure",
+      "feature_key": "flange_difference_mean_Pa",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA078": {
+      "fault": "unbalance",
+      "sensor": "speed",
+      "feature_key": "mean_rpm",
+      "coverage": "可推导",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA079": {
+      "fault": "unbalance",
+      "sensor": "temperature",
+      "feature_key": "bearing_mean_C",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅固定实现检查；已知例外不升级证据，正式观测未评估"
+    },
+    "PA080": {
+      "fault": "unbalance",
+      "sensor": "vibration",
+      "feature_key": "housing_y_1x_peak",
+      "coverage": "直接输出",
+      "path_status": "接通",
+      "reason": "仅实现夹具通过（已知例外单列）；正式观测链与科学判定未执行"
+    }
+  },
+  "relation_assessment_fields": {
+    "old": "Original frozen majority physical result and original dataset-label concordance, verbatim.",
+    "revised": "Any-witness support / all-valid nonresponse counterevidence, after unchanged path and temperature gates.",
+    "case_in_scope": "True only for exact model, NOM primary, L3, 25C, matching experiment and registered OP. False means reference only.",
+    "supported_conditions": "OPs reliably detectable AND not blocked by relation gates. Never all nine by implication.",
+    "agreement": "Agreement with related/unrelated dataset label; not the same as support for a positive response relation.",
+    "is_post_hoc": "Always true. Rule revised after inspecting results; not independent validation.",
+    "environment": "Original all-nominal-valid OP x {15,35} C assessment; PA009 remains incomplete."
+  },
+  "archive_recovery_note": "All 225 completed steady cases now have archived raw feature responses. The 18 cancelled cases and unimplemented outputs remain null; 12 coast cases retain descriptive t5 only.",
+  "additional_export_version": "MCP-SEV-v0.4",
+  "response_routing": {
+    "source": "lookup or interpolation in this release, null on refusal. surrogate is reserved for a neural winner.",
+    "applicability": "ARCHIVED, IN_DOMAIN_ESTIMATE, HEALTHY_IDENTITY_ONLY or NOT_APPLICABLE",
+    "estimate": "Estimated signed feature changes only. No simulation verdicts or threshold estimates.",
+    "estimation_method": "interpolation, healthy_zero_anchor or null"
+  }
+}

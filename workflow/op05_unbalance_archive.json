@@ -1,0 +1,26 @@
+{
+  "claim_id": "pump-op05-unbalance-l1-y-1x-archive",
+  "literature_input": {
+    "claim": "At OP05, L1 rotor unbalance increases the pump-side bearing housing Y-axis 1x acceleration peak relative to the matched healthy centrifugal pump.",
+    "asset": "centrifugal pump",
+    "fault": "rotor unbalance",
+    "sensor": "pump-side bearing housing Y-axis 1x acceleration peak",
+    "conditions": "OP05, L1, 25 C, NOM, primary variant",
+    "question_id": "pump-op05-unbalance-l1-y-1x-archive"
+  },
+  "applicable_evidence_ids": [],
+  "simulation": {
+    "fault_type": "unbalance",
+    "severity": 1,
+    "op": 5,
+    "ambient_C": 25,
+    "scenario_id": "NOM",
+    "variant": "primary",
+    "feature": "vibration.housing_y_1x_peak",
+    "measurement_point": "pump-side bearing housing",
+    "unit": "m/s2",
+    "direction": "increase",
+    "threshold": null,
+    "threshold_policy": "archive"
+  }
+}

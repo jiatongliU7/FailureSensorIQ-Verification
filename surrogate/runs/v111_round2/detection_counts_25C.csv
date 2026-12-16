@@ -1,0 +1,81 @@
+claim_id,fault,sensor,ambient_C,L1_detectable,L1_eligible,L1_borderline,L1_ops,L1_reason,L2_detectable,L2_eligible,L2_borderline,L2_ops,L2_reason,L3_detectable,L3_eligible,L3_borderline,L3_ops,L3_reason
+PA001,bearing_damage,coast_down_time,25,,0,,,outer_only_L3,,0,,,outer_only_L3,,0,,,separate_coast_experiment
+PA002,bearing_damage,fluid_leakage,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA003,bearing_damage,length_measurement,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA004,bearing_damage,oil_debris,25,,0,,,outer_only_L3,,0,,,outer_only_L3,,0,,,unavailable_or_unmodeled
+PA005,bearing_damage,oil_leakage,25,,0,,,outer_only_L3,,0,,,outer_only_L3,,0,,,unavailable_or_unmodeled
+PA006,bearing_damage,power,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA007,bearing_damage,pressure,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA008,bearing_damage,speed,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA009,bearing_damage,temperature,25,,0,,,outer_only_L3,,0,,,outer_only_L3,0,9,0,,
+PA010,bearing_damage,vibration,25,,0,,,outer_only_L3,,0,,,outer_only_L3,9,9,0,OP01 OP02 OP03 OP04 OP05 OP06 OP07 OP08 OP09,
+PA011,bearing_wear,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA012,bearing_wear,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA013,bearing_wear,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA014,bearing_wear,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA015,bearing_wear,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA016,bearing_wear,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA017,bearing_wear,pressure,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA018,bearing_wear,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA019,bearing_wear,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA020,bearing_wear,vibration,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA021,damaged_impeller,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA022,damaged_impeller,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA023,damaged_impeller,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA024,damaged_impeller,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA025,damaged_impeller,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA026,damaged_impeller,power,25,0,9,0,,,0,9,0,,,6,9,0,OP04 OP05 OP06 OP07 OP08 OP09,
+PA027,damaged_impeller,pressure,25,0,9,0,,,0,9,0,,,3,9,0,OP06 OP08 OP09,
+PA028,damaged_impeller,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA029,damaged_impeller,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA030,damaged_impeller,vibration,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA031,damaged_seals,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA032,damaged_seals,fluid_leakage,25,9,9,0,OP01 OP02 OP03 OP04 OP05 OP06 OP07 OP08 OP09,,9,9,0,OP01 OP02 OP03 OP04 OP05 OP06 OP07 OP08 OP09,,9,9,0,OP01 OP02 OP03 OP04 OP05 OP06 OP07 OP08 OP09,
+PA033,damaged_seals,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA034,damaged_seals,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA035,damaged_seals,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA036,damaged_seals,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA037,damaged_seals,pressure,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA038,damaged_seals,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA039,damaged_seals,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA040,damaged_seals,vibration,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA041,eccentric_impeller,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA042,eccentric_impeller,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA043,eccentric_impeller,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA044,eccentric_impeller,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA045,eccentric_impeller,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA046,eccentric_impeller,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA047,eccentric_impeller,pressure,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA048,eccentric_impeller,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA049,eccentric_impeller,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA050,eccentric_impeller,vibration,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA051,misalignment,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA052,misalignment,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA053,misalignment,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA054,misalignment,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA055,misalignment,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA056,misalignment,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA057,misalignment,pressure,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA058,misalignment,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA059,misalignment,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA060,misalignment,vibration,25,0,9,0,,,0,9,0,,,6,9,0,OP04 OP05 OP06 OP07 OP08 OP09,
+PA061,mounting_fault,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA062,mounting_fault,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA063,mounting_fault,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA064,mounting_fault,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA065,mounting_fault,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA066,mounting_fault,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA067,mounting_fault,pressure,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA068,mounting_fault,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA069,mounting_fault,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA070,mounting_fault,vibration,25,0,9,0,,,0,9,0,,,3,9,0,OP07 OP08 OP09,
+PA071,unbalance,coast_down_time,25,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment,,0,,,separate_coast_experiment
+PA072,unbalance,fluid_leakage,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA073,unbalance,length_measurement,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA074,unbalance,oil_debris,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA075,unbalance,oil_leakage,25,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled,,0,,,unavailable_or_unmodeled
+PA076,unbalance,power,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA077,unbalance,pressure,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA078,unbalance,speed,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA079,unbalance,temperature,25,0,9,0,,,0,9,0,,,0,9,0,,
+PA080,unbalance,vibration,25,0,9,0,,,3,9,0,OP07 OP08 OP09,,9,9,0,OP01 OP02 OP03 OP04 OP05 OP06 OP07 OP08 OP09,

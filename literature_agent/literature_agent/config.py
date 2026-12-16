@@ -18,6 +18,7 @@ class Settings:
     model_key_env: str = "LIT_MODEL_API_KEY"
     response_format: str = "json_schema"
     model_extra: dict = field(default_factory=dict)
+    ollama_think: bool | None = None
     input_usd_per_million: float | None = None
     output_usd_per_million: float | None = None
     timeout: float = 60
@@ -75,6 +76,8 @@ class Settings:
             raise ValueError('requirements_path must be a nonempty path or null')
         if self.model_backend not in {"none", "ollama", "openai_compatible"}:
             raise ValueError("model_backend must be none, ollama, or openai_compatible")
+        if self.ollama_think is not None and (type(self.ollama_think) is not bool or self.model_backend != 'ollama'):
+            raise ValueError('ollama_think must be boolean and requires the Ollama backend')
         if self.response_format not in {"json_schema", "json_object", "none"}:
             raise ValueError("Invalid response_format")
         if not isinstance(self.sources, list) or not self.sources or any(s not in {"local", "arxiv", "openalex", "semantic_scholar"} for s in self.sources):

@@ -1,0 +1,4 @@
+-r ../pump_mcp/requirements.txt
+# Native MATLAB case feature postprocessing and optional PDF literature ingestion.
+scipy==1.16.3
+pypdf==6.21.4
