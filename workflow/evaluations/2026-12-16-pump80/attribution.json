@@ -1,0 +1,160 @@
+{
+  "simulation_verdict": {
+    "counts": {
+      "INCONCLUSIVE": 27,
+      "REFUTED": 46,
+      "SUPPORTED": 7
+    },
+    "correct_against_reference": 35,
+    "strict_label_agreement": 0.4375,
+    "conclusive_coverage": 0.6625,
+    "conclusive_label_agreement": 0.660377358490566
+  },
+  "literature_verdict": {
+    "counts": {
+      "INCONCLUSIVE": 63,
+      "SUPPORTED": 13,
+      "ERROR": 4
+    },
+    "correct_against_reference": 11,
+    "strict_label_agreement": 0.1375,
+    "conclusive_coverage": 0.1625,
+    "conclusive_label_agreement": 0.8461538461538461
+  },
+  "final_verdict": {
+    "counts": {
+      "INCONCLUSIVE": 32,
+      "REFUTED": 35,
+      "SUPPORTED": 9,
+      "ERROR": 4
+    },
+    "correct_against_reference": 31,
+    "strict_label_agreement": 0.3875,
+    "conclusive_coverage": 0.55,
+    "conclusive_label_agreement": 0.7045454545454546
+  },
+  "conclusive_final_mismatches": [
+    {
+      "question_id": "PA003",
+      "fault": "bearing damage",
+      "sensor": "length measurement",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA008",
+      "fault": "bearing damage",
+      "sensor": "speed",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA013",
+      "fault": "bearing wear",
+      "sensor": "length measurement",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA019",
+      "fault": "bearing wear",
+      "sensor": "temperature",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA023",
+      "fault": "damaged impeller",
+      "sensor": "length measurement",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA028",
+      "fault": "damaged impeller",
+      "sensor": "speed",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA029",
+      "fault": "damaged impeller",
+      "sensor": "temperature",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA033",
+      "fault": "damaged seals",
+      "sensor": "length measurement",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA038",
+      "fault": "damaged seals",
+      "sensor": "speed",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA046",
+      "fault": "eccentric impeller",
+      "sensor": "power",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA048",
+      "fault": "eccentric impeller",
+      "sensor": "speed",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA049",
+      "fault": "eccentric impeller",
+      "sensor": "temperature",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    },
+    {
+      "question_id": "PA053",
+      "fault": "misalignment",
+      "sensor": "length measurement",
+      "simulation_verdict": "REFUTED",
+      "literature_verdict": "INCONCLUSIVE",
+      "basis": "simulation_only",
+      "reference_verdict": "SUPPORTED"
+    }
+  ],
+  "diagnosis": [
+    "All 13 conclusive final label mismatches are simulation-only REFUTED vs a related source label.",
+    "These archived simulations show below-instrument-threshold changes at tested L3 conditions, which does not universally refute the generic detectability relation. Direct mapping of conditional counterevidence to generic REFUTED is a scope mismatch.",
+    "Literature has low coverage under a one-query/two-abstract budget, four invalid citation outputs and observed semantic-scope errors."
+  ]
+}

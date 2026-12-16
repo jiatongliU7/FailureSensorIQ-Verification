@@ -1,0 +1,30 @@
+{
+  "data_dir": "OUTPUT_DIR/literature-store",
+  "sources": [
+    "openalex"
+  ],
+  "corpus_paths": [],
+  "model_backend": "ollama",
+  "model": "qwen3:4b",
+  "model_base_url": "http://127.0.0.1:11434",
+  "model_extra": {
+    "temperature": 0,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "timeout": 180,
+  "model_cache": false,
+  "max_search_rounds": 1,
+  "max_queries": 1,
+  "max_total_queries": 1,
+  "max_model_calls": 3,
+  "top_k": 2,
+  "chunks_per_document": 1,
+  "fetch_fulltext": false,
+  "ollama_think": false,
+  "per_source_limit": 3,
+  "search_timeout": 20,
+  "batch_workers": 2,
+  "max_search_concurrency": 2,
+  "max_model_concurrency": 1
+}
