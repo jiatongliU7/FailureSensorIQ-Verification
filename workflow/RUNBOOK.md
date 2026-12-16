@@ -1,6 +1,19 @@
 # Run the verification workflow
 
-Run from the repository root with Python 3.11 or later. A clean environment is
+Run from the repository root with Python 3.11 or later. For a one-command setup
+and the default archived integration:
+
+```sh
+./workflow/setup.sh
+./workflow/start.sh
+```
+
+The launcher forwards explicit arguments to `python -m workflow.run` when supplied.
+`WORKFLOW_PYTHON` selects the bootstrap interpreter; `WORKFLOW_ENV` selects the
+virtual-environment directory. The default is `.venv-workflow` in this checkout.
+Neither wrapper invokes a paid model, a new simulation or a merge by default.
+
+ A clean environment is
 recommended; do not inherit older NumPy/Pandas installations.
 
 ```sh
@@ -49,7 +62,17 @@ feature votes. Archive flags cannot establish physical or intended-use validatio
 
 ## Live literature and a new MATLAB pair
 
-Use a copy of `op05_unbalance.json` with a documented, positive `threshold` and
+Use `op05_unbalance_registered.json` to evaluate the frozen ACC_ORD formula
+from qualified native X/Y 1x readings and their independent numerical errors.
+Its `threshold_policy: "registered_ACC_ORD"` propagates those errors through the
+monotone threshold formula and checks the existing Z design bound. It is
+conditional on the registered demo instrument/installation assumptions and
+cannot establish physical or intended-use validation. It rejects missing
+orthogonal readings/errors, inconsistent Z bounds and changed registry formulas.
+The registry SHA and assumptions are recorded with the computed threshold.
+
+For a separately calibrated instrument instead, use a copy of
+`op05_unbalance.json` with a documented, positive `threshold` and
 `threshold_source` for that exact X-axis feature. Supply numerical threshold
 bounds when applicable. The runner does not infer a suitable instrument threshold
 from a different feature or choose a value to force a conclusive result.
@@ -62,12 +85,12 @@ run without a key. Configured local corpus paths resolve relative to the config.
 
 ```sh
 .venv-workflow/bin/python -m workflow.run preflight \
-  --claim /absolute/path/registered-claim.json \
+  --claim workflow/op05_unbalance_registered.json \
   --literature live --literature-config /absolute/path/literature.json \
   --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab
 
 .venv-workflow/bin/python -m workflow.run run \
-  --claim /absolute/path/registered-claim.json \
+  --claim workflow/op05_unbalance_registered.json \
   --literature live --literature-config /absolute/path/literature.json \
   --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab \
   --out local_runs/live_op05_001
@@ -89,7 +112,7 @@ Resume in a new output directory after review:
 
 ```sh
 .venv-workflow/bin/python -m workflow.run run \
-  --claim /absolute/path/registered-claim.json \
+  --claim workflow/op05_unbalance_registered.json \
   --literature live --resume-literature local_runs/live_op05_001 \
   --review /absolute/path/review.json \
   --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab \
@@ -149,6 +172,7 @@ Nothing in this runner merges pull requests or changes validation flags.
   base URL, supported response format, and the environment variable used for an
   already configured key. Also choose genuine local literature or public search
   providers; corpus paths and any search API credentials are environment-owned.
-- Claim: exact feature/conditions, registered threshold and source, then human
-  review of the returned citations. Native MATLAB qualification still needs to
+- Claim: the native X-axis example now includes the explicit frozen ACC_ORD
+  formula policy. A different instrument needs its own threshold and source.
+  Human review of the returned citations is still required. Native MATLAB qualification still needs to
   be executed on the selected machine before full acceptance can pass.

@@ -214,7 +214,7 @@ cd('pump_simulator');
 r = quickstart();
 ```
 
-Validated on macOS with MATLAB R2026b. The quickstart runs healthy OP06 quasistatic coast-down and numerical checks in about 7.5 s on the acceptance machine; it needs no Python or Simulink. A full `operation="case"` additionally uses an existing NumPy/SciPy Python environment and took approximately 990 s for healthy OP05 and 1053 s for unbalance L1 OP05. Follow the [runtime README](pump_simulator/README.md) for exact requests and prerequisites. This is numerical/software acceptance, not real-pump or vibration-amplitude validation. The JSON entry point is available; a pump MCP server and automatic literature-to-MATLAB coupling are not implemented.
+Validated on macOS with MATLAB R2026b. The quickstart runs healthy OP06 quasistatic coast-down and numerical checks in about 7.5 s on the acceptance machine; it needs no Python or Simulink. A full `operation="case"` additionally uses an existing NumPy/SciPy Python environment and took approximately 990 s for healthy OP05 and 1053 s for unbalance L1 OP05. Follow the [runtime README](pump_simulator/README.md) for exact requests and prerequisites. This is numerical/software acceptance, not real-pump or vibration-amplitude validation. The JSON entry point is available. The [pump MCP service](pump_mcp/README.md) exposes archived lookup/interpolation, and the [verification workflow](workflow/RUNBOOK.md) coordinates literature review and native MATLAB case execution. Automatic paper-to-physics parameter calibration and real-pump validation are not implemented; live end-to-end acceptance still requires the configured model and licensed MATLAB environment.
 
 ## Data and artifacts
 

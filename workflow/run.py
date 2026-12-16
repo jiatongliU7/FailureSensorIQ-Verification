@@ -61,8 +61,15 @@ def preflight(args, claim):
             or not all(k in spec for k in ('fault_type', 'severity', 'ambient_C', 'scenario_id', 'variant', 'feature', 'unit', 'measurement_point'))
             or not isinstance(spec.get('feature'), str) or len(spec['feature'].split('.')) != 2):
         missing('CLAIM', 'A complete single-feature simulation specification with op 1..9 is required')
-    if spec.get('threshold_policy', 'configured') not in ('configured', 'archive'):
+    if spec.get('threshold_policy', 'configured') not in ('configured', 'archive', 'registered_ACC_ORD'):
         missing('THRESHOLD', 'Unknown threshold policy')
+    elif spec.get('threshold_policy') == 'registered_ACC_ORD':
+        if args.simulation == 'mcp':
+            missing('THRESHOLD', 'Registered ACC_ORD requires native reports; use archive policy for MCP')
+        if any(spec.get(k) is not None for k in ('threshold', 'threshold_source', 'threshold_numerical_bounds')):
+            missing('THRESHOLD', 'Registered formula cannot override configured threshold fields')
+        if spec.get('feature') not in {f'vibration.housing_{a}_{k}x_peak' for a in 'xy' for k in (1,2)}:
+            missing('THRESHOLD', 'Registered ACC_ORD supports native housing X/Y 1x/2x only')
     elif spec.get('threshold_policy') == 'archive':
         if args.simulation == 'matlab':
             missing('THRESHOLD', 'Archive threshold policy cannot be used for a new MATLAB run')

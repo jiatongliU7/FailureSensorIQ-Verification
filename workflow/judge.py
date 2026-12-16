@@ -175,6 +175,18 @@ def simulation_result(spec, healthy, fault):
            for report, item in zip(pair, features))
 
     result["real_pump_validated"] = real_pump_validated
+    if spec.get("threshold_policy") == "registered_ACC_ORD":
+        try:
+            from .thresholds import resolve
+        except ImportError:
+            from thresholds import resolve
+        try:
+            spec, receipt = resolve(spec, healthy, fault, window_error)
+        except (ValueError, KeyError, TypeError) as error:
+            result.update(error_code="REGISTERED_THRESHOLD_NOT_READY", reason=str(error))
+            return result
+        result.update(threshold_policy="registered_ACC_ORD", threshold_evaluation=receipt,
+                      real_pump_validated=False)
     return decide_pair(result, spec, [window_error(report, name) for report in pair])
 
 
@@ -193,6 +205,7 @@ def decide_pair(result, spec, errors):
     if bounds is None:
         result["reason"] = "Supplied threshold bounds are null"
         return result
+    result["threshold_numerical_bounds"] = bounds
     result.update(paired_detection(delta, threshold, errors, bounds))
     if result["detection"] != "DETECTABLE":
         return result
