@@ -1,0 +1,4 @@
+{"asset":"pump","fault":"bearing wear","sensor":"temperature","question_id":"batch-example-1"}
+{"asset":"pump","fault":"bearing wear","sensor":"vibration","question_id":"batch-example-2"}
+{"asset":"pump","fault":"unbalance","sensor":"vibration","question_id":"batch-example-3"}
+{"asset":"pump","fault":"damaged seals","sensor":"fluid leakage","question_id":"batch-example-4"}

@@ -196,6 +196,8 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(received[0][0], '/v1/chat/completions')
         self.assertEqual(received[0][1], 'Bearer fixture-only-secret')
         self.assertTrue(received[0][2]['response_format']['json_schema']['strict'])
+        wire_schema = received[0][2]['response_format']['json_schema']['schema']
+        self.assertNotIn('uniqueItems', wire_schema['properties']['evidence']['items']['properties']['sentence_ids'])
         self.assertAlmostEqual(result.usage['cost_usd'], .00002)
 
     def test_provider_parsers(self):

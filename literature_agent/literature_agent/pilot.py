@@ -1,7 +1,6 @@
 """Reproducible SciFact development pilot. Gold never enters prediction prompts."""
 import argparse
 from contextlib import contextmanager
-import fcntl
 import os
 import sys
 from collections import Counter
@@ -13,7 +12,7 @@ import random
 import time
 from .agent import LiteratureAgent
 from .config import Settings
-from .core import SCHEMA, VERDICTS, digest, load_corpus, make_messages, validate_decision
+from .core import SCHEMA, VERDICTS, load_corpus, make_messages, validate_decision
 from .models import HTTPModel
 
 DIRECT_SCHEMA = {'type':'object','additionalProperties':False,'required':['verdict','reason'],
@@ -124,14 +123,21 @@ def output_lock(output):
     out = Path(output)
     out.mkdir(parents=True, exist_ok=True)
     with (out/'.pilot.lock').open('a') as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise ValueError('Another pilot process is using this output directory') from None
-        try:
-            yield
-        finally:
-            fcntl.flock(lock, fcntl.LOCK_UN)
+        if os.name == 'nt':
+            import msvcrt
+            lock.seek(0)
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            except PermissionError:
+                raise ValueError('Another pilot process is using this output directory') from None
+        else:
+            import fcntl
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError('Another pilot process is using this output directory') from None
+        # Closing the file releases either OS lock, including on exceptions.
+        yield
 
 
 def restore_rows(out, cases, manifest, settings, model, modes, run_models):

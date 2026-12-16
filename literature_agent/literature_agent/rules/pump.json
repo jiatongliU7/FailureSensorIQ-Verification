@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "id": "pump-literature-evidence-v1",
+  "model_version": "literature-evidence-profile-v1",
+  "asset": "pump",
+  "status": "draft",
+  "source": "Retained literature checklist from PUMP_SIMULATOR_REQUIREMENTS.md (2026-10-30). These are evidence targets, not main simulator request fields or parameter overrides. The separate simulator_contract.json binds the actual case 3.0 interface.",
+  "execution": "targeted",
+  "fields": {
+    "asset_subtype": {
+      "label": "泵子类型",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "centrifugal pump type experimental test rig"
+    },
+    "component_configuration": {
+      "label": "轴承、密封、驱动及润滑结构",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump bearing seal drive lubrication configuration test rig"
+    },
+    "control_strategy": {
+      "label": "驱动控制方式",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump motor speed torque control strategy experiment"
+    },
+    "fluid_density": {
+      "label": "流体密度",
+      "type": "number",
+      "unit": "kg/m3",
+      "exclusive_minimum": 0,
+      "search_terms": "pump working fluid density temperature"
+    },
+    "fluid_viscosity": {
+      "label": "流体动力黏度",
+      "type": "number",
+      "unit": "Pa*s",
+      "exclusive_minimum": 0,
+      "search_terms": "pump working fluid dynamic viscosity temperature"
+    },
+    "fluid_temperature": {
+      "label": "流体温度",
+      "type": "number",
+      "unit": "degC",
+      "exclusive_minimum": -273.15,
+      "search_terms": "pump working fluid temperature experimental conditions"
+    },
+    "ambient_temperature": {
+      "label": "环境温度",
+      "type": "number",
+      "unit": "degC",
+      "exclusive_minimum": -273.15,
+      "search_terms": "pump experiment ambient temperature cooling conditions"
+    },
+    "speed_command": {
+      "label": "实验转速设定",
+      "type": "number",
+      "unit": "rpm",
+      "exclusive_minimum": 0,
+      "search_terms": "pump experiment rotational speed operating point"
+    },
+    "boundary_conditions": {
+      "label": "管网与压力边界条件",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump test rig system curve pressure boundary conditions"
+    },
+    "initial_conditions": {
+      "label": "初始状态定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump dynamic model initial conditions speed flow temperature"
+    },
+    "operating_domain": {
+      "label": "模型适用工况范围",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump model validity operating range validation"
+    },
+    "fault_definition": {
+      "label": "故障部件与物理定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "physical fault definition defect experimental setup"
+    },
+    "fault_parameterization": {
+      "label": "故障到模型参数的定量映射",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "fault severity physical model parameter identification experimental validation"
+    },
+    "measurement_location": {
+      "label": "观测物理量与测点",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "sensor measurement location experimental setup"
+    },
+    "pump_head_curve": {
+      "label": "参考工况流量—扬程曲线",
+      "type": "table",
+      "unit": "m3/s,m",
+      "search_terms": "pump head flow characteristic curve nominal speed experimental data"
+    },
+    "pump_efficiency_curve": {
+      "label": "参考工况流量—效率曲线",
+      "type": "table",
+      "unit": "m3/s,1",
+      "search_terms": "pump efficiency flow curve experimental data nominal speed"
+    },
+    "reference_speed": {
+      "label": "性能曲线参考转速",
+      "type": "number",
+      "unit": "rpm",
+      "exclusive_minimum": 0,
+      "search_terms": "pump characteristic curve reference rotational speed"
+    },
+    "rotational_inertia": {
+      "label": "等效转动惯量",
+      "type": "number",
+      "unit": "kg*m2",
+      "exclusive_minimum": 0,
+      "search_terms": "pump rotor motor equivalent rotational inertia"
+    },
+    "healthy_friction_law": {
+      "label": "健康状态摩擦/阻力矩关系",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump bearing friction torque speed load model parameters"
+    },
+    "drive_parameters": {
+      "label": "驱动和控制模型参数",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump motor drive control model parameters"
+    },
+    "rotor_mass": {
+      "label": "转子等效质量",
+      "type": "number",
+      "unit": "kg",
+      "exclusive_minimum": 0,
+      "search_terms": "pump rotor bearing dynamic model mass parameters"
+    },
+    "support_stiffness": {
+      "label": "支撑等效刚度",
+      "type": "number",
+      "unit": "N/m",
+      "exclusive_minimum": 0,
+      "search_terms": "pump rotor bearing support stiffness identification"
+    },
+    "support_damping": {
+      "label": "支撑等效阻尼",
+      "type": "number",
+      "unit": "N*s/m",
+      "minimum": 0,
+      "search_terms": "pump rotor bearing damping coefficient identification"
+    },
+    "measurement_transfer_model": {
+      "label": "故障激励到测点的动态传递模型",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump rotor bearing housing measurement transfer function validation"
+    },
+    "thermal_capacity": {
+      "label": "测温部件有效热容",
+      "type": "number",
+      "unit": "J/K",
+      "exclusive_minimum": 0,
+      "search_terms": "pump bearing lumped thermal capacity heat capacity"
+    },
+    "thermal_resistance": {
+      "label": "所选热模型散热热阻",
+      "type": "number",
+      "unit": "K/W",
+      "exclusive_minimum": 0,
+      "search_terms": "pump bearing thermal resistance cooling heat transfer model"
+    },
+    "heat_partition": {
+      "label": "机械损耗进入测温部件的热量比例",
+      "type": "number",
+      "unit": "1",
+      "minimum": 0,
+      "maximum": 1,
+      "search_terms": "pump bearing friction heat partition thermal model"
+    },
+    "initial_component_temperature": {
+      "label": "测温部件初始温度",
+      "type": "number",
+      "unit": "degC",
+      "exclusive_minimum": -273.15,
+      "search_terms": "pump bearing thermal experiment initial temperature"
+    },
+    "leak_geometry": {
+      "label": "泄漏通道几何定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump seal leakage gap geometry experimental model"
+    },
+    "leak_model": {
+      "label": "适用流态的压差—泄漏关系与参数",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump seal leakage pressure difference clearance model coefficient validation"
+    },
+    "lubrication_structure": {
+      "label": "油润滑结构与油路",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump bearing oil lubrication circuit seal arrangement"
+    },
+    "oil_viscosity": {
+      "label": "对应油温下的油液黏度",
+      "type": "number",
+      "unit": "Pa*s",
+      "exclusive_minimum": 0,
+      "search_terms": "pump bearing lubricant viscosity oil temperature"
+    },
+    "wear_generation_law": {
+      "label": "磨损与磨屑生成定量关系",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump bearing wear debris mass generation rate model validation"
+    },
+    "oil_volume": {
+      "label": "有效油液体积",
+      "type": "number",
+      "unit": "m3",
+      "exclusive_minimum": 0,
+      "search_terms": "pump bearing lubrication effective oil volume debris concentration"
+    },
+    "initial_debris_concentration": {
+      "label": "初始磨屑质量浓度",
+      "type": "number",
+      "unit": "kg/m3",
+      "minimum": 0,
+      "search_terms": "lubrication wear debris initial mass concentration experiment"
+    },
+    "debris_transport_removal": {
+      "label": "磨屑输运、过滤及沉降参数",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "lubrication wear debris transport filter removal sedimentation model parameters"
+    },
+    "impeller_damage_geometry": {
+      "label": "叶轮损伤形态与尺寸",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "damaged impeller defect geometry severity experiment"
+    },
+    "damaged_pump_head_curve": {
+      "label": "受损叶轮流量—扬程曲线",
+      "type": "table",
+      "unit": "m3/s,m",
+      "search_terms": "damaged impeller head flow characteristic curve experimental data"
+    },
+    "seal_damage_geometry": {
+      "label": "密封损伤形态与间隙",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "damaged seal defect clearance geometry experiment"
+    },
+    "impeller_eccentricity": {
+      "label": "叶轮偏心量",
+      "type": "number",
+      "unit": "m",
+      "exclusive_minimum": 0,
+      "search_terms": "eccentric impeller eccentricity displacement experimental fault"
+    },
+    "bearing_defect_geometry": {
+      "label": "轴承局部损伤部位与尺寸",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "bearing damage local defect geometry fault injection experiment"
+    },
+    "bearing_clearance": {
+      "label": "磨损后轴承间隙",
+      "type": "number",
+      "unit": "m",
+      "minimum": 0,
+      "search_terms": "bearing wear radial clearance measured experiment"
+    },
+    "wear_friction_law": {
+      "label": "轴承磨损状态的摩擦关系与参数",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "bearing wear friction torque load speed quantitative experiment"
+    },
+    "mounting_fault_parameters": {
+      "label": "安装故障的几何及支撑参数变化",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump mounting fault support looseness stiffness quantitative model"
+    },
+    "unbalance_moment": {
+      "label": "不平衡质量与偏心距的乘积",
+      "type": "number",
+      "unit": "kg*m",
+      "exclusive_minimum": 0,
+      "search_terms": "pump rotor unbalance mass eccentricity moment experimental fault"
+    },
+    "misalignment_parameters": {
+      "label": "不对中类型、偏移及角度参数",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump shaft angular parallel misalignment measured fault parameters"
+    },
+    "power_definition": {
+      "label": "轴功率或电输入功率定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump shaft mechanical power electrical input measurement definition"
+    },
+    "pressure_reference": {
+      "label": "压力测点与绝对/表压参考",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump inlet outlet pressure tap absolute gauge reference measurement"
+    },
+    "analysis_band": {
+      "label": "振动分析频带及特征定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump bearing vibration analysis frequency band RMS spectrum measurement"
+    },
+    "sampling_rate": {
+      "label": "振动采样率",
+      "type": "number",
+      "unit": "Hz",
+      "exclusive_minimum": 0,
+      "search_terms": "pump bearing vibration acceleration sampling frequency experiment"
+    },
+    "drive_cutoff_protocol": {
+      "label": "切断驱动的实验定义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump coast down free run drive cutoff test initial conditions"
+    },
+    "coastdown_threshold": {
+      "label": "滑行结束转速与起始转速比",
+      "type": "number",
+      "unit": "1",
+      "exclusive_minimum": 0,
+      "maximum": 1,
+      "search_terms": "pump coast down time stopping speed threshold definition"
+    },
+    "length_measurement_definition": {
+      "label": "长度测量部件、方向及物理含义",
+      "type": "string",
+      "unit": "text",
+      "search_terms": "pump fault dimensional measurement clearance wear displacement location"
+    }
+  },
+  "common": [
+    "asset_subtype",
+    "component_configuration",
+    "control_strategy",
+    "fluid_density",
+    "fluid_viscosity",
+    "fluid_temperature",
+    "ambient_temperature",
+    "speed_command",
+    "boundary_conditions",
+    "initial_conditions",
+    "operating_domain"
+  ],
+  "modules": {
+    "hydraulic_drive": [
+      "pump_head_curve",
+      "pump_efficiency_curve",
+      "reference_speed",
+      "rotational_inertia",
+      "healthy_friction_law",
+      "drive_parameters"
+    ],
+    "rotor_bearing": [
+      "rotor_mass",
+      "support_stiffness",
+      "support_damping",
+      "measurement_transfer_model"
+    ],
+    "thermal": [
+      "thermal_capacity",
+      "thermal_resistance",
+      "heat_partition",
+      "initial_component_temperature"
+    ],
+    "seal_leakage": [
+      "leak_geometry",
+      "leak_model"
+    ],
+    "oil_leakage": [
+      "lubrication_structure",
+      "oil_viscosity",
+      "leak_geometry",
+      "leak_model"
+    ],
+    "wear_debris": [
+      "lubrication_structure",
+      "wear_generation_law",
+      "oil_volume",
+      "initial_debris_concentration",
+      "debris_transport_removal"
+    ]
+  },
+  "faults": {
+    "damaged impeller": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "impeller_damage_geometry",
+        "damaged_pump_head_curve"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "damaged seals": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "seal_damage_geometry"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "seal_leakage"
+      ]
+    },
+    "eccentric impeller": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "impeller_eccentricity"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "rotor_bearing"
+      ]
+    },
+    "bearing damage": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "bearing_defect_geometry"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "bearing wear": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "bearing_clearance",
+        "wear_friction_law"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "mounting fault": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "mounting_fault_parameters"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "rotor_bearing"
+      ]
+    },
+    "unbalance": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "unbalance_moment"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "rotor_bearing"
+      ]
+    },
+    "misalignment": {
+      "fields": [
+        "fault_definition",
+        "fault_parameterization",
+        "misalignment_parameters"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "rotor_bearing"
+      ]
+    }
+  },
+  "sensors": {
+    "speed": {
+      "fields": [
+        "measurement_location"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "power": {
+      "fields": [
+        "measurement_location",
+        "power_definition"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "pressure or vacuum": {
+      "fields": [
+        "measurement_location",
+        "pressure_reference"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "temperature": {
+      "fields": [
+        "measurement_location"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "thermal"
+      ]
+    },
+    "vibration": {
+      "fields": [
+        "measurement_location",
+        "analysis_band",
+        "sampling_rate"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "rotor_bearing"
+      ]
+    },
+    "fluid leakage": {
+      "fields": [
+        "measurement_location"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "seal_leakage"
+      ]
+    },
+    "oil leakage": {
+      "fields": [
+        "measurement_location"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "oil_leakage"
+      ]
+    },
+    "coast down time": {
+      "fields": [
+        "measurement_location",
+        "drive_cutoff_protocol",
+        "coastdown_threshold"
+      ],
+      "modules": [
+        "hydraulic_drive"
+      ]
+    },
+    "length measurement": {
+      "fields": [
+        "measurement_location",
+        "length_measurement_definition"
+      ],
+      "modules": []
+    },
+    "oil debris": {
+      "fields": [
+        "measurement_location"
+      ],
+      "modules": [
+        "hydraulic_drive",
+        "wear_debris"
+      ]
+    }
+  },
+  "purpose": "literature_evidence_only"
+}

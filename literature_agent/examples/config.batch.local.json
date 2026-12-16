@@ -1,0 +1,9 @@
+{
+  "data_dir": "../runs/batch",
+  "corpus_paths": ["demo_corpus.jsonl"],
+  "sources": ["local"],
+  "model_backend": "none",
+  "batch_workers": 4,
+  "max_search_concurrency": 8,
+  "max_model_concurrency": 8
+}

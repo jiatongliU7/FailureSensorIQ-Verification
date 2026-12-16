@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import json
 import time
+from threading import BoundedSemaphore
 from uuid import uuid4
 from .config import Settings
 from .core import SCHEMA, digest, make_messages, retrieve, validate_decision, write_report
@@ -12,6 +13,9 @@ from .models import CachedModel, HTTPModel
 from .sources import SearchEngine
 from .storage import Store
 from .transport import fetch_public_pdf
+from .requirements import RequirementRegistry
+from .simulator import adapt_simulation
+from .concurrency import ordered_batch
 
 
 def normalize_claim(value):
@@ -39,17 +43,33 @@ class LiteratureAgent:
     def __init__(self, settings=None, *, model=None, providers=None):
         self.settings = settings or Settings.load()
         self.settings.validate()
+        self.requirement_registry = RequirementRegistry(self.settings.requirements_path)
         self.store = Store(self.settings.data_dir)
         docs = [d for path in self.settings.corpus_paths for d in read_corpus(path)]
         self.search_engine = SearchEngine(self.settings, self.store, docs, providers)
         if model is None and self.settings.model_backend != 'none': model = HTTPModel(self.settings)
-        self.model = CachedModel(model, self.store, self.settings.model_cache) if model else None
+        self.model = CachedModel(model, self.store, self.settings.model_cache,
+                                 call_gate=BoundedSemaphore(self.settings.max_model_concurrency)) if model else None
         self.tools = ToolRegistry()
         self.tools.register('search_literature', self.search_engine.search)
         self.tools.register('plan_followup', followup_queries)
-        self.tools.register('fetch_fulltext', fetch_public_pdf)
+        def limited_pdf(*args, **kwargs):
+            with self.search_engine.call_gate:
+                return fetch_public_pdf(*args, **kwargs)
+        self.tools.register('fetch_fulltext', limited_pdf)
         if self.model:
             self.tools.register('judge_evidence', self.model.generate)
+            self.tools.register('extract_parameters', self.model.generate)
+
+    def requirements(self, relation, *, simulation_config=None):
+        """Describe main's request contract and the separate literature checklist."""
+        return self.requirement_registry.plan(relation, simulation_config=simulation_config)
+
+    def prepare_simulation(self, relation, *, dry_run=False, simulation_config=None):
+        """Prepare simulator input from a raw relation; does not produce a relation verdict."""
+        from .preparation import prepare_simulation
+        with self.store.session():
+            return prepare_simulation(self, relation, dry_run=dry_run, simulation_config=simulation_config)
 
     def search(self, query):
         if not isinstance(query, str) or not query.strip() or len(query) > 4000:
@@ -60,13 +80,13 @@ class LiteratureAgent:
     def verify(self, value, *, dry_run=False):
         if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
         claim = normalize_claim(value)
-        cfg = self.settings
-        run = RunContext(self.store, uuid4().hex, claim, cfg)
-        try:
-            return self._run_loop(claim, dry_run, run)
-        except Exception as exc:
-            run.finish('failed', type(exc).__name__)
-            raise
+        with self.store.session():
+            run = RunContext(self.store, uuid4().hex, claim, self.settings)
+            try:
+                return self._run_loop(claim, dry_run, run)
+            except Exception as exc:
+                run.finish('failed', type(exc).__name__)
+                raise
 
     def _run_loop(self, claim, dry_run, run):
         start = time.perf_counter()
@@ -162,7 +182,8 @@ class LiteratureAgent:
         def total(key):
             values = [c.get('usage', {}).get(key) for c in calls]
             return sum(values) if all(v is not None for v in values) else None
-        report['metrics'].update(retrieval_seconds=search_seconds, total_seconds=time.perf_counter()-start,
+        report['metrics'].update(search_cache_hits=sum(t.get('cached', False) for t in all_traces),
+                                 retrieval_seconds=search_seconds, total_seconds=time.perf_counter()-start,
             model_calls=len(calls), model_cache_hits=sum(c.get('cached', False) for c in calls),
             input_tokens=total('input_tokens'), output_tokens=total('output_tokens'), cost_usd=total('cost_usd'),
             search_rounds=len(rounds), queries=len(used))
@@ -175,6 +196,17 @@ class LiteratureAgent:
         run.finish(report['status'], stop_reason)
         return report
 
+    def _fulltext(self, run, doc):
+        cfg = self.settings
+        url = doc['pdf_url']
+
+        def fetch():
+            data, final_url = self.tools.call(run, 'fetch_fulltext', url, timeout=cfg.search_timeout,
+                                              max_bytes=cfg.max_pdf_bytes)
+            return pdf_document(data, doc['title'], final_url, cfg.max_pdf_pages)
+
+        return self.store.get_or_compute('pdf-v1', [url, cfg.max_pdf_pages], cfg.search_ttl_seconds, fetch)
+
     def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget):
         start = time.perf_counter()
         cfg = self.settings
@@ -185,13 +217,7 @@ class LiteratureAgent:
         for index, doc in enumerate(selected):
             if cfg.fetch_fulltext and doc.get('pdf_url'):
                 try:
-                    key = doc['pdf_url']
-                    full = self.store.cached('pdf-v1', [key, cfg.max_pdf_pages])
-                    cached = full is not None
-                    if full is None:
-                        data, final_url = self.tools.call(run, 'fetch_fulltext', key, timeout=cfg.search_timeout, max_bytes=cfg.max_pdf_bytes)
-                        full = pdf_document(data, doc['title'], final_url, cfg.max_pdf_pages)
-                        self.store.cache('pdf-v1', [key, cfg.max_pdf_pages], full, cfg.search_ttl_seconds)
+                    full, cached = self._fulltext(run, doc)
                     selected[index] = {**doc, **{k: v for k, v in full.items() if k not in ('id', 'url', 'title')}, 'fulltext_url': full['url']}
                     fulltext_trace.append({'doc_id': doc['id'], 'cached': cached, 'status': 'extracted'})
                 except Exception as exc:
@@ -293,10 +319,10 @@ class LiteratureAgent:
             'source_independence': {'distinct_publications': len({e['doc_id'] for e in evidence}),
                                     'curated_study_groups': sorted({str(e['study_group']) for e in evidence if e.get('study_group')}),
                                     'independence_verified': False},
-            'simulation_handoff': {'asset': claim['asset'], 'fault': claim['fault'], 'sensor': claim['sensor'],
+            'simulation_handoff': {**adapt_simulation(claim, {}, run_id='lit_' + run_id),
+                'asset': claim['asset'], 'fault': claim['fault'], 'sensor': claim['sensor'],
                 'claim_conditions': claim['conditions'],
                 'evidence_conditions': [{'evidence_id': e['evidence_id'], 'conditions': e['conditions']} for e in evidence],
-                'required_manual_inputs': ['physical model', 'fault severity', 'operating point', 'sensor placement', 'sampling rate', 'parameter units and ranges'],
                 'ready_to_simulate': False},
             'provenance': {'prompt_version': 'literature-pipeline-v2', 'settings': cfg.public(),
                            'model_identity': self.model.identity if self.model else None, 'corpus_sha256': digest(docs)},
@@ -307,8 +333,26 @@ class LiteratureAgent:
         return report
 
     def batch(self, claims, *, dry_run=False):
+        if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
         if not isinstance(claims, list) or not 1 <= len(claims) <= self.settings.max_batch:
             raise ValueError('claims must be a nonempty list within max_batch')
         # Validate the entire batch before starting any potentially billable model calls.
         normalized = [normalize_claim(c) for c in claims]
-        return [self.verify(c, dry_run=dry_run) for c in normalized]
+        return ordered_batch(normalized, lambda c: self.verify(c, dry_run=dry_run),
+                             self.settings.batch_workers, self.store)
+
+    def prepare_batch(self, relations, *, dry_run=False, simulation_config=None):
+        """Prepare independent relations in input order, with server-owned limits."""
+        from .requirements import normalize_relation
+        from .simulator import check_selection
+        if type(dry_run) is not bool: raise ValueError('dry_run must be boolean')
+        if not isinstance(relations, list) or not 1 <= len(relations) <= self.settings.max_batch:
+            raise ValueError('relations must be a nonempty list within max_batch')
+        # Validate every relation and shared execution selection before any work.
+        normalized = [normalize_relation(r) for r in relations]
+        jobs = [(r, check_selection(r, simulation_config)) for r in normalized]
+        if len(jobs) > 1 and any('run_id' in config for _, config in jobs):
+            raise ValueError('A shared run_id cannot be used for multiple simulator requests')
+        return ordered_batch(jobs, lambda job: self.prepare_simulation(
+            job[0], dry_run=dry_run, simulation_config=job[1]),
+            self.settings.batch_workers, self.store)

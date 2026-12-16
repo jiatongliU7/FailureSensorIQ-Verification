@@ -13,9 +13,13 @@ dependencies = []
 pdf = ["pypdf>=5,<7"]
 mcp = ["mcp>=1.12,<2"]
 all = ["pypdf>=5,<7", "mcp>=1.12,<2"]
+benchmark = ["matplotlib>=3.9,<4"]
 
 [project.scripts]
 literature-agent = "literature_agent.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["literature_agent*"]
+
+[tool.setuptools.package-data]
+literature_agent = ["rules/*.json"]

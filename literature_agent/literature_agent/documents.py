@@ -1,8 +1,6 @@
 """Canonical documents, PDF ingestion and exact sentence/locator preservation."""
 import io
-import json
 import re
-from pathlib import Path
 from .core import digest, load_corpus
 
 
@@ -21,15 +19,7 @@ def document(identifier, title, text, **metadata):
 
 
 def read_corpus(path):
-    docs = load_corpus(path)
-    rows = [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
-    for doc, row in zip(docs, rows):
-        for key in ('doi', 'authors', 'year', 'study_group', 'locators'):
-            if key in row:
-                doc[key] = row[key]
-        if 'locators' in doc and (not isinstance(doc['locators'], list) or len(doc['locators']) != len(doc['sentences'])):
-            raise ValueError('locators must align with sentences')
-    return docs
+    return load_corpus(path, include_metadata=True)
 
 
 def pdf_document(data, title, url='', max_pages=80):

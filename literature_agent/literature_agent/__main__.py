@@ -21,10 +21,26 @@ def main(argv=None):
         if name == 'verify':
             for field in ('asset', 'fault', 'sensor', 'conditions', 'question-id'): p.add_argument('--' + field, default='')
             p.add_argument('--dry-run', action='store_true')
-    for name in ('batch', 'evaluate'):
+    for name in ('batch', 'evaluate', 'prepare-batch'):
         p = subs.add_parser(name)
         p.add_argument('input', help='JSONL input file')
         p.add_argument('--dry-run', action='store_true')
+        if name != 'evaluate':
+            p.add_argument('--batch-workers', type=int, help='Independent run workers, 1–16; default from config')
+        if name == 'prepare-batch':
+            p.add_argument('--simulation-config', help='Shared explicit native execution selections')
+    for name in ('requirements', 'prepare'):
+        p = subs.add_parser(name)
+        for field in ('asset', 'fault', 'sensor'):
+            p.add_argument('--' + field, required=True)
+        p.add_argument('--conditions', default='')
+        p.add_argument('--question-id', default='')
+        p.add_argument('--simulation-config', help='JSON with explicit main simulator execution selections')
+        if name == 'prepare': p.add_argument('--dry-run', action='store_true')
+    p = subs.add_parser('export-simulation', help='Export native simulator JSON from a saved preparation report or requirements plan; offline')
+    p.add_argument('input', help='Preparation report or requirements JSON')
+    p.add_argument('--simulation-config', help='JSON with explicit execution selections; no physical overrides')
+    p.add_argument('--output', help='Write native simulator request to a new JSON file')
     p = subs.add_parser('ingest')
     p.add_argument('input', help='Local PDF or UTF-8 text')
     p.add_argument('--output', required=True, help='JSONL output corpus (new file)')
@@ -35,8 +51,24 @@ def main(argv=None):
     for name in ('serve', 'mcp', 'doctor'): subs.add_parser(name)
     args = parser.parse_args(argv)
     try:
+        simulation_config = (json.loads(Path(args.simulation_config).read_text(encoding='utf-8'))
+                             if getattr(args, 'simulation_config', None) else None)
+        if args.command == 'export-simulation':
+            from .simulator import export_simulator_input
+            result = export_simulator_input(json.loads(Path(args.input).read_text(encoding='utf-8')), simulation_config)
+            body = json.dumps(result, ensure_ascii=False, indent=2)
+            if args.output:
+                with Path(args.output).open('x', encoding='utf-8') as stream: stream.write(body + '\n')
+            print(body)
+            return 0
         cfg = Settings.load(args.config)
-        if args.command == 'ingest':
+        if getattr(args, 'batch_workers', None) is not None:
+            cfg.batch_workers = args.batch_workers
+            cfg.validate()
+        if args.command == 'requirements':
+            from .requirements import RequirementRegistry
+            result = RequirementRegistry(cfg.requirements_path).plan({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')}, simulation_config=simulation_config)
+        elif args.command == 'ingest':
             from .documents import document, pdf_document
             data = Path(args.input).read_bytes()
             if len(data) > cfg.max_pdf_bytes: raise ValueError('Input exceeds configured byte limit')
@@ -48,10 +80,13 @@ def main(argv=None):
             agent = LiteratureAgent(cfg)
             if args.command == 'verify': result = agent.verify({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')} | {'claim': args.text}, dry_run=args.dry_run)
             elif args.command == 'search': result = agent.search(args.text)
+            elif args.command == 'prepare': result = agent.prepare_simulation({k: getattr(args, k) for k in ('asset', 'fault', 'sensor', 'conditions', 'question_id')}, dry_run=args.dry_run, simulation_config=simulation_config)
             elif args.command == 'trace': result = agent.store.events(args.run_id)
-            elif args.command in ('batch', 'evaluate'):
+            elif args.command in ('batch', 'evaluate', 'prepare-batch'):
                 cases = [json.loads(line) for line in Path(args.input).read_text().splitlines() if line.strip()]
                 if args.command == 'batch': result = agent.batch(cases, dry_run=args.dry_run)
+                elif args.command == 'prepare-batch':
+                    result = agent.prepare_batch(cases, dry_run=args.dry_run, simulation_config=simulation_config)
                 else:
                     from .evaluation import evaluate
                     result = evaluate(agent, cases, dry_run=args.dry_run)

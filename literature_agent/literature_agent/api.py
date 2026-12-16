@@ -64,11 +64,21 @@ def create_server(agent, host=None, port=None):
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict): raise ValueError('Body must be an object')
                 path = urlsplit(self.path).path
-                fields = {'/v1/search': {'query'}, '/v1/verify': {'claim', 'dry_run'}, '/v1/batch': {'claims', 'dry_run'}}
+                fields = {'/v1/search': {'query'}, '/v1/verify': {'claim', 'dry_run'}, '/v1/batch': {'claims', 'dry_run'},
+                          '/v1/requirements': {'relation', 'simulation_config'}, '/v1/prepare': {'relation', 'dry_run', 'simulation_config'},
+                          '/v1/export-simulation': {'report', 'simulation_config'}}
+                fields['/v1/prepare-batch'] = {'relations', 'dry_run', 'simulation_config'}
                 if path not in fields: return self.send_json(404, {'error': 'Not found'})
                 if set(data) - fields[path]: raise ValueError('Unexpected request fields')
                 if path == '/v1/search': result = agent.search(data.get('query'))
                 elif path == '/v1/verify': result = agent.verify(data.get('claim'), dry_run=data.get('dry_run', False))
+                elif path == '/v1/requirements': result = agent.requirements(data.get('relation'), simulation_config=data.get('simulation_config'))
+                elif path == '/v1/prepare': result = agent.prepare_simulation(data.get('relation'), dry_run=data.get('dry_run', False), simulation_config=data.get('simulation_config'))
+                elif path == '/v1/prepare-batch':
+                    result = {'reports': agent.prepare_batch(data.get('relations'), dry_run=data.get('dry_run', False), simulation_config=data.get('simulation_config'))}
+                elif path == '/v1/export-simulation':
+                    from .simulator import export_simulator_input
+                    result = {'simulator_input': export_simulator_input(data.get('report'), data.get('simulation_config'))}
                 else: result = {'reports': agent.batch(data.get('claims'), dry_run=data.get('dry_run', False))}
                 self.send_json(200, result)
             except (ValueError, TypeError) as exc: self.send_json(400, {'error': str(exc)})

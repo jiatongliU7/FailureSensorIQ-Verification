@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "2.0"
+        },
+        "operation": {
+          "enum": [
+            "capabilities",
+            "healthy",
+            "coast",
+            "step3_fixture"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "op": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "family": {
+          "enum": [
+            "healthy",
+            "unbalance",
+            "mounting",
+            "parallel",
+            "angular",
+            "outer_defect",
+            "bearing_wear",
+            "eccentric",
+            "blade",
+            "face",
+            "ring"
+          ]
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": [
+        "schema_version",
+        "operation"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "capabilities"
+              }
+            }
+          },
+          "then": {
+            "maxProperties": 2
+          },
+          "else": {
+            "required": [
+              "run_id",
+              "op",
+              "family",
+              "level"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "family": {
+                "const": "healthy"
+              }
+            },
+            "required": [
+              "family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "level": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "healthy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "family": {
+                "const": "healthy"
+              },
+              "level": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "coast"
+              },
+              "family": {
+                "not": {
+                  "const": "healthy"
+                }
+              }
+            },
+            "required": [
+              "family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "level": {
+                "const": 3
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "operation",
+        "run_id",
+        "fault_type",
+        "severity",
+        "variant",
+        "op",
+        "ambient_C"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "3.0"
+        },
+        "operation": {
+          "const": "case"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "fault_type": {
+          "enum": [
+            "healthy",
+            "bearing_damage",
+            "bearing_wear",
+            "damaged_impeller",
+            "damaged_seals",
+            "eccentric_impeller",
+            "misalignment",
+            "mounting_fault",
+            "unbalance"
+          ]
+        },
+        "severity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "variant": {
+          "enum": [
+            "primary",
+            "face_opening",
+            "wear_ring",
+            "parallel_only",
+            "angular_only"
+          ]
+        },
+        "op": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9
+        },
+        "ambient_C": {
+          "enum": [
+            15,
+            25,
+            35
+          ]
+        },
+        "scenario_id": {
+          "enum": [
+            "NOM",
+            "PB01",
+            "PB02",
+            "PB03",
+            "PB04",
+            "PB05",
+            "PB06",
+            "PB07",
+            "PB08",
+            "PB09",
+            "PB10",
+            "PB11",
+            "PB12",
+            "PB13",
+            "PB14",
+            "PB15",
+            "PB16",
+            "PB17",
+            "PB18",
+            "PB19",
+            "PB20",
+            "PB21",
+            "PB22",
+            "PB23",
+            "PB24",
+            "PB25",
+            "PB26",
+            "PB27",
+            "PB28",
+            "PB29",
+            "PB30",
+            "PB31",
+            "PB32",
+            "PB33",
+            "PB34",
+            "PB35",
+            "PB36",
+            "PB37",
+            "PB38",
+            "PB39",
+            "PB40",
+            "PB41",
+            "PB42",
+            "PB43",
+            "PB44"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fault_type": {
+                "const": "damaged_seals"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "primary",
+                  "face_opening",
+                  "wear_ring"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fault_type": {
+                "const": "misalignment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "enum": [
+                  "primary",
+                  "parallel_only",
+                  "angular_only"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fault_type": {
+                "not": {
+                  "enum": [
+                    "damaged_seals",
+                    "misalignment"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variant": {
+                "const": "primary"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fault_type": {
+                "const": "healthy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

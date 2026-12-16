@@ -1,7 +1,7 @@
 """Replaceable model interface. Authentication is supplied via environment variables."""
 from dataclasses import dataclass, field
+from contextlib import nullcontext
 import os
-import time
 from typing import Protocol
 from .core import SCHEMA, digest
 from .transport import Transport
@@ -81,17 +81,28 @@ class HTTPModel:
 
 
 class CachedModel:
-    def __init__(self, client, store, enabled=True):
+    def __init__(self, client, store, enabled=True, *, call_gate=None):
         self.client, self.store, self.enabled = client, store, enabled
         self.model, self.identity = client.model, client.identity
+        self.call_gate = call_gate
+
+    def _generate(self, messages, schema):
+        # The cache owner takes a slot; coalesced waiters do not consume slots.
+        with self.call_gate if self.call_gate is not None else nullcontext():
+            return self.client.generate(messages, schema)
 
     def generate(self, messages, schema):
         key = {"identity": self.identity, "messages": messages, "schema": schema}
-        saved = self.store.cached("model-v2", key) if self.enabled else None
-        if saved:
-            # The stored call's token count is historical, not newly consumed tokens.
-            return Completion(saved["text"], {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0, "original_usage": saved["usage"]}, True)
-        result = self.client.generate(messages, schema)
-        if self.enabled:
-            self.store.cache("model-v2", key, {"text": result.text, "usage": result.usage}, 604800)
-        return result
+        if not self.enabled:
+            return self._generate(messages, schema)
+
+        def generate():
+            result = self._generate(messages, schema)
+            return {"text": result.text, "usage": result.usage}
+
+        saved, hit = self.store.get_or_compute("model-v2", key, 604800, generate)
+        if hit:
+            # Only the caller that performed inference incurs tokens and cost.
+            return Completion(saved["text"], {"input_tokens": 0, "output_tokens": 0, "cost_usd": 0,
+                                              "original_usage": saved["usage"]}, True)
+        return Completion(saved["text"], saved["usage"])
