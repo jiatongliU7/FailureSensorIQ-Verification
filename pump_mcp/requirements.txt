@@ -1,3 +1,5 @@
+# Numeric runtime required by PyArrow 26; validated with Python 3.11+.
+numpy==2.4.6
 annotated-types==0.8.0
 anyio==4.16.0
 attrs==26.1.0

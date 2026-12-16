@@ -85,6 +85,13 @@ class ReviewChecks(unittest.TestCase):
     def test_compatible_reviewed_literature_accepted(self):
         self.assertEqual(literature_result(*literature())["verdict"], "SUPPORTED")
 
+    def test_completed_search_without_evidence_is_a_valid_abstention(self):
+        claim, report = literature()
+        report.update(status="no_evidence", evidence=[], verdict="INCONCLUSIVE")
+        result = literature_result(claim, report)
+        self.assertEqual(result["verdict"], "INCONCLUSIVE")
+        self.assertIn("completed without usable evidence", result["reason"])
+
     def test_demo_literature_rejected(self):
         claim, report = literature()
         report["demo_only"] = True

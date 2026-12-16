@@ -1,0 +1,154 @@
+# Run the verification workflow
+
+Run from the repository root with Python 3.11 or later. A clean environment is
+recommended; do not inherit older NumPy/Pandas installations.
+
+```sh
+python3 -m venv .venv-workflow
+.venv-workflow/bin/python -m pip install -r workflow/requirements.txt
+.venv-workflow/bin/python -m unittest discover -s workflow/tests -v
+```
+
+The shared dependency file includes the pump MCP runtime, NumPy required by
+PyArrow 26, SciPy for native case postprocessing, and optional PDF ingestion.
+Surrogate neural-network training has separate dependencies and is not invoked.
+
+## Offline integration with actual archived measurements
+
+```sh
+.venv-workflow/bin/python -m workflow.run preflight \
+  --claim workflow/op05_unbalance_archive.json --simulation mcp --literature none
+
+.venv-workflow/bin/python -m workflow.run run \
+  --claim workflow/op05_unbalance_archive.json --simulation mcp --literature none \
+  --out local_runs/archive_op05_001
+```
+
+Each invocation starts the official SDK's local stdio session, queries exact
+healthy and fault records, qualifies the pair, and passes it to the judge. The
+sample explicitly selects the archived **Y-axis** 1x feature and its recorded
+threshold and bounds. It is a different claim from the original X-axis sample;
+no axis or feature is silently substituted. The expected archived L1 outcome
+is `NOT_DETECTABLE`, with model/final verdict `INCONCLUSIVE`.
+
+`--literature none` explicitly omits that stage. The summary has
+`scope=OFFLINE_OR_REPLAY` and `full_acceptance_passed=false`. Lookup and
+interpolation never become newly executed simulations. Interpolated, partial,
+cancelled and out-of-domain records cannot supply a numerical vote. Archive
+thresholds require explicit `threshold_policy: "archive"`; they are retained
+historical criteria, not newly preregistered thresholds. A configured numeric
+threshold and source can instead use `threshold_policy: "configured"` (default).
+
+The adapter checks source/model revisions, operating conditions, variant,
+linked healthy case, exact feature identity, location, unit, numerical status,
+paired values/errors and budgets. Missing errors are not zero-filled. The two
+runs may have different export/batch versions only when their model/code revision,
+linked baseline and measured values/errors agree. Relation summaries and their
+post-hoc aggregated conclusions are retained upstream and are not directional
+feature votes. Archive flags cannot establish physical or intended-use validation.
+
+## Live literature and a new MATLAB pair
+
+Use a copy of `op05_unbalance.json` with a documented, positive `threshold` and
+`threshold_source` for that exact X-axis feature. Supply numerical threshold
+bounds when applicable. The runner does not infer a suitable instrument threshold
+from a different feature or choose a value to force a conclusive result.
+
+Copy `literature.live.example.json` outside the tracked examples and configure
+the actual backend/model/base URL. For remote Chat Completions backends, set the
+key named by `model_key_env` in the execution environment; keep secrets out of
+JSON, Git, command arguments and chat. Ollama and local compatible servers may
+run without a key. Configured local corpus paths resolve relative to the config.
+
+```sh
+.venv-workflow/bin/python -m workflow.run preflight \
+  --claim /absolute/path/registered-claim.json \
+  --literature live --literature-config /absolute/path/literature.json \
+  --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab
+
+.venv-workflow/bin/python -m workflow.run run \
+  --claim /absolute/path/registered-claim.json \
+  --literature live --literature-config /absolute/path/literature.json \
+  --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab \
+  --out local_runs/live_op05_001
+```
+
+Preflight checks configuration without invoking paid models or MATLAB. It reports
+all missing requirements and exits 2 when blocked. Placeholder/no-model configs
+cannot silently fall back to dry-run mode. It does not verify provider connectivity
+or the MATLAB license; the actual execution must verify those.
+
+A live run retrieves/verifies literature through the existing agent, saves its
+report, and requires manual applicability review when evidence is present. It
+stops before spending time on MATLAB and emits `review-needed.json`. Review the
+actual quotations and scope; create a review file identifying `claim_id`,
+`report_run_id` and the applicable `evidence_id` list. Empty selection must be
+explicitly reviewed too; IDs cannot be invented or taken from another report.
+
+Resume in a new output directory after review:
+
+```sh
+.venv-workflow/bin/python -m workflow.run run \
+  --claim /absolute/path/registered-claim.json \
+  --literature live --resume-literature local_runs/live_op05_001 \
+  --review /absolute/path/review.json \
+  --simulation matlab --matlab /Applications/MATLAB_R2026b.app/bin/matlab \
+  --out local_runs/live_op05_reviewed_001
+```
+
+The saved live report must match its SHA-256 receipt, run ID and configured input.
+The receipt preserves the model identity and origin without storing credentials.
+This resumes a previously executed live literature stage; it does not claim a
+new model call or certify the quotations' scientific correctness. The claim's
+reviewed ID allowlist may also be supplied directly when it is already known for
+that exact report. No model automatically approves its own evidence.
+
+MATLAB runs healthy and fault cases sequentially through `v8_run`, with unique
+run IDs, shell-free subprocess arguments, per-case timeouts and retained logs.
+The Python executable running the workflow is supplied as `V8_PYTHON`. Only
+primary-variant pairs are supported currently; fault-only variants cannot be
+silently assigned to the healthy request. A successful MATLAB process exit is
+insufficient: both native response statuses and feature gates must qualify.
+
+## Saved reports and recovery
+
+```sh
+.venv-workflow/bin/python -m workflow.run run \
+  --claim /absolute/path/claim.json --simulation saved \
+  --healthy-report /absolute/path/healthy.json --fault-report /absolute/path/fault.json \
+  --literature saved --literature-report /absolute/path/literature-report.json \
+  --review /absolute/path/review.json --out local_runs/replay_001
+```
+
+Saved simulation inputs may be native V8 reports or exact MCP responses. Saved
+literature still needs a completed, non-demo, error-free report matching the
+claim and its reviewed evidence. Arbitrary replay cannot satisfy live acceptance.
+For direct judge use, the existing CLI also accepts exact MCP pairs with the same
+explicit archive threshold policy.
+
+Each run creates a new directory containing input and effective claims, preflight,
+raw literature/pump responses, review/receipts when applicable, judgment and
+summary. Native requests/logs/responses are retained too. Existing directories
+are never overwritten. After a blocked/error run use a fresh directory; there is
+no automatic retry of paid calls or automatic reuse of unfinished simulations.
+
+Exit codes: 0 = requested workflow completed, 2 = missing requirements, review or
+qualified data, 1 = execution failure. `COMPLETED` can legitimately produce
+`INCONCLUSIVE`. `full_acceptance_passed` requires the live literature stage
+(including an intact resumed live receipt with recorded model calls), a new
+qualified MATLAB pair and completion of the decision step. It is a software
+execution receipt, not a real-pump validation or diagnostic-accuracy claim.
+Nothing in this runner merges pull requests or changes validation flags.
+
+## Information needed from the operator
+
+- MATLAB: execution machine, executable path and version, confirmation it starts
+  with a valid license. For a remote machine, run this checkout there or provide
+  the approved execution method. No license key needs to be pasted into chat.
+- Literature model: backend (Ollama or Chat Completions compatible), model ID,
+  base URL, supported response format, and the environment variable used for an
+  already configured key. Also choose genuine local literature or public search
+  providers; corpus paths and any search API credentials are environment-owned.
+- Claim: exact feature/conditions, registered threshold and source, then human
+  review of the returned citations. Native MATLAB qualification still needs to
+  be executed on the selected machine before full acceptance can pass.

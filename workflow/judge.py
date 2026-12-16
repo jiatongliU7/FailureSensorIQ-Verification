@@ -28,6 +28,8 @@ def literature_result(claim, report):
                   reported_reason=report.get("reason"), evidence=report.get("evidence", []))
     if report.get("input") != claim["literature_input"]:
         result["reason"] = "Literature input differs from the configured claim"
+    elif report.get("status") == "no_evidence":
+        result["reason"] = "Literature search completed without usable evidence"
     elif report.get("status") != "completed":
         result["reason"] = "Literature report did not complete"
     elif report.get("demo_only") or report.get("errors"):
@@ -108,6 +110,21 @@ def paired_detection(delta, threshold, errors, bounds=None):
 
 
 def simulation_result(spec, healthy, fault):
+    if spec.get("direction") not in ("increase", "decrease"):
+        raise ValueError("direction must be increase or decrease")
+    if any("case" in report or "simulation_executed" in report for report in (healthy, fault)):
+        try:
+            from .archive_adapter import read_pair, ArchiveInputError
+        except ImportError:  # Direct `python workflow/judge.py` compatibility.
+            from archive_adapter import read_pair, ArchiveInputError
+        try:
+            resolved, result, errors = read_pair(spec, healthy, fault)
+        except ArchiveInputError as error:
+            return {"verdict": INCONCLUSIVE, "model_verdict": INCONCLUSIVE,
+                    "detection": INCONCLUSIVE, "feature": spec["feature"],
+                    "source": "archive_lookup", "simulation_executed": False,
+                    "qualification_status": "REJECTED", "error_code": error.code, "reason": str(error)}
+        return decide_pair(result, resolved, errors)
     pair = (healthy, fault)
     requests = [report.get("request", {}) for report in pair]
     result = {
@@ -158,11 +175,17 @@ def simulation_result(spec, healthy, fault):
            for report, item in zip(pair, features))
 
     result["real_pump_validated"] = real_pump_validated
+    return decide_pair(result, spec, [window_error(report, name) for report in pair])
+
+
+def decide_pair(result, spec, errors):
+    """Shared arithmetic; input qualification and provenance stay adapter-specific."""
+    delta = result["delta"]
+    result.update(threshold=spec.get("threshold"), threshold_source=spec.get("threshold_source"))
     threshold = spec.get("threshold")
     if not finite(threshold) or threshold <= 0 or not spec.get("threshold_source"):
         result["reason"] = "A positive prespecified threshold and source are required"
         return result
-    errors = [window_error(report, name) for report in pair]
     if None in errors:
         result["reason"] = "Both runs require passed numerical gates and in-budget feature errors"
         return result
@@ -176,7 +199,7 @@ def simulation_result(spec, healthy, fault):
 
     verdict = "SUPPORTED" if (delta > 0) == (spec["direction"] == "increase") else "REFUTED"
     result["model_verdict"] = verdict
-    if real_pump_validated:
+    if result["real_pump_validated"]:
         result.update(verdict=verdict, reason="Qualified change meets the decision threshold")
     else:
         result["reason"] = "Model prediction lacks physical or intended-use validation"

@@ -20,6 +20,10 @@ python3 -m venv .venv
 .venv/bin/python -B -m pump_mcp.server
 ```
 
+The declared NumPy runtime is required by PyArrow 26; use a clean environment
+to avoid inheriting an older NumPy. For the MCP-to-judge integration, see
+[the workflow runbook](../workflow/RUNBOOK.md).
+
 Dependency installation needs internet access or local wheels; the running service and tests work offline. The server waits for MCP messages on stdin/stdout and opens no HTTP port. For a client launched in the repository root, use this configuration.
 
 ```json

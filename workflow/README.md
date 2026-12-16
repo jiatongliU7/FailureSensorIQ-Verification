@@ -1,6 +1,8 @@
 # Literature and pump verification
 
 Run the decision layer from the repository root with Python 3.11 or later.
+For the integrated CLI, exact MCP adapter, dependency installation, preflight,
+manual evidence review and native MATLAB execution, see [the runbook](RUNBOOK.md).
 
 ```sh
 python3 workflow/judge.py \
@@ -42,7 +44,10 @@ absolute numerical errors. For fixed T, only |delta| - E > T is detectable;
 A change below threshold does not refute a directional claim. A detectable
 change supports the expected direction or refutes it when opposite.
 
-The current error adapter supports saved V8 window features. Both responses
+The native error adapter supports saved V8 window features. An additional exact
+MCP archive adapter reads the recorded paired errors and optional archived threshold
+under an explicit policy; it rejects interpolation and incompatible features. See
+[the runbook](RUNBOOK.md) for its separate provenance and qualification contract. Both responses
 must have passed `steady`, `fine_steady` and `window` numerical gates and
 feature-specific `combined_error` values within their `budget`. Missing errors
 never default to zero. Other observation types need their own error adapters.

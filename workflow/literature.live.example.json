@@ -1,0 +1,9 @@
+{
+  "model_backend": "openai_compatible",
+  "model": "REPLACE_WITH_YOUR_MODEL_ID",
+  "model_base_url": "https://YOUR_ENDPOINT/v1",
+  "model_key_env": "LIT_MODEL_API_KEY",
+  "response_format": "json_schema",
+  "sources": ["arxiv", "openalex", "semantic_scholar"],
+  "fetch_fulltext": false
+}
