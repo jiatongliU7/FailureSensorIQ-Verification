@@ -1,0 +1,27 @@
+{
+  "data_dir": "../local_runs/literature_service",
+  "sources": [
+    "local"
+  ],
+  "corpus_paths": [
+    "corpus/unbalance_excerpt.jsonl"
+  ],
+  "model_backend": "ollama",
+  "model": "qwen3:4b",
+  "model_base_url": "http://127.0.0.1:11434",
+  "model_extra": {
+    "temperature": 0,
+    "num_predict": 4096,
+    "num_ctx": 8192
+  },
+  "timeout": 180,
+  "model_cache": false,
+  "max_search_rounds": 1,
+  "max_queries": 1,
+  "max_total_queries": 1,
+  "max_model_calls": 2,
+  "top_k": 1,
+  "chunks_per_document": 1,
+  "fetch_fulltext": false,
+  "ollama_think": false
+}

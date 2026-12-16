@@ -81,6 +81,42 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(result['final'],{'verdict':'SUPPORTED','basis':'literature_only'})
         self.assertFalse(json.loads((self.root/'reviewed/summary.json').read_text())['full_acceptance_passed'])
 
+    def test_model_policy_preserves_all_verdicts_and_conflicts(self):
+        claim=json.loads(CLAIM.read_text())
+        for verdict,stances,expected in [
+            ('SUPPORTED',['SUPPORTS'],'SUPPORTED'),
+            ('REFUTED',['CONTRADICTS'],'REFUTED'),
+            ('INCONCLUSIVE',['SUPPORTS'],'INCONCLUSIVE'),
+            ('SUPPORTED',['SUPPORTS','CONTRADICTS'],'INCONCLUSIVE'),
+            ('SUPPORTED',['BACKGROUND'],'INCONCLUSIVE')]:
+            with self.subTest(verdict=verdict,stances=stances):
+                report={'input':claim['literature_input'],'status':'completed','verdict':verdict,
+                        'run_id':'model-policy-test','errors':[],
+                        'evidence':[{'evidence_id':str(i),'stance':stance,'quotes':[{'text':'Test fixture only.'}]}
+                                    for i,stance in enumerate(stances)]}
+                path=self.root/'literature.json';path.write_text(json.dumps(report))
+                args=self.args('--literature','saved','--literature-report',str(path),'--review-policy','model')
+                args.out=str(self.root/('run'+verdict+''.join(stances)))
+                self.assertEqual(self.runquiet(args),0)
+                result=json.loads((Path(args.out)/'judgment.json').read_text())
+                self.assertEqual(result['final']['verdict'],expected)
+                self.assertEqual(result['literature']['scope_assessment'],'MODEL_ONLY_NOT_HUMAN_REVIEWED')
+                review=json.loads((Path(args.out)/'review.json').read_text())
+                self.assertFalse(review['human_domain_validation'])
+
+    def test_model_policy_cannot_promote_empty_or_synthetic_quotes(self):
+        claim=json.loads(CLAIM.read_text())
+        report={'input':claim['literature_input'],'status':'completed','verdict':'SUPPORTED',
+                'run_id':'invalid-quotes','errors':[],'evidence':[
+                    {'evidence_id':'empty','stance':'SUPPORTS','quotes':[]},
+                    {'evidence_id':'synthetic','stance':'SUPPORTS','synthetic_demo':True,'quotes':[{'text':'Synthetic fixture.'}]}]}
+        path=self.root/'literature.json';path.write_text(json.dumps(report))
+        args=self.args('--literature','saved','--literature-report',str(path),'--review-policy','model')
+        self.assertEqual(self.runquiet(args),0)
+        result=json.loads((Path(args.out)/'judgment.json').read_text())
+        self.assertEqual(result['final']['verdict'],'INCONCLUSIVE')
+        self.assertEqual(result['literature']['applicable_evidence_ids'],[])
+
     def test_live_receipt_can_resume_after_review_and_rejects_tampering(self):
         import hashlib
         claim=json.loads(CLAIM.read_text());source=self.root/'prior';source.mkdir()

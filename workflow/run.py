@@ -224,6 +224,22 @@ def checked_literature(args, claim, out):
         raise Blocked('LITERATURE_INPUT', 'Literature report differs from the exact configured input')
     if report.get('status') not in ('completed', 'no_evidence') or report.get('errors') or report.get('demo_only'):
         raise Blocked('LITERATURE_EXECUTION', 'Literature must complete without demo evidence or execution errors; inspect literature.json')
+    if args.review_policy == 'model' and args.review:
+        raise Blocked('REVIEW_POLICY', 'Choose either a review file or model scope assessment')
+    if args.review_policy == 'model':
+        # Explicit opt-in: these are model-assessed candidates, not human-reviewed evidence.
+        selected = [e['evidence_id'] for e in report.get('evidence', [])
+                    if isinstance(e, dict) and isinstance(e.get('evidence_id'), str)
+                    and e.get('stance') in ('SUPPORTS', 'CONTRADICTS')
+                    and not e.get('synthetic_demo')
+                    and any(isinstance(q, dict) and isinstance(q.get('text'), str)
+                            and q['text'].strip() for q in (e.get('quotes') or []))]
+        claim['applicable_evidence_ids'] = selected
+        review = {'claim_id': claim.get('claim_id'), 'report_run_id': report.get('run_id'),
+                  'applicable_evidence_ids': selected, 'review_kind': 'MODEL_SCOPE_ASSESSMENT',
+                  'human_domain_validation': False,
+                  'limitation': 'Uses upstream model scope assessment; semantic applicability has not been independently reviewed.'}
+        write(out / 'review.json', review)
     if args.review:
         review = read_json(args.review)
         if review.get('claim_id') != claim.get('claim_id') or review.get('report_run_id') != report.get('run_id'):
@@ -235,7 +251,7 @@ def checked_literature(args, claim, out):
     valid_ids = {e.get('evidence_id') for e in evidence if isinstance(e, dict)}
     if not isinstance(reviewed, list) or any(not isinstance(i, str) for i in reviewed) or len(set(reviewed)) != len(reviewed) or not set(reviewed) <= valid_ids:
         raise Blocked('REVIEW_IDS', 'Reviewed IDs must be unique and present in this report')
-    if evidence and not reviewed and not args.review:
+    if evidence and not reviewed and not args.review and args.review_policy == 'manual':
         write(out / 'review-needed.json', {'claim_id': claim.get('claim_id'), 'report_run_id': report.get('run_id'),
               'applicable_evidence_ids': [], 'instruction': 'Review quoted evidence manually; list applicable IDs, or explicitly approve an empty selection. Resume a live run with --literature live --resume-literature RUN_DIR --review PATH, or replay with --literature saved.'})
         raise Blocked('EVIDENCE_REVIEW_REQUIRED', 'Evidence saved; manual applicability review is required before simulation')
@@ -276,6 +292,8 @@ def execute(args):
         write(out / 'fault.json', fault)
         simulation = simulation_result(spec, healthy, fault)
         lit = literature_result(claim, literature)
+        if args.review_policy == 'model':
+            lit['scope_assessment'] = 'MODEL_ONLY_NOT_HUMAN_REVIEWED'
         judgment = {'claim': claim, 'literature': lit, 'simulation': simulation, 'final': combine(lit, simulation)}
         write(out / 'judgment.json', judgment)
         write(out / 'effective-claim.json', claim)
@@ -315,6 +333,7 @@ def parser():
     p.add_argument('--literature-config')
     p.add_argument('--literature-report')
     p.add_argument('--resume-literature', help='Reuse a prior live report with matching hash receipt after manual review')
+    p.add_argument('--review-policy', choices=('manual', 'model'), default='manual', help='Explicit model-only scope assessment for unattended runs; does not claim human review')
     p.add_argument('--review', help='JSON: claim_id, report_run_id, applicable_evidence_ids')
     p.add_argument('--healthy-report')
     p.add_argument('--fault-report')
