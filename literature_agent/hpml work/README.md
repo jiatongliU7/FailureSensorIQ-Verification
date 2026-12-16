@@ -6,6 +6,24 @@
 
 [Download the figure as PDF](KV-cache-L4.pdf)
 
+## Experiment environment and timing
+
+| Parameter | L4 benchmark configuration |
+|---|---|
+| Hardware and precision | 1 × NVIDIA L4, BF16 model weights and compute, no quantization, KV cache dtype `auto` |
+| Model | `Qwen/Qwen2.5-7B-Instruct`, revision `main` (no immutable revision recorded) |
+| Serving stack | Python 3.10, vLLM 0.31.0 OpenAI-compatible server, PyTorch 2.13.0+cu132, Triton 3.7.1 |
+| CUDA | Both drivers reported CUDA 13.0 in `nvidia-smi`. PyTorch was built for CUDA 13.2 and the installed `nvidia-cuda-runtime` package was 13.2.75. The local `nvcc` version was not recorded. |
+| NVIDIA driver | 580.178.04 for cache OFF / claim first, then **580.196.07** for the remaining three settings |
+| Engine | `max_model_len=32768`, `gpu_memory_utilization=0.92`, TP/PP/DP each 1, chunked prefill enabled |
+| Server batching | Continuous batching. Inferred scheduler limits of `max_num_seqs=256` and `max_num_batched_tokens=2048` per scheduling step |
+| Client workload | One claim at a time. Five extraction requests with up to four in flight, followed by one synthesis request |
+| Generation | Temperature 0, `max_tokens=4096`, streamed responses with JSON schema constraints |
+
+**Batching.** The launch script left both scheduler limits unset. The values above follow the [vLLM 0.31.0 OpenAI server defaults for this GPU](https://github.com/vllm-project/vllm/blob/v0.31.0/vllm/engine/arg_utils.py#L2858-L2887). Actual batch sizes varied with demand and were not recorded. The [client manifest](metrics/off-claim_first/manifest.json) records the four extraction workers.
+
+**Warm-up.** Each setting started a fresh server. vLLM profiled the model, allocated the KV cache and warmed up the model before the client passed the server health check. Those three initialization steps took 29.02–29.49 seconds combined and were excluded from timing. The benchmark sent no separate warm-up requests. It timed all three passes of 80 claims, including the first request, and reused the same server across passes. With prefix caching enabled, later passes could reuse prefixes from earlier passes.
+
 ## Results
 
 Qwen2.5-7B-Instruct on vLLM 0.31.0 processed [80 pump claims](pump80.jsonl) three times under each setting. All four groups used the same ordered claim and candidate document IDs. The 960 attempts included 5,760 model requests and took 17.28 hours excluding server startup.
