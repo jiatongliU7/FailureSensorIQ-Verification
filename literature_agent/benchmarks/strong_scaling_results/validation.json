@@ -24,11 +24,12 @@
   "matlab_or_external_model_executed": false,
   "measurement_note": "Retained measurements ran after tests, dependency installation and wheel build finished. Earlier exploratory measurement directories were used while refining timing/in-flight-cancellation checks and are not pooled with this result.",
   "artifact_sha256": {
-    "summary.csv": "ce79070d2afd12d14f65d8b0b01ced617ece77de202c1b0f97a667da440077a6",
+    "summary.csv": "1daa4707e5539aa632297c51c1e9993b9a5e387f4c7c3dda9980040228106a72",
     "SUMMARY.md": "4ba3d57ea7e0bba80414e87324bfe18243cb3237e3ec3684f1b588ffbf95f383",
     "README.md": "0da7699c128a7699844dc7034698425ce038d103d78d94d5a9a03438c4678cd5",
     "scaling.png": "f18616ebb2c435dd77f9197d2d5c04089e7476d92dccd3d3b701cfcb8abb17a1",
     "scaling.pdf": "8155f798edf82a81aeb9cc5930180a4bf9d80f9d44948287e2696bacec1624e8",
     "runs.json": "5fe027b9f0d707d8362cc8d0a9dd9a00b9f45387eae5264b791a2f5a660b5726"
-  }
+  },
+  "published_csv_note": "CSV line endings normalized to LF for Git; all parsed measurement values are unchanged."
 }
