@@ -32,12 +32,15 @@ class HTTPModel:
             self.url = "http://localhost:11434" if settings.model_backend == "ollama" else "https://api.openai.com/v1"
         self.transport = transport or Transport(settings.timeout)
         self.identity = digest({"backend": settings.model_backend, "url": self.url, "model": self.model,
-                                "format": settings.response_format, "extra": settings.model_extra})
+                                "format": settings.response_format, "extra": settings.model_extra, "ollama_think": settings.ollama_think})
 
     def generate(self, messages, schema):
         if self.settings.model_backend == "ollama":
             options = {"temperature": 0, **self.settings.model_extra}
-            reply = self.transport.json(self.url + "/api/chat", payload={"model": self.model, "messages": messages, "format": schema, "stream": False, "options": options})
+            payload = {"model": self.model, "messages": messages, "format": schema, "stream": False, "options": options}
+            if self.settings.ollama_think is not None:
+                payload["think"] = self.settings.ollama_think
+            reply = self.transport.json(self.url + "/api/chat", payload=payload)
             if not isinstance(reply, dict) or reply.get("done") is not True or reply.get("done_reason") == "length":
                 raise RuntimeError("Incomplete Ollama generation")
             text = (reply.get("message") or {}).get("content")
