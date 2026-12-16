@@ -209,3 +209,20 @@ Hashes bind the supplied receipt to the files; they do not authenticate an
 operator or certify physical validity. Plain saved reports cannot claim this
 export status. Pair with live or hash-resumed live literature and manual review
 for `LIVE_WITH_NATIVE_EXPORT` acceptance, without requiring desktop MATLAB.
+
+## Local Ollama service
+
+A project-local Ollama installation can be restarted with
+`./workflow/start_ollama.sh`. It binds 127.0.0.1:11434, stores weights under the
+ignored `.runtime/models` directory, and disables Ollama cloud inference. Set
+`OLLAMA_EXECUTABLE` when using an existing official installation elsewhere.
+Keep the terminal running while verifying literature. The runtime executable
+and multi-gigabyte weights are local installation artifacts, not Git content.
+
+`ollama.local.example.json` selects Qwen3 4B and a bounded one-document/two-call
+run against a genuine local corpus. Its corpus path must exist; it is not a
+fallback to the repository's synthetic demo. Model inference, evidence syntax
+validation and independent applicability review remain separate steps. An
+article describing general imbalance does not establish this project's exact
+OP05/L1/X-axis claim. More papers and held-out evaluation are required for any
+scientific performance claim.
