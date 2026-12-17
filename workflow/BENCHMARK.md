@@ -82,7 +82,44 @@ Their durations cannot be added to predict wall time. The 70.3% reduction in
 request TTFT and 4.86% reduction in claim time have different denominators.
 The L4 claim measurement excludes simulation and joint judgment.
 
-## Collect a controlled CUDA comparison
+## GPU profiling on NVIDIA L4
+
+![OP05 CUDA kernel activity with prefix caching off and on](l4_profile/OP05-L4.png)
+
+The cache reused 576 of 636 prompt tokens (90.57%). In the 64-token run,
+decoding accounted for 95.56% of baseline GPU kernel time. Prefix caching
+saved 101.61 ms on the first step and 1.89 ms on the next 63 steps combined.
+
+| GPU kernel activity | Cache off | Cache on | Reduction |
+|---|---:|---:|---:|
+| Single-token run | 163.31 ms | 63.77 ms | 60.95% |
+| First step of the 64-token run | 165.34 ms | 63.73 ms | 61.46% |
+| Decode steps 2–64 | 3,557.06 ms | 3,555.17 ms | 0.05% |
+| Entire 64-token run | 3,722.40 ms | 3,618.90 ms | 2.78% |
+
+We collected one trace per setting on an NVIDIA L4 with driver 580.196.07,
+PyTorch 2.13.0+cu130 and vLLM 0.31.0. The prompt hash matched across all
+four traces. The 64-token outputs first differed at token 48. Restricting
+the comparison to matching decode steps 2–47 gives 2,597.53 ms off and
+2,595.63 ms on. These measurements show where the GPU spent time in this
+example. They do not estimate run-to-run variability or memory bandwidth.
+
+### Reproduce the figure without a GPU
+
+The [four worker traces](l4_profile/results/) retain CUDA kernel events only.
+They omit host metadata, file paths and CPU activity. Each directory includes
+the run metadata and generated token IDs. See the [kernel totals](l4_profile/results/kernels.json)
+and [stage timings](l4_profile/stages.json). The analysis uses the end of
+each `_post_update_kernel` as a step boundary and checks that the summed
+step times match the union of kernel intervals for the full run.
+
+Run from the repository root in an environment with Matplotlib installed.
+
+```bash
+python workflow/l4_profile/analyze.py
+```
+
+### Collect a new CUDA comparison
 
 On a dedicated L4 with vLLM 0.31.0, CUDA-enabled PyTorch and CUPTI, run from
 the repository root. Each command starts a fresh Qwen2.5-7B-Instruct BF16
@@ -111,4 +148,4 @@ Do not interpret profiled times as uninstrumented latency.
 
 This is a mechanism check with one OP05 prompt and fixed lengths. The
 archived six-request workload used different documents and concurrency.
-Its raw prompts and GPU traces are unavailable. No CUDA traces are bundled.
+Only the separate OP05 experiment includes CUDA traces. The original 80-claim benchmark recorded client timings and sampled GPU activity.
