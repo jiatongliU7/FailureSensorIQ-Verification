@@ -272,11 +272,15 @@ def execute(args):
         if not check['ready']:
             summary['issues'] = check['issues']
             raise Blocked('PREFLIGHT', 'Required configuration is missing; see preflight.json')
+        tick = time.monotonic()
         literature = checked_literature(args, claim, out)
+        summary['literature_s'] = time.monotonic() - tick
         summary['stages'].append({'stage': 'literature', 'status': 'OMITTED_EXPLICITLY' if literature is None else literature['status'], 'resumed_live_report': bool(args.resume_literature)})
         spec = claim['simulation']
         if args.simulation == 'mcp':
+            tick = time.monotonic()
             healthy, fault = asyncio.run(mcp_pair(spec, args.timeout))
+            summary['mcp_s'] = time.monotonic() - tick
         elif args.simulation == 'matlab':
             healthy, fault = matlab_pair(spec, out, args)
         elif args.simulation == 'online-export':
@@ -290,11 +294,13 @@ def execute(args):
             healthy, fault = read_json(args.healthy_report), read_json(args.fault_report)
         write(out / 'healthy.json', healthy)
         write(out / 'fault.json', fault)
+        tick = time.monotonic()
         simulation = simulation_result(spec, healthy, fault)
         lit = literature_result(claim, literature)
         if args.review_policy == 'model':
             lit['scope_assessment'] = 'MODEL_ONLY_NOT_HUMAN_REVIEWED'
         judgment = {'claim': claim, 'literature': lit, 'simulation': simulation, 'final': combine(lit, simulation)}
+        summary['judge_s'] = time.monotonic() - tick
         write(out / 'judgment.json', judgment)
         write(out / 'effective-claim.json', claim)
         summary['final'] = judgment['final']

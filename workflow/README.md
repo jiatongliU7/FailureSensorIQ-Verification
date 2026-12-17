@@ -1,5 +1,7 @@
 # Literature and pump verification
 
+See the [OP05 latency comparison and L4 profiling instructions](BENCHMARK.md).
+
 Run the decision layer from the repository root with Python 3.11 or later.
 For the exact branch rules and merge table, see [judgment logic](JUDGMENT.md).
 For the integrated CLI, exact MCP adapter, dependency installation, preflight,
