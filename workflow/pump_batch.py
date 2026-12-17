@@ -220,13 +220,25 @@ def main():
         action="store_true",
         help="Serial full-scan Verify with a dedicated uncached vLLM server",
     )
+    parser.add_argument(
+        "--resume-control",
+        action="store_true",
+        help="Resume the serial expanded run from a verified checkpoint",
+    )
     args = parser.parse_args()
+    if args.resume_control and (not args.control or args.mode != "expanded"):
+        parser.error("Only the serial expanded control can be resumed")
     if args.control and (not args.vllm or args.workers != 1 or args.prepare != "skip"):
         parser.error("Control requires --vllm, --workers 1 and --prepare skip")
     if args.name and not args.name.replace("_", "").replace("-", "").isalnum():
         parser.error("Use a simple run name")
     directory = OUT / (args.name or args.mode)
-    directory.mkdir(exist_ok=False, parents=True)
+    if args.resume_control:
+        checkpoint = json.loads((directory / "results.json").read_text())
+        if not 0 < len(checkpoint["rows"]) < 80:
+            raise ValueError("Expected a partial batch")
+    else:
+        directory.mkdir(exist_ok=False, parents=True)
     tick = time.monotonic()
     source = ROOT / "literature_agent/hpml work/pump80.jsonl"
     if (
@@ -264,7 +276,11 @@ def main():
     cfg.max_model_concurrency = 1
     cfg.max_search_concurrency = args.workers
     if args.vllm:
-        save(directory / "prefix_start.json", prefix_metrics(args.vllm))
+        counters = prefix_metrics(args.vllm)
+        if args.control and counters["vllm:prefix_cache_hits_total"]:
+            raise ValueError("Use a dedicated server without prefix caching")
+        if not args.resume_control:
+            save(directory / "prefix_start.json", counters)
         cfg.model_key_env = "PUMP_VLLM_KEY"
         cfg.model_backend = "openai_compatible"
         cfg.model_base_url = args.vllm
@@ -275,7 +291,11 @@ def main():
     else:
         ensure_model(cfg)
     cfg.validate()
-    save(directory / "settings.json", vars(cfg))
+    if args.resume_control:
+        if vars(cfg) != json.loads((directory / "settings.json").read_text()):
+            raise ValueError("Changed server or inference settings")
+    else:
+        save(directory / "settings.json", vars(cfg))
     agent = LiteratureAgent(cfg, model=DocumentFirst(cfg), providers=[index])
     if args.control:
         from contextlib import contextmanager
@@ -292,7 +312,11 @@ def main():
 
         agent.store.connect = fresh_connection
     data = asyncio.run(relations(claims))
-    save(directory / "mcp.json", data)
+    if args.resume_control:
+        if data != json.loads((directory / "mcp.json").read_text()):
+            raise ValueError("Changed simulation archive")
+    else:
+        save(directory / "mcp.json", data)
     print(
         "Ready",
         len(data),
@@ -302,7 +326,19 @@ def main():
         flush=True,
     )
     rows = []
-    for offset in range(0, len(claims), args.workers):
+    if args.resume_control:
+        rows = checkpoint["rows"]
+        for c, row in zip(claims[: len(rows)], rows, strict=True):
+            q = c["question_id"]
+            raw = json.loads((directory / (q + ".json")).read_text())
+            if row != judge(c, raw, data[q]):
+                raise ValueError("Invalid checkpoint for " + q)
+        save(
+            directory / "resume.json",
+            dict(completed=len(rows), prior_s=checkpoint["wall_s"]),
+        )
+        tick -= checkpoint["wall_s"]
+    for offset in range(len(rows), len(claims), args.workers):
         group = claims[offset : offset + args.workers]
         reports = [agent.verify(group[0])] if args.control else agent.batch(group)
         for c, r in zip(group, reports, strict=True):

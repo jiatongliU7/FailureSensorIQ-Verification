@@ -93,3 +93,16 @@ This measures the bundle. It cannot attribute a fraction to each contributor.
 Prepare is independent and excluded from both elapsed times. Its live
 parameter probe is capped at four candidates per passage and two calls per
 relation. It cannot establish complete parameter coverage.
+
+When a VM must restart, preserve the entire partial control directory.
+Restart the same server with caching disabled, then repeat the original
+control command with `--resume-control`. The runner checks the configuration,
+archive and saved decisions before continuing. The timer includes the new
+preflight but excludes time offline and model loading.
+
+With the original optimized stdout in `optimized.log`, generate the paired
+data after running both comparisons.
+
+```sh
+python -m workflow.ablation_pump local_runs/integrated/cloud_control local_runs/integrated/paired optimized.log
+```

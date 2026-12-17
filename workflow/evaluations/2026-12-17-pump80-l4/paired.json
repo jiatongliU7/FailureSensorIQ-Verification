@@ -1,0 +1,1628 @@
+[
+ {
+  "id": "PA003",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "633469dc3cfd0511e587d58b013e7816f101d80c00263975ce3d449125def7f2",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 2,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 2,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA009",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "41a1a2d3a79a217b9462319c273f0ce888d64e84da14f58cecda41c0ddfce1a8",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "literature_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "literature_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA013",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "63a79eed7e1e807322d0731e44b8642d8ce4d7b50ec1a6b04adb1ad7f32b8228",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA019",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "57e0a798d2e3b8d631f4c20e5204e1fb2c7fd1912b794dcc8f28e69cbf1c96fa",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA020",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "dce55771d869d86f06823dd056b6011af14b2661da9373ebe2b825c608bdd22b",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA029",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "01101ae84ade7c6d993224116f5bd772699b69aa46dd39575f2434fa07bcc03e",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA033",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "2905664ce0395e5a43c94f029c4eecdf4224375d9298ba6162cd232bc6c40073",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA053",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "b83a87f875d0d24e9624176bad7aad370511228b6cf10fae6ee0c72b562fa978",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA059",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "7b7bdf96bcecab191a4f3791a8d51399f8c4db6d4140580b4f5a7cb881c9cb1f",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA073",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "ab4046ff26c3acaa550294493ad0012d41f854e597323a0587195f57f2ac4dbc",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA004",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "42ebce4854f689bea0ad24a76a3db3d701cb2e8da85bf85bd904190d4b87fd9d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA014",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "bd9917da93e91832216fd2bf332319103ce4e9f38c9d216e68dc661b767da60a",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA024",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "6f6b210475972500b1f76f6d8c53f3f19f2ea4974dad1275421cf92ff7fabf12",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 2,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA034",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "368cbedeadd0d78cdc73d8a32098e756886b4bb0eb7ad646b6dae9b908c0308a",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA054",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "bb76dc23c45c282eec770504d63bf0e3b0618c487525e07c82bb9024c24deeaf",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA064",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "496f1d348cab7b7dad0649e1e7326142c83e700a0960dd120b5bf3834e35a0a0",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA025",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "6957225ae6e44a8b8c9f4f20e0a4cbbfc96894b5fa7530a2d4e7e50334f2722d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA027",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "56ef8bd91f203569c29fb7431a389a9bf9867a626fcb7c0306614874863b2b3d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA043",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "f792f4f29d270c8cc65fd6cbb5b4fd1bcd57ece81d71a1f064b04c9746c8a4ae",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA045",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "15c882dc845d74726b43f01c1af017cdbb4b4cf3bad6ed919d11c1e9f325ff4a",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA047",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "f792f4f29d270c8cc65fd6cbb5b4fd1bcd57ece81d71a1f064b04c9746c8a4ae",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA001",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "8a72a1439aabf4c166b571af07d1a45a1b9a6e2e39cdbcff7b8d85b0c67d33b7",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "RuntimeError"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "RuntimeError"
+   ]
+  }
+ },
+ {
+  "id": "PA011",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "1c358f30dd6f89e3ece6296160f0f45064a54eba72b6559ccd8c52c7df7b082b",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA021",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "e45d0aaf948886b8ca2a0e8b38e3dbef2ce822d5595eb01c791906e852f75972",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA061",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "1b3e4383c7113d2e9292132728fb40e233ed8d36cf09ff198485c9c5daa8d8ed",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA071",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "f4b49d96f65aa2023ab6288d0b115c654e04a6121c85198c3e07b8315a2000b5",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 2,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 2,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA057",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "a5b22a77f97ebd2691c518a63a86bd350f3924662148d97b2706e9580c5fd3e7",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA063",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "996132251f98126b532fbe529bced55caa086c3ffb084f7d528f8da78faaee6b",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA067",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "0812b522fd8741c6e24cb993d0de94e8ecd5f91db24779cfe0d804ddbf2ad9be",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA068",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "53ebf018ada253706df535a6ceeee4638483bf7429ab6b844013519ec983092e",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 2,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 2,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA077",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "39817066e0cd7e7e8af343c8791edb18f9396db4812ebce33de1d304d3f362a5",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA062",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "f307e34aa9152fb3977e2d34620e0d4dc96e2cf5382c7c25b060a9c6a05e883c",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA066",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "10176c309a1e42e37ef8d3f2b26b676a100c1f49e37984cd72482da4b60e190d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA069",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "5c2b9cdb56b8a0d32c733c1ff17d15dfd41e75fb1d8f28cba8953971115cd33e",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA017",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "3a4d4f174eeae48b63049794ad3f1a18b9d42c2a49bb22f6d980b005ca1b10f4",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA035",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "5753c881891cc252a430b441ac8d9536d111590282cb27d5700d9af71bd19cf5",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA036",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "6eb5c0410ca585fa5ba9c60e545875bdb19c4f89f4505ad020f49fc3fb68494b",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA037",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "fb3ae95f90257b24a5127cc23bb2a75339e4d74c08f82198cdc029a5ebc4041c",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA040",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "4c85519bbeee5aa572fbb769445e96b66f8b89cdee0b7cb81ed9860ece8d411d",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "literature_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "literature_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA005",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "d12f5aca0016098aef74a435ab9824cdfe8d89946fc7a46976d1f159e21e54be",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA007",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "17570dd3259249c5668f35a29a58fe75e9f0417dced16d79b369a2ccfc14e933",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA055",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "ff4153977ae01cd2968131948657af372222c01f11bc8dfe7b8eea3b18b796ee",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA012",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "85395b3b684abaf20b042ec9924102943294ed9c0f9e94b7440c2f4160e6b43d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA015",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "85395b3b684abaf20b042ec9924102943294ed9c0f9e94b7440c2f4160e6b43d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA046",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "b6b318246cbdcdc4655e2b3422a64b882abcdc2d1873fdfdae748cc74ec5fbab",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA048",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "99dfed45f746f4ddf65f9f3901cd814ab734147928622892d8640b4ef76d6b1a",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA049",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "bca647856a3992a0bc02196d9f1e3bae0048074d15ce0f240f4c20ec5413e054",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA050",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "90e951e635c0c1bed5165b6d24f267c95dd656e21b5d743961372af2e35ba69b",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA041",
+  "reference": "SUPPORTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "30e13ce68dbd208b1db3f7a3c45cbf45a3901a596f9a9f4ac804073476185606",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA051",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "6d7faa068b65f1872e3a6840055cf7c8fc68bc417785e952d24fa4dd0d124c07",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA060",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "d6165349ca1a0896a22716759125672a3fa3bb6d3e781e5e838ae570422a448e",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA052",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "6db5cb1ea0cb41993d6cd637923fa846508c993bb97a347e2426a040f3f835d4",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA002",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "0123af485fe5bb90f88954196572fbbf1de84c9c2d5cf7be50503b63eda540b1",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA032",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "3428619e71402b12c9f8516236ddbb6aec427cfdb410ed1b0295ba24070dbb46",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA038",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "52d20d47e162bcb8893b16512b9b7006ba125382934c9bf695036385f9f07e89",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA070",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "d0502fd35982c7850bc21309b8df36c24e4db8fcfcd859df750a6ef7da7a4b3d",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA058",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "48a64294dc74a1d47150e08f525fdd906c3b7967afcf5ba475a30a44f772878c",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA078",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "cd067f107be7a6d2e5c8f4651f1fb89b0a6ae751dd2d1efe025b930333daa875",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA079",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "2ff2e0f3fc47cff13750f8ee2e7b08926acf6a0da06b470ee76bcee1fd57fcc3",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA065",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "0a1b4325eec588ef76efe1862061857f40d409d8df4047fff596e0d89b1692d3",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA075",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "666dd537dba7dfde6238f5b378a8e3b9d7ed7e5d27fad191f5c31260e8da4e91",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA006",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "44d1b39f9e6a2b6bc7879913f11cd42632650f39f08c7128576c0405ed898281",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA056",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "5259689b3fdf9983b8681bc8bf77c6386c789577d358e085cd55ab0be1b2f795",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA022",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "8cf61d6714f9cd95da148ec3813067d9f01e3060f5cf988c2b37a1f3067b9b50",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA008",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "532b8919a321cda7f5f4184d2a5e341421e6f528d48a471bcc2b54b1ab603f40",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA010",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "8c7f61d97a877995967a3cab2a9b8d5005e8d3ef409ea80860f9b3e161601aa8",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA076",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "12dc8772918fa2e3f6ca67dc0f9436e518b8b794d148911fe94c101ae084f765",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA031",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "48b78ee8d7375783aa75f3575d394b29de3bd7fa73605827f88644423caac7cc",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA023",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "35d002bf6ac72ceae0e4a290d2190f0d6e95068f3854597ca4ce5a85afcc9d68",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "ERROR",
+   "basis": "execution_failed",
+   "calls": 3,
+   "errors": [
+    "invalid_model_output"
+   ]
+  }
+ },
+ {
+  "id": "PA042",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "753ee0005b7c67ad8ccecb87aec9f512e81af91c7bbcd57bf3c3c29a1d52f394",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA039",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "c3d8e83a8032a5be2f98a4c26bb4e4f457cd011b80077e33cfee8b23edcd214f",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA044",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "b69d591a2d5e4c3648cb68d79fbb9689ed2722efb3f51cbcc98b0959652f4e84",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA018",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "d16fcbc2ac546299c6689d904a5f1029df62e29a470d257913049d16d88bda14",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA072",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "dfcf789c508cae4c713bc149d2f46dd8877275405ecf74f50afcee5fe70d1227",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA080",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "6b257d9763dc280e3d3f1d0762216d876b4c1585839c975a7b5a1b96ee35df71",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "SUPPORTED",
+   "basis": "agreement",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA026",
+  "reference": "SUPPORTED",
+  "simulation": "SUPPORTED",
+  "evidence_sha256": "663735f695837147efa9bcf43161e9b4321a9c2f3c1cbc4e2550f17ce1492d11",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "SUPPORTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA030",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "406fceb871edeb26c338fd561e3e4255446d52bd9027287446f4028f631e70a8",
+  "optimized": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 2,
+   "errors": []
+  },
+  "control": {
+   "literature": "SUPPORTED",
+   "verdict": "INCONCLUSIVE",
+   "basis": "conflict",
+   "calls": 2,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA028",
+  "reference": "SUPPORTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "d6ddc49398fe608d55e38d4f30682458b94fca4c156150465b9d070e3fbccd45",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA074",
+  "reference": "REFUTED",
+  "simulation": "INCONCLUSIVE",
+  "evidence_sha256": "e8bc8edf658ecbc26ab9ae9461013c8a14a84747431123e5c63944a985b52978",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "INCONCLUSIVE",
+   "basis": "insufficient_evidence",
+   "calls": 3,
+   "errors": []
+  }
+ },
+ {
+  "id": "PA016",
+  "reference": "REFUTED",
+  "simulation": "REFUTED",
+  "evidence_sha256": "54e4880c70c2b069493329a6afd258308a6eb5332cb1041e8cd585d39345c878",
+  "optimized": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  },
+  "control": {
+   "literature": "INCONCLUSIVE",
+   "verdict": "REFUTED",
+   "basis": "simulation_only",
+   "calls": 3,
+   "errors": []
+  }
+ }
+]

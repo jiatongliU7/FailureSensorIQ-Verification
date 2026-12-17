@@ -1,0 +1,42 @@
+{
+ "optimized": {
+  "n": 80,
+  "wall_s": 1335.8444378299998,
+  "counts": {
+   "REFUTED": 38,
+   "SUPPORTED": 9,
+   "INCONCLUSIVE": 27,
+   "ERROR": 6
+  },
+  "matches": 34,
+  "decisive": 47,
+  "coverage": 0.5875,
+  "agreement": 0.425,
+  "agreement_when_decided": 0.723404255319149,
+  "calls": 235
+ },
+ "control": {
+  "n": 80,
+  "wall_s": 3534.0452228390004,
+  "counts": {
+   "REFUTED": 37,
+   "SUPPORTED": 9,
+   "INCONCLUSIVE": 27,
+   "ERROR": 7
+  },
+  "matches": 34,
+  "decisive": 46,
+  "coverage": 0.575,
+  "agreement": 0.425,
+  "agreement_when_decided": 0.7391304347826086,
+  "calls": 236
+ },
+ "speedup": 2.64555147497552,
+ "elapsed_reduction": 0.6220069768216272,
+ "changed": [
+  "PA053"
+ ],
+ "both_completed": 73,
+ "changed_when_both_completed": [],
+ "literature_changes_when_both_completed": []
+}

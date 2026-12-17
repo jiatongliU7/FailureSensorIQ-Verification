@@ -22,6 +22,8 @@ This work complements the public [FailureSensorIQ](https://github.com/IBM/Failur
 
 ## Decision workflow
 
+[Pump80 paired L4 evaluation](workflow/evaluations/2026-12-17-pump80-l4/) compares serial and optimized Verify on the same GPU. The optimized run took 22m 16s versus 58m 54s (2.65×). All 73 jointly completed decisions agreed across runs.
+
 For a fresh local literature model call plus fast archived pump MCP and joint
 judgment, run **`./workflow/auto.sh`**. Requires Python 3.11+ and official Ollama;
 the command sets up Python dependencies and downloads the model on first use.
