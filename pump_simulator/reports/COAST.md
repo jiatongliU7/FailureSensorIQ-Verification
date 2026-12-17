@@ -1,22 +1,22 @@
-> 最终交付整理：原始报告及逐槽明细在本地归档；本文件保留验收结论和数值。原报告 SHA-256：`5081af1e32dd63e2225498875abcc97f9fe61bc2c44c6129976543bd19e7cde0`。
+> The local archive retains the original report and individual records. Original SHA-256: `5081af1e32dd63e2225498875abcc97f9fe61bc2c44c6129976543bd19e7cde0`.
 
-# 准静态滑行单轮结果
+# Quasi-static coast-down results
 
-本轮实际滑行成功，资格工况为OP03/06/09。三者九种NPSHr情景×两种惯量共54条全部达到5%初速；其余6工况名义情景因高等效流量NPSHr参考缺失退出，t5=null。未扩大高流参考域，未放宽1 m余量或其他物理守卫。
+All 54 runs across OP03, OP06 and OP09 reached 5% of initial speed under nine NPSHr scenarios and two inertias. The remaining six nominal points lacked a high-flow NPSHr reference and returned null t5. The 1 m margin and reference domain stayed fixed.
 
-## 健康结果（实际事件时间，不是程序耗时）
+## Healthy event times and computation times
 
-|工况|标称惯量t5 / s|高惯量t5 / s|情景完成|标称单次计算 / s|
+| Point | Nominal inertia t5 (s) | High inertia t5 (s) | Completed | Nominal runtime (s) |
 |---|---:|---:|---:|---:|
 |OP03|16.273399|31.753193|18/18|2.108|
 |OP06|15.367803|30.338059|18/18|1.583|
 |OP09|14.508192|28.985237|18/18|1.758|
 
-（图：健康滑行曲线，保存在本地归档）
+The healthy curves remain in the local archive.
 
-同一惯量下九个NPSHr情景的t5完全相同，是因为这些情景仅影响准入守卫，未引入汽蚀反馈；所有情景通过时不会改变动力学。不能据此断言真实汽蚀没有影响。除NPSHr/惯量外的完整参数敏感性区间未完成。
+At fixed inertia all nine NPSHr scenarios gave identical times because they only affect eligibility. The model excludes cavitation feedback. Full sensitivity intervals remain unavailable.
 
-|工况|退出原因|最低已合格转速 rad/s|本次计算 / s|
+| Point | Exit reason | Lowest qualified speed (rad/s) | Runtime (s) |
 |---|---|---:|---:|
 |OP01|NPSHR_REFERENCE_UNAVAILABLE|211.192225|0.235|
 |OP02|NPSHR_REFERENCE_UNAVAILABLE|185.064727|0.316|
@@ -25,40 +25,40 @@
 |OP07|NPSHR_REFERENCE_UNAVAILABLE|278.297940|0.118|
 |OP08|NPSHR_REFERENCE_UNAVAILABLE|247.798920|0.246|
 
-## L3故障请求
+## L3 fault requests
 
-八类×三个资格工况共24个独立请求：实际积分6条（叶片缺损及端面膜摩擦），18条依赖缺失路径而返回STRUCTURE_NOT_APPLICABLE、t5=null。没有用18条健康复制轨迹制造“测不出”。叶片只包含登记的水力切割、质量、惯量；端面只包含膜摩擦，瞬态外泄网络端口尚未实现，严格为机制代理。
+Of 24 requests, six integrated blade damage or seal friction. The other 18 returned STRUCTURE_NOT_APPLICABLE with null t5. The blade path covers hydraulic trimming, mass and inertia. The seal path covers film friction only because the transient leakage port is missing.
 
-|路径|工况|t5 / s|相对健康Δt5 / s|输出层级|
+| Path | Point | t5 (s) | Change from healthy (s) | Output class |
 |---|---|---:|---:|---|
-|blade|OP03|16.488620|+0.215221|可推导输出|
-|face|OP03|17.477769|+1.204371|机制代理|
-|blade|OP06|15.586125|+0.218322|可推导输出|
-|face|OP06|16.515194|+1.147391|机制代理|
-|blade|OP09|14.736707|+0.228515|可推导输出|
-|face|OP09|15.604018|+1.095826|机制代理|
+|blade|OP03|16.488620|+0.215221|Derived|
+|face|OP03|17.477769|+1.204371|Mechanism proxy|
+|blade|OP06|15.586125|+0.218322|Derived|
+|face|OP06|16.515194|+1.147391|Mechanism proxy|
+|blade|OP09|14.736707|+0.228515|Derived|
+|face|OP09|15.604018|+1.095826|Mechanism proxy|
 
-上述差值仅描述本轮名义模型响应。TIME输出类在冻结PB/OA方案中无已就绪筛选/共享设计，本轮不能擅自用NPSH情景替代全参数区间，故r_lo/r_hi=null。端面膜摩擦即使效应大，也不能越过机制代理限制。实际资格域仅OP03/06/09；正式稳健判定有效条件尚未成立。
+These nominal differences cannot substitute for full sensitivity intervals. TIME lacked a ready shared screening design at this stage. Both ratio limits remain null. The seal result stays a proxy regardless of magnitude.
 
-|关系|故障|数据集标签|物理结果|科学判定|
+| Relation | Fault | Dataset label | Physical result | Verdict |
 |---|---|---|---|---|
-|PA001|轴承局部外圈缺陷|有关|NO_MODELED_PATH|INCONCLUSIVE|
-|PA011|轴承均匀间隙磨损|有关|NO_MODELED_PATH|INCONCLUSIVE|
-|PA021|叶片外缘局部缺损|有关|INCONCLUSIVE|INCONCLUSIVE|
-|PA031|机械端面密封均匀开隙|无关|INCONCLUSIVE|INCONCLUSIVE|
-|PA041|叶轮几何偏心|有关|NO_MODELED_PATH|INCONCLUSIVE|
-|PA051|联轴器不对中|无关|NO_MODELED_PATH|INCONCLUSIVE|
-|PA061|支撑刚度降低|无关|NO_MODELED_PATH|INCONCLUSIVE|
-|PA071|质量不平衡|无关|NO_MODELED_PATH|INCONCLUSIVE|
+|PA001|Outer-race defect|Positive|NO_MODELED_PATH|INCONCLUSIVE|
+|PA011|Bearing clearance wear|Positive|NO_MODELED_PATH|INCONCLUSIVE|
+|PA021|Blade tip loss|Positive|INCONCLUSIVE|INCONCLUSIVE|
+|PA031|Uniform seal opening|Negative|INCONCLUSIVE|INCONCLUSIVE|
+|PA041|Impeller eccentricity|Positive|NO_MODELED_PATH|INCONCLUSIVE|
+|PA051|Coupling misalignment|Negative|NO_MODELED_PATH|INCONCLUSIVE|
+|PA061|Reduced support stiffness|Negative|NO_MODELED_PATH|INCONCLUSIVE|
+|PA071|Mass unbalance|Negative|NO_MODELED_PATH|INCONCLUSIVE|
 
-## 验收与耗时
+## Acceptance and timing
 
-组件自检82/82；交付审计30/30。9个名义健康/故障案例分别检查保存间隔与有效最大步长；最大两项时间误差之和为1.03656203e-06 s，小于逐成员0.0081001 s预算（两成员合计≤冻结TIME常数项0.162002 s的0.1倍）。原2→1 s最大步长检查受1 s保存网格限制，非独立加密；审计如实识别后，新增一次0.5 s有效步长检查，保存仍1 s，旧收据保留。该补充未改变任何物理参数、阈值或故障情景，未进行第二轮参数搜索。
+All 82 component checks and 30 delivery checks passed. Nine cases used independent storage and step checks. The largest summed time error was 1.03656203e-06 s against 0.0081001 s per member, with a pair budget of 10% of 0.162002 s. The original 2-to-1 s refinement was limited by the 1 s output grid. A 0.5 s step check retained 1 s storage and preserved original receipts and parameters.
 
-共93次真实积分：60条健康设计、6条名义L3、27条数值检查；不含18条结构不适用请求。完成t5的单条计算耗时1.235–2.108 s，中位数1.518 s；主批次126.212 s，补充数值审计14.709 s。每条初始化、积分、后处理、存盘时间见CASE_TABLE.csv。
+The 93 integrations included 60 healthy runs, six L3 runs and 27 numerical checks. Completed runs took 1.235–2.108 s (median 1.518 s). The main batch took 126.212 s and the additional audit took 14.709 s. CASE_TABLE.csv records phase times.
 
-径向/轴向力闭合最大残差分别2.84e-14/5.68e-14 N；旋转/热能量方程残差分别8.17e-13/4.12e-13 W。未提交反流或倒转状态；止回阀事件保留原始时间。没有振动窗口，没有冲击能量或动载损耗代理。
+Peak radial and axial residuals were 2.84e-14 and 5.68e-14 N. Rotational and thermal residuals were 8.17e-13 and 4.12e-13 W. No reverse flow or rotation was committed. Check-valve event times were preserved. The model omitted vibration windows, impact energy and dynamic-load proxies.
 
-旧物理文件与冻结协议未改，旧结果全部保留。新QS健康初态独立配平；参数demo，realPumpValidated=false，未升级CWRU证据。OUTPUTS.json包含可信度字段，失效输出为null；原MAT及CASE_TABLE审计字段未经全程可信度过滤，不能把无效前缀当作完整输出。SHA256SUMS和RAW_ARTIFACT_INDEX.json分别登记交付及原始结果。
+Healthy states were independently balanced. Parameters remain illustrative, realPumpValidated=false and CWRU scope unchanged. Use qualified OUTPUTS.json values. Raw MAT and CASE_TABLE records may contain invalid prefixes. SHA256SUMS and RAW_ARTIFACT_INDEX.json index the deliverables and raw results.
 
-TIME后续已登记V8-S1-v1.4-TIME独立敏感性；尚未运行步骤5，无证据升级。
+The later V8-S1-v1.4-TIME registration specifies independent sensitivity analysis. This run preceded Stage 5.

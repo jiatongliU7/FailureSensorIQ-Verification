@@ -1,25 +1,25 @@
-# 57 个真实泵仿真案例的并行后处理
+# Parallel signal processing across 57 pump simulations
 
-**最快配置为 8 进程、size priority。** 对同一批 57 个案例，原版串行 NumPy 用时 19.39 秒，最快配置用时 5.21 秒，吞吐量从 2.94 增至 10.93 个案例每秒。三轮取中位数。所有主结论限定在四通道加速度频谱处理，未执行 MATLAB 物理求解。
+**The fastest configuration used 8 processes with size priority.** Median batch time across three runs fell from 19.39 s with serial NumPy to 5.21 s. Throughput rose from 2.94 to 10.93 cases/s. These measurements cover four-channel acceleration spectra and exclude MATLAB solves.
 
-![批处理耗时](performance.png)
+![Batch duration](performance.png)
 
-## 性能变化来自哪里
+## What changed
 
-1. **串行计算**。SciPy 单线程 FFT 配合原地去均值后，耗时 17.69 秒，相对原版节约 8.8%。这两个改动一起测试。
-2. **固定 8 个进程**。静态分块 5.87 秒，按文件顺序动态领取 5.72 秒，按波形长度优先 5.21 秒。长度优先相对静态节约 11.1%，相对普通动态队列节约 8.9%。这个比较隔离了调度策略的影响。
-3. **资源取舍**。长度优先从 4 到 8 进程，批耗时从 5.64 到 5.21 秒。加上每轮建池预热，分别为 6.17 和 5.98 秒。对单次执行应参考含建池的数字。该数字仍不包括安装、下载、首次冷读和退出清理。
-4. **独立的双轴包络实验**。对同一站点的 X 和 Y 轴，原版计算两次双通道频谱，改版复用一次。57 例逐例配对耗时比的中位数为 1.99×，每例每种方法各一次，六个峰值记录全部一致。固定 140 Hz 用于检验计算等价性，不能解释成各台泵的真实故障频率。该实验与普通 FFT 测试独立，两个倍数不能相乘。
+1. **Serial processing.** Single-threaded SciPy FFT and in-place mean removal together took 17.69 s, saving 8.8%.
+2. **Scheduling with eight processes.** Static blocks took 5.87 s, FIFO took 5.72 s and longest-first scheduling took 5.21 s. Prioritizing longer waveforms saved 11.1% against static blocks and 8.9% against FIFO.
+3. **Process count.** Increasing from four to eight workers reduced longest-first batch time from 5.64 to 5.21 s. For a single run, use 6.17 and 5.98 s including pool creation and warm-up. These exclude installation, download, cold reads and teardown.
+4. **Separate envelope experiment.** Reusing one two-channel spectrum for both axes gave a median paired speedup of 1.99× across 57 cases with one run per method. All six peak records matched. The fixed 140 Hz input tests equivalence only. Do not multiply this speedup by the FFT result.
 
-![包络计算对照](envelope.png)
+![Envelope comparison](envelope.png)
 
-## 可复现数据
+## Data and validation
 
-共 58 个文件，V9-B 健康 OP05 的 MAT 和 HDF5 构成一对。只计 57 个主文件，每例有两个测站的 X/Y 通道。主批次跨五组，分别为 old_controls 8、old_regression 1、rpm2070 3、v110_nom 18、v9b 27。只为计算计时而合并，不跨组推断故障关系。
+The 58 files include MAT and HDF5 versions of healthy V9-B OP05. Each of the 57 primary cases has two X/Y stations. The timing pool combines old_controls (8), old_regression (1), rpm2070 (3), v110_nom (18) and v9b (27). Fault inference stays separate by group.
 
-所有文件分别核验哈希、通道、长度及采样率。57 个主文件共比较 35,611,172 个复数频点，58 个文件最大全频谱绝对差为 0。MAT 与 HDF5 两种表示含舍入差，见 environment.json。仅两份 MAT 具备完整模型输入，可执行完整 observe 函数，结果与原版逐项一致。其余文件只使用已保存的传感器通道。这里的加速度频谱与历史速度 RMS 使用不同单位和算子。
+Checks covered hashes, channels, lengths and sampling rates. The primary cases contributed 35,611,172 complex bins. Maximum absolute spectral difference across all files was 0. See environment.json for MAT/HDF5 rounding. Only two MAT files support the full observe function. Both matched the reference throughout. Other files supply sensor channels only. Acceleration spectra and historical velocity RMS use different units and operators.
 
-| FFT | 进程 | 策略 | 中位 s | 最小 s | 最大 s | 相对原版 × | 案例/s | 等效 CPU 核 | 进程 RSS 合计峰值 MiB |
+| FFT | Workers | Policy | Median s | Min s | Max s | Speedup | Cases/s | CPU cores | Peak summed RSS MiB |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
 | numpy | 1 | serial | 19.39 | 18.95 | 19.76 | 1.00 | 2.94 | 1.00 | 382.54 |
 | scipy | 1 | serial | 17.69 | 17.53 | 17.90 | 1.10 | 3.22 | 1.00 | 340.10 |
@@ -33,15 +33,15 @@
 | scipy | 8 | fifo | 5.72 | 5.57 | 5.81 | 3.39 | 9.96 | 5.73 | 1997.41 |
 | scipy | 8 | size | 5.21 | 4.90 | 5.34 | 3.72 | 10.93 | 6.89 | 2109.11 |
 
-进程 RSS 相加可能重复计入共享内存。三轮数据可展示观察范围，不能据此宣称统计显著。数据校验预热了文件缓存。图中的色条和间隔来自实测任务起止时间。
+Summed RSS may count shared memory twice. Three trials show observed variation without establishing statistical significance. Validation warmed the file cache. Timeline bars and gaps reflect measured task start and end times.
 
-![并行扩展](scaling.png)
+![Scaling](scaling.png)
 
-![时间线](timeline.png)
+![Task timeline](timeline.png)
 
-## 351 条历史记录的独立回放
+## Scheduling replay with 351 historical records
 
-只用 timing key 对应，只有 18 个波形案例关联该历史表。原数据包已提供调度基线和算法。独立复现 24 个场景，新增 32 与 64 GiB 共 48 个敏感性场景。100 GiB、8 个 worker 的 v1.10 回放中，分批等待 62.30 小时，动态队列 43.67 小时，故障优先 43.40 小时。大部分收益来自允许跨批动态补位，优先排序只再节约 0.62%。在 32 GiB 假设下，外圈任务占 22 GiB，另加 10 GiB 固定占用，无法与其他任务共存，优先排序几乎无额外收益。这里只改变资源约束并固定历史服务时长，不能据此估算当前 VM 的物理仿真运行费。
+Only 18 waveform cases matched historical timing keys. Replay reproduced 24 scenarios and added 48 at 32 and 64 GiB. With 100 GiB and eight workers, v1.10 took 62.30 h with batch barriers, 43.67 h with a dynamic queue and 43.40 h with fault priority. Priority saved another 0.62%. At 32 GiB, an outer-race task needs 22 GiB plus 10 GiB fixed overhead and must run alone. The replay holds historical task times fixed and cannot predict current VM charges.
 
 ## 45-second presentation script
 

@@ -1,6 +1,6 @@
 # Literature Agent Note: From a Claim to an Evidence-Based Judgment
 
-[中文版](dataflow-note.zh.md)
+[Chinese translation](dataflow-note.zh.md)
 
 > **Reading guide:** The input is a claim to verify. The agent retrieves literature, extracts traceable evidence, and produces a judgment with applicable conditions. An evaluator then checks the result against a separately stored reference answer.
 >

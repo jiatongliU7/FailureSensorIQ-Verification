@@ -1,71 +1,71 @@
-> 最终交付整理：原始报告及逐槽明细在本地归档；本文件保留验收结论和数值。原报告 SHA-256：`20fc4a46a08381605c79269a403d981779a0719bcfc3780b1250a383b1c28d6d`。
+> Original report and individual records remain in the local archive. Original SHA-256: `20fc4a46a08381605c79269a403d981779a0719bcfc3780b1250a383b1c28d6d`.
 
-# 步骤3追加收尾记录
+# Stage 3 implementation checks
 
-固定50槽均已处理：有效检查通过或按授权已知例外接纳；口环OP07 L3为参数越界，不计有效条件。步骤3固定检查收尾，尚未进行科学判定。
+All 50 slots were processed. The OP07 L3 wear-ring case fell outside the valid domain and was excluded. This stage assessed implementation only.
 
-未另立诊断版本。本目录是V8-S3-G02-INTEGRATION-v1.2的追加记录；已提交的冻结目录及失败原始文件不动。
+This addendum belongs to V8-S3-G02-INTEGRATION-v1.2. Frozen directories and original failure records were preserved.
 
-## OP07求根区间核对
+## OP07 root interval
 
-原区间285–299.9997 rad/s不变；257点包含原33点，并在原32个子区间分别搜索最大余量。余量范围0.366849830–0.920136630 m，最大值仍比1.00m低0.079863370 m。全部试点的其他守卫通过；这是数值区间核对，不是严格区间算术证明。
+The original 285–299.9997 rad/s interval was sampled at 257 points including the original 33. Maximization over each of 32 subintervals gave margins from 0.366849830 to 0.920136630 m. The maximum fell 0.079863370 m short of 1.00 m. Other guards passed. This numerical check provides no rigorous interval proof.
 
-仅为诊断而记录的未过滤功率根为295.419237711 rad/s，余量0.535016651 m；功率残差4.18e-11 W。该根位于原区间内，说明当前失败不是根落在搜索区间外。它未通过NPSH守卫，不是有效故障工作点，也不是完成窗口—工作点迭代后的正式输出。
+The unfiltered power root was 295.419237711 rad/s with margin 0.535016651 m and residual 4.18e-11 W. It fell inside the search interval but failed NPSH. It cannot serve as a valid operating point or final coupled output.
 
-登记为PARAMETER_OUT_OF_RANGE（NPSH），condition_valid=false；仅口环变体该条件排除，不替换主变体、不判关系不成立，不改1.00m守卫。结构化登记（明细已归档） · 完整区间收据（明细已归档）。
+The record marks PARAMETER_OUT_OF_RANGE (NPSH) and condition_valid=false. Only this wear-ring condition was excluded. The primary variant and 1.00 m guard remain unchanged.
 
-（图：OP07区间，保存在本地归档）
+The interval plot remains in the local archive.
 
-## OP09与总体结果
+## OP09 and aggregate results
 
-|状态|槽数|
+| Status | Slots |
 |---|---|
 |ZERO_PHYSICS_EQUAL_HEALTHY_REUSED|10|
 |IMPLEMENTATION_CHECKS_PASS|38|
 |IMPLEMENTATION_CHECKS_PASS_WITH_KNOWN_EXCEPTION|1|
 |PARAMETER_OUT_OF_RANGE|1|
 
-OP09结果：IMPLEMENTATION_CHECKS_PASS；配平迭代3次；三级加密及积分点审计按原预算通过。新窗口最大约束残差5.37996812e-08 N；原1e-5N预算是否全部通过：True。
+OP09 passed after three balance iterations, three-level refinement and an integration-point audit. The maximum constraint residual was 5.37996812e-08 N against 1e-5 N.
 
-|收敛量|最细相邻差|原绝对预算|
+| Quantity | Difference between finest levels | Absolute budget |
 |---|---|---|
 |displacement_m|3.1184907087200564e-15|5e-08|
 |tilt_rad|3.6909757138137676e-16|1.6666666666666668e-07|
 |contact_peak_m|2.1651517384535524e-16|5e-08|
 |mode_Hz|8.363351753359893e-07|0.1|
 
-位移与接触压缩的级间差已到浮点误差量级，未呈单调下降；按原绝对预算通过，不宣称已观测到理论收敛阶。完整差值、观测阶与单调性见三级加密收据（明细已归档）。
+Displacement and compression differences approached floating-point precision without monotonic decline. They passed absolute budgets. The archived refinement record retains observed orders and differences.
 
-已知的外圈缺陷OP09残差例外仍单独保留。本次没有第三轮修复，没有新数值/物理参数调整。
+The separate OP09 outer-race exception remains documented. No further parameter changes were made.
 
-|耗时项|秒|
+| Phase | Seconds |
 |---|---|
-|OP07区间核对|70.22689941666667|
-|OP09配平案例|289.14103945833335|
-|OP09含三级加密完整槽|414.98442325|
+| OP07 interval check |70.22689941666667|
+| OP09 balance case |289.14103945833335|
+| OP09 including three refinement levels |414.98442325|
 |initialization_s|0.027624875|
 |integration_s|181.34745541666666|
 |balance_s|10.074812541666667|
 |postprocess_s|75.36482133333334|
 |storage_s|18.646467166666667|
 
-## OP09纸笔—中间量核对
+## OP09 analytical checks
 
-|中间量|解析值（实际输入）|仿真值|单位|倍率偏差|≤3倍|
+| Quantity | Analytical value at actual inputs | Simulated | Unit | Ratio | Within factor of three |
 |---|---|---|---|---|---|
 |annular return flow|0.001904755174074594|0.001904755174074594|m3/s|1.0|True|
 |Gulich pressure energy|458.2065770532665|458.2065770532666|m2/s2|1.0000000000000002|True|
 
-另列运行前健康工作点输入下的预登记回流量估算：0.00193167551387 m³/s；本次求得工作点的回流量：0.00190475517407 m³/s。两者的工作点输入不同，不把同公式回代当独立验证。
+The preregistered return flow at healthy inputs was 0.00193167551387 m³/s. At the solved point it was 0.00190475517407 m³/s. The inputs differ.
 
-数量级核对仍为机制实现自检，公式回代不等于独立物理验证。预登记估算也保留在收据（明细已归档）中。
+Substitution into the same equation checks implementation only. The archive retains the preregistered estimate.
 
-## 路径、证据与下一步
+## Paths and evidence
 
-36条原关系（明细已归档）与80格扩展表（明细已归档）的主变体结论保持不变；口环及角度变体路径表（明细已归档）单列。口环越界条件不进入有效条件分母。四条滑行关系仍INCONCLUSIVE，油路等未实现路径没有自动升级。
+Primary variants for the original 36 relations and expanded 80 cells remain unchanged. Wear-ring and angular variants are separate. The invalid condition stays outside the denominator. Four coast relations remain inconclusive. Missing oil paths remain unavailable.
 
-旧118项自检及完整历史回归沿用原收据，本次不声称重跑。新增执行为区间数值核对和OP09完整实现检查；父版本及复制执行源码经哈希核查，差异仅输出路由。空tests目录引用可能产生MATLAB路径警告，未调用该目录内测试，不影响物理函数选择。
+The 118 prior checks and historical regression rely on existing receipts. New work covered the interval audit and OP09. Source hashes differed only in output routing. An empty test path could cause a MATLAB warning without changing physical function selection.
 
-参数demo、realPumpValidated=false、CWRU证据不变。筛选、正式判定、传感器效应比均未运行。
+Parameters remain illustrative, realPumpValidated=false and CWRU evidence unchanged. This stage omitted screening, decisions and effect ratios.
 
-停机滑行补全方案v0.1（明细已归档）供审核：仅提议低流量NPSHr研究外推及固定情景；6个高等效流量工况保持原退出规则。未写滑行实现代码、未运行新滑行。
+The archived v0.1 coast proposal considered low-flow NPSHr extrapolation and fixed scenarios. Six high-flow conditions retained their exit rules. This stage added no coast code or runs.

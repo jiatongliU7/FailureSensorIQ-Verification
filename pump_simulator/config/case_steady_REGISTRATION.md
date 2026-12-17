@@ -1,43 +1,43 @@
-# V8-CASE-v2.0：联合稳态特征与真实振动波形
+# V8-CASE-v2.0 steady-state features and vibration waveforms
 
-本修订依据用户2026-11-08指令，在本接口任何正式非零故障结果之前登记。原三个冻结目录保持原样；本文件是有版本号的观测定义覆盖层。V8-CASE-v1.x的1800秒流程已暂停，原源码、登记和数据保留，不继续补做通信窗口。原schema2.0接口保持兼容。
+Registered on 2026-11-08 before formal nonzero fault results for this interface. This observation protocol supersedes the suspended V8-CASE-v1.x transient. The original source, data, three frozen sets and schema 2.0 interface remain intact.
 
-## 修订理由及初态事实
+## Rationale
 
-研究对象改为健康与故障各自稳定运行时的可检测差异。健康OP05的原1800秒积分从自身稳态起算，末态差异仅舍入级，详见TRANSIENT_AUDIT.md。原故障流程本来从同条件健康态起算，并非故障自身稳态；本接口尚无非零故障结果。稳态修订由研究用途和成本驱动，不据故障响应调参。
+Compare stable healthy and faulty operation. Healthy OP05 ended its 1,800 s run within rounding error of the initial equilibrium. The planned fault transient would have started from the healthy state. See the [audit](case_TRANSIENT_AUDIT.md). Cost and research scope motivated this change before any fault-based tuning.
 
-## 稳态求解及唯一正式窗口加密
+## Equilibrium and refinement
 
-沿用现有电机、曲线、端口、接触、SKF、热网络、油温黏度和物理参数。每个案例独立求泵—管网—滑差电机—平均摩擦—三温度的联合平衡，配置、环境及参数情景仍完整记录。
+Each case solves the coupled pump, network, induction motor, friction and three temperatures independently using the registered constitutive models. Record configuration, environment and scenario.
 
-- 采用固定点循环：当前工作点接触窗口逐时刻两站反力→SKF时间平均系数→联合转矩/流量/热平衡→更新工作点。
-- 正式平衡的接触窗口至少5秒、完整转数，预热0.5秒；不能用1秒平均代替5秒正式窗口的平均摩擦。每次平衡迭代采用MaxStep=1/131072秒、原严格状态容差，最多12次；每次记录误差和耗时。
-- 收敛门槛沿用ω≤1e-5 rad/s、外送主流量Q≤1e-8 m³/s、三温度最大差≤1e-4 K、轴承摩擦功率与轴功率变化均≤1e-3 W。黏度由收敛油温经同一油品关系计算，另报告黏度变化；不单独人为指定黏度。能量/质量账本沿用1e-3 W与1e-12+1e-8×Qref m³/s。
-- 最后一次收敛的完整窗口直接作为三级加密第一级，独立第二/三级MaxStep为1/262144、1/524288秒，初态锚定第一级。同一案例只进行这一次正式三级加密。细级平均反力再次通过联合平衡复核，仍须满足上述稳态门槛，否则停止，不暗中循环重做三级网格。
-- 保留原位移/倾转/压缩/模态守卫与已授权轻微约束例外；正式特征检查沿用已登记的更严0.0125×主阈值底限预算，不因删除通信网格而放宽。保存间隔检查只对现有细网格轨迹抗混叠转换，不增加物理求解。
-- 不再运行600/300/150秒通信、慢积分或0–1800秒时序。慢变量正式特征为已收敛稳态值，原末300秒观察是恒定运行状态下的期望读数，不伪装成已积分300秒的测量记录。
+- Iterate contact reactions at both stations, time-averaged SKF coefficients, torque, flow and thermal balance until the operating point stabilizes.
+- Use whole revolutions spanning at least 5 s after 0.5 s warm-up. Retain strict state tolerances, MaxStep = 1/131072 s and up to 12 iterations. Record error and time per iteration. A 1 s window cannot replace the full friction average.
+- Require changes ≤1e-5 rad/s, ≤1e-8 m³/s, ≤1e-4 K across all three temperatures and ≤1e-3 W for friction and shaft power. Derive viscosity from oil temperature and report its change. Energy and mass budgets remain 1e-3 W and 1e-12 + 1e-8 × Qref m³/s.
+- Reuse the converged window as level one. Anchor levels two and three to its initial state with MaxStep = 1/262144 and 1/524288 s. Recheck equilibrium with fine-grid reactions. Stop on failure without repeating the refinement.
+- Retain displacement, tilt, compression and modal guards and the documented constraint exception. Feature errors retain the tighter 0.0125 × primary threshold floor budget. Storage checks resample the fine trajectory without new solves.
+- Omit 600/300/150 s communication intervals and the 1,800 s slow trajectory. Report equilibrium readings directly.
 
-结构阻尼/冲击耗散未建立旋转能量反馈，仍只反馈已批准的载荷→SKF摩擦路径。慢账本闭合不代表已覆盖全部振动损耗。所有本构/参数保持demo，realPumpValidated=false，CWRU范围不变。
+Only the approved load-to-SKF path feeds losses back to rotation. Structural damping and impact losses remain outside the slow balance. Parameters remain illustrative and realPumpValidated=false. CWRU evidence is unchanged.
 
-## 波形与特征
+## Waveforms and features
 
-保持既有位移0–400Hz、严格1kSa/s、加速度0.5–10000Hz、整转阶次拟合、周期Hann/Hilbert及2250–3750Hz包络带等定义。原始高采样轨迹本地保存。公开振动窗口返回：
+Retain whole-revolution order fitting, periodic Hann/Hilbert processing and the 2,250–3,750 Hz envelope band. Store high-rate trajectories locally.
 
-- 轴承座X/Y加速度，按0.5–10000Hz带限后Fourier重采样到完整周期N=ceil(T×25600)点，实际fs=N/T明示，保留DC规则与加速度特征一致。
-- 轴相对座X/Y位移及转子轴向位置，0–400Hz抗混叠后严格1ms时钟，输出真实时间坐标和单位。
-- 无1800秒复制数组；slow_variables为空并解释；steady_state给出带可信度的转速、流量、扬程、压力、功率、温度。波形为仿真信号，未加测量噪声，转换/模型假设明确。
-- 阈值、效应比、健康/故障科学判定不在本轮执行。input_echo、机制代理及缺失路径按原规则处理；十类输出都有状态，未实现量置null。TIME仍是独立准静态停机实验，资格和证据限制不变。
+- Band-limit X/Y housing acceleration to 0.5–10,000 Hz. Fourier-resample to N = ceil(T × 25600) over the full period and record fs = N/T. Retain the feature DC convention.
+- Anti-alias relative X/Y and axial rotor position to 0–400 Hz. Use a 1 ms clock and return timestamps and units.
+- Keep slow_variables empty. Return qualified speed, flow, head, pressures, power and temperatures. Simulated signals contain no added measurement noise.
+- All ten classes have status fields. Missing values stay null. TIME retains its separate quasi-static protocol. This stage omits thresholds, effect ratios and relation verdicts.
 
-## Z向交叉灵敏度上界（用户批准的设计假设）
+## Assumed cross-axis bound
 
-对所有振动关系统一：每个同窗口、同类特征F（RMS、1×/2×峰、BPFO各包络峰），Bz(F)=max(|Fx|,|Fy|)。计算同类X/Y特征，不能用RMS替代阶次或包络峰。Z输出始终null。
+For each RMS, 1×, 2× and BPFO envelope feature, compute Bz(F) = max(abs(Fx), abs(Fy)) in the same window. Never substitute RMS for a peak. Z stays null.
 
-此上界仅作为阈值Rperp的输入。对X通道，Rperp=|Fy|+Bz；对Y通道，Rperp=|Fx|+Bz，以两个正交分量的幅值上界之和保守合成，不假定相位抵消。冻结阈值系数/公式不改。本轮只输出上述辅助量，不计算健康/故障阈值或效应比。
+Use Rperp = abs(Fy) + Bz for X and abs(Fx) + Bz for Y. Assume no phase cancellation. Only the auxiliary values are returned. Frozen threshold formulas remain unchanged.
 
-所有对应输出、波形、报告注明“Z向上界为设计假设，未建模验证”。不对中和不平衡可能产生较大轴向振动，结论须附该假设可能失效的限制；不允许用它宣称Z已实现、实测验证或幅值验证。按此假设，X/Y特征可在其余量程/数值守卫通过后作为条件性模型输出；Z仍未实现。
+Label this bound as an unvalidated design assumption. Misalignment and unbalance may produce greater axial vibration. X/Y values remain conditional on range and numerical checks. The assumption supplies no evidence for measured Z or amplitude accuracy.
 
-## 验收与预算
+## Acceptance and budget
 
-预选健康OP05与不平衡L1/OP05，NOM、25°C，按同一稳态入口执行；先健康，失败不运行故障。不运行PB/OA筛选、不计算检测效应比。记录初始化、积分、配平、后处理、存盘、总耗时。测试覆盖新Z假设、空慢时序、实际波形和旧接口兼容。
+Run healthy OP05 before L1 unbalance at NOM and 25 °C. Stop on healthy failure. Record initialization, integration, balance, postprocessing, storage and wall time. Test Z, empty slow variables, complete waveforms and backward compatibility.
 
-步骤5逻辑案例数不变：m=3为1431，4≤m≤15为2079，16≤m≤31为3375；TIME独立另计。以本轮实测完整case耗时更新串行和8/16 worker预算，明确尚未测其他故障/端点情景及并行效率，不能把两例时长视为最坏成本保证。失败隔离及敏感性规则保持。
+Powered Stage 5 counts remain 1,431 for m=3, 2,079 for m=4–15 and 3,375 for m=16–31. Budget TIME separately. Extrapolate serial and 8/16-worker costs from both calls. Other faults, endpoint scenarios and parallel efficiency remain unknown. Preserve failure isolation and sensitivity rules.

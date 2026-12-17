@@ -1,10 +1,10 @@
-# 稳态修订对参数和时间字段的影响
+# Steady-state parameter and time semantics
 
-本说明先于V8-CASE-v2.0的非零故障运行。参数集合、范围、PB44排序规则和阈值不变。
+This note predates nonzero fault runs under V8-CASE-v2.0. Parameter ranges, PB44 ranking and thresholds remain unchanged.
 
-- 热容量不改变热网络稳态解；泵/电机转动惯量不改变恒速转矩平衡。原40参数仍完整解析和记录，不从筛选集合删除；在稳态输出上的零影响应如实保留。泵惯量在独立TIME实验仍有作用。
-- 油体积同时关联油位/拖曳时，其稳态影响仍由已登记映射产生；不能因为热容分量无作用就把整个油体积参数禁用。
-- 求稳态使用的种子只是数值初猜，不是返回的物理时序。健康和故障按相同配置、环境和参数场景分别求自身平衡，不共享故障稳态解作为健康结果。
-- 原三个冻结包内1800秒/末300秒的历史定义不覆盖原件；此次运行由REGISTRATION.md的V8-CASE-v2.0覆盖层明确采用稳态特征。主/对照阈值、长度定义依赖和80格科学判定规则未改。
-- 返回的slow_variables为空，理由明确。AssetOpsBench可用waveforms中的真实正式窗口；波形经过声明的带限/抗混叠处理，未添加测量噪声。不能把稳态值重复填成时间序列。
-- 输出Z本身保持null；z_cross_axis_bound属于设计假设元数据，不是Z传感器数值，不登记验证证据。
+- Thermal capacity drops out of thermal equilibrium. Inertia drops out of constant-speed torque balance. Keep all 40 parameters and report zero effects where appropriate. Pump inertia still affects TIME.
+- Oil volume may still affect level and drag through the registered mapping.
+- Seeds initialize the solver. Each healthy and faulty case reaches its own equilibrium under matched settings.
+- The [steady-state registration](case_steady_REGISTRATION.md) supersedes the 1,800 s and final 300 s observation definitions for this run. The original snapshots, thresholds, length definitions and relation rules remain unchanged.
+- Slow variables stay empty. Use the band-limited, anti-aliased window without added measurement noise. Repeating steady values would create artificial time series.
+- Housing Z stays null. The cross-axis bound is design metadata with no validation evidence.

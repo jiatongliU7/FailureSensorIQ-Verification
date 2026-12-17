@@ -8,7 +8,7 @@ Service **0.6.0**; model **V8-S1-v1.10-GCP-ENVFIX**; cases **MCP-V1.10-DATA-v0.3
 
 Exact matches return `source=lookup`. Missing in-range steady cases use the round-two winner, piecewise-linear interpolation, and return `source=interpolation` with signed changes and warnings. A refusal has no estimate and explains the reason. `run_simulation` remains exact-only. The 126 additional L1/L2 records are descriptive and do not change any of the 80 formal relations.
 
-来源路径已改为相对路径，数值未变。
+Source paths are relative to the archive. The recorded values are unchanged.
 
 ## Start
 
