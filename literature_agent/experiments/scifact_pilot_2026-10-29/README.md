@@ -4,6 +4,8 @@ Packaged on 2026-10-29. This is a 12-claim **development pilot on SciFact train*
 
 ## Contents
 
+- [Retrieval details](retrieval_only/details.md)
+- [Retrieval details](retrieval_only/details.md)
 - `retrieval_only/`: original 12-case retrieval smoke test, labels, manifest, summaries and individual reports in JSONL.
 - `deepseek_four_modes/`: all 48 saved outcomes (12 cases × four methods), original summaries, session configuration, and the 31-row pre-resume backup.
 - `error_cases.json`: all five non-success outcomes, retained rather than filtered out.

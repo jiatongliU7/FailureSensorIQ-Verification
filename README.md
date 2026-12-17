@@ -94,7 +94,7 @@ Design notes:
 - Runs persist SQLite event traces; REST and MCP can read them.
 
 English workflow: [`literature_agent/workflow.md`](literature_agent/workflow.md).  
-Chinese operator manual: [`literature_agent/README.md`](literature_agent/README.md).
+English operator manual: [`literature_agent/README.md`](literature_agent/README.md).
 
 ### Physics / pump simulator
 
@@ -155,8 +155,7 @@ FailureSensorIQ-Verification/
     ├── tests/
     ├── workflow.md           ← English workflow
     ├── dataflow-note.en.md   ← English data-flow walkthrough (SciFact examples)
-    ├── dataflow-note.zh.md   ← Chinese counterpart
-    └── README.md             ← full operator manual (Chinese)
+    └── README.md             ← full operator manual (English)
 ```
 
 ---
@@ -241,9 +240,9 @@ Validated on macOS with MATLAB R2026b. The quickstart runs healthy OP06 quasista
 
 ## Related resources
 
-- Literature agent operator manual (Chinese): [`literature_agent/README.md`](literature_agent/README.md)
+- Literature agent operator manual (English): [`literature_agent/README.md`](literature_agent/README.md)
 - English workflow: [`literature_agent/workflow.md`](literature_agent/workflow.md)
-- SciFact data-flow notes: [`literature_agent/dataflow-note.en.md`](literature_agent/dataflow-note.en.md) ([中文](literature_agent/dataflow-note.zh.md))
+- SciFact data-flow notes: [`literature_agent/dataflow-note.en.md`](literature_agent/dataflow-note.en.md)
 - Software validation record: [`literature_agent/docs/VALIDATION.md`](literature_agent/docs/VALIDATION.md)
 - FailureSensorIQ dataset / software: [IBM/FailureSensorIQ](https://github.com/IBM/FailureSensorIQ)
 - Hugging Face dataset card: [ibm-research/FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)

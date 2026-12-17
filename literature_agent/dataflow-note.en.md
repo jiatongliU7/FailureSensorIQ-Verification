@@ -1,7 +1,5 @@
 # Literature Agent Note: From a Claim to an Evidence-Based Judgment
 
-[中文版](dataflow-note.zh.md)
-
 > **Reading guide:** The input is a claim to verify. The agent retrieves literature, extracts traceable evidence, and produces a judgment with applicable conditions. An evaluator then checks the result against a separately stored reference answer.
 >
 > This note uses actual SciFact experiment records; no new model calls were made. The main example is **claim 400 / single mode**, with **claim 858 / iterative mode** as a second example. These examples demonstrate scientific literature verification, not accuracy in the industrial equipment domain.
@@ -186,6 +184,18 @@ The follow-up queries used these two suffixes:
 The final record has `verdict=INCONCLUSIVE`, `status=partial_error`, and `stop_reason=execution_error`. Across both rounds, the run took **50.49 seconds**, with **10,647 input tokens** and **6,753 output tokens**.
 
 The reference label is `SUPPORTED`. This run should count as an **execution failure**, not as a successful determination that the literature contains insufficient evidence. Iterative retrieval creates opportunities to gather more evidence, while also exposing limitations in the current allocation of the model-call budget.
+
+### English translation of the recorded extraction for document 9076196
+
+The model classified the passage as **background**. The following translation preserves its reasoning. The [source record](docs/reporting/dataflow-examples.json) retains the original response for auditing.
+
+The passage describes RUNX1 as a transcription factor required for the endothelial-to-hematopoietic transition (EHT) during embryonic blood development. It identifies Gfi1 and Gfi1b as downstream targets. It does not address whether normal RUNX1 expression suppresses tumors.
+
+The model identified three limits on the evidence.
+
+- The paper focuses on embryonic EHT and does not examine tumor formation, tumor suppressor function or tumor phenotypes.
+- It provides no evidence for the direction or causality of a relationship between normal RUNX1 expression and tumor suppression.
+- The claim omits the tumor type, tissue, model and expression level needed to match the study conditions.
 
 ## 6. Suggested presentation script
 
