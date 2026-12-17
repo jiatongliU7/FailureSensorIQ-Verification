@@ -1,4 +1,5 @@
 """Bounded retrieval → extraction → synthesis → auditable report pipeline."""
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import time
@@ -239,7 +240,12 @@ class LiteratureAgent:
             tick = time.perf_counter()
             try:
                 run.model_call()
-                completion = self.tools.call(run, 'judge_evidence', messages, SCHEMA)
+                schema = SCHEMA
+                if cfg.constrain_document_ids:
+                    schema = deepcopy(SCHEMA)
+                    doc_id = schema['properties']['evidence']['items']['properties']['doc_id']
+                    doc_id['enum'] = [doc['id'] for doc in chunk_docs]
+                completion = self.tools.call(run, 'judge_evidence', messages, schema)
             except Exception as exc:
                 calls.append({'stage': stage, 'seconds': time.perf_counter()-tick, 'error': type(exc).__name__, 'usage': {}})
                 raise

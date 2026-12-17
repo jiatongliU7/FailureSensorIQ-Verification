@@ -138,6 +138,11 @@ def preflight(args, claim):
             missing('PUMP_SERVICE', 'Pump MCP package is absent; include the pump service branch')
         if spec.get('scenario_id') != 'NOM' or spec.get('variant') != 'primary':
             missing('MCP_SCOPE', 'This MCP archive supports NOM/primary only; no scenario or variant substitution')
+    if args.shared_fft:
+        if args.simulation != 'matlab':
+            missing('FFT_MODE', 'Shared FFT requires fresh native waveforms and --simulation matlab')
+        if not os.access(ROOT/'workflow/fft_python.sh', os.X_OK) or not (ROOT/'simulation_optimization/shared_features.py').is_file():
+            missing('FFT_BACKEND', 'Shared FFT feature extractor is unavailable')
     if args.simulation == 'matlab':
         if spec.get('variant') != 'primary':
             missing('MATLAB_SCOPE', 'Only primary pairs are supported: a healthy request cannot use a fault-only variant')
@@ -178,6 +183,12 @@ async def mcp_pair(spec, timeout):
 def matlab_pair(spec, out, args):
     reports = []
     root = ROOT / 'pump_simulator'
+    python = sys.executable
+    if args.shared_fft:
+        python = str(ROOT / 'workflow/fft_python.sh')
+        script = ROOT / 'simulation_optimization/shared_features.py'
+        write(out / 'feature-backend.json', {'backend':'shared_fft', 'script':script.name,
+              'sha256':hashlib.sha256(script.read_bytes()).hexdigest()})
     quote = lambda value: "'" + str(value).replace("'", "''") + "'"
     for label, fault, severity in (('healthy', 'healthy', 0), ('fault', spec['fault_type'], spec['severity'])):
         request = dict(schema_version='3.0', operation='case', run_id='workflow_' + label + '_' + uuid4().hex,
@@ -188,7 +199,8 @@ def matlab_pair(spec, out, args):
             request['variant'] = 'primary'
         request_path, response_path = out / (label + '-request.json'), out / (label + '-native.json')
         write(request_path, request)
-        command = (f"addpath({quote(root / 'src')}); setenv('V8_PYTHON',{quote(sys.executable)}); "
+        command = (f"addpath({quote(root / 'src')}); setenv('V8_PYTHON',{quote(python)}); "
+                   f"setenv('WORKFLOW_FEATURE_PYTHON',{quote(sys.executable)}); "
                    f"v8_run({quote(request_path)},{quote(response_path)});")
         with (out / (label + '-matlab.log')).open('x') as log:
             result = subprocess.run([args.matlab, '-batch', command], cwd=root, stdout=log,
@@ -272,11 +284,15 @@ def execute(args):
         if not check['ready']:
             summary['issues'] = check['issues']
             raise Blocked('PREFLIGHT', 'Required configuration is missing; see preflight.json')
+        tick = time.monotonic()
         literature = checked_literature(args, claim, out)
+        summary['literature_s'] = time.monotonic() - tick
         summary['stages'].append({'stage': 'literature', 'status': 'OMITTED_EXPLICITLY' if literature is None else literature['status'], 'resumed_live_report': bool(args.resume_literature)})
         spec = claim['simulation']
         if args.simulation == 'mcp':
+            tick = time.monotonic()
             healthy, fault = asyncio.run(mcp_pair(spec, args.timeout))
+            summary['mcp_s'] = time.monotonic() - tick
         elif args.simulation == 'matlab':
             healthy, fault = matlab_pair(spec, out, args)
         elif args.simulation == 'online-export':
@@ -290,11 +306,13 @@ def execute(args):
             healthy, fault = read_json(args.healthy_report), read_json(args.fault_report)
         write(out / 'healthy.json', healthy)
         write(out / 'fault.json', fault)
+        tick = time.monotonic()
         simulation = simulation_result(spec, healthy, fault)
         lit = literature_result(claim, literature)
         if args.review_policy == 'model':
             lit['scope_assessment'] = 'MODEL_ONLY_NOT_HUMAN_REVIEWED'
         judgment = {'claim': claim, 'literature': lit, 'simulation': simulation, 'final': combine(lit, simulation)}
+        summary['judge_s'] = time.monotonic() - tick
         write(out / 'judgment.json', judgment)
         write(out / 'effective-claim.json', claim)
         summary['final'] = judgment['final']
@@ -338,6 +356,7 @@ def parser():
     p.add_argument('--healthy-report')
     p.add_argument('--fault-report')
     p.add_argument('--native-export', help='Directory containing native_receipt.json and the paired reports')
+    p.add_argument('--shared-fft', action='store_true', help='Use the shared X/Y spectrum for native case postprocessing')
     p.add_argument('--matlab', default='matlab')
     p.add_argument('--timeout', type=float, default=3600, help='Per MATLAB process / MCP session timeout in seconds')
     p.add_argument('--out', help='New output directory; never overwrites a prior run')
