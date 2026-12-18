@@ -21,8 +21,11 @@ hardware type only. Each configuration was measured once.
 | Agreement with dataset labels | 34/80 (42.5%) | 26/80 (32.5%) |
 | Matches among the same 58 completed claims | 26 | 24 |
 
-Each claim had 25 initial candidates. There were 637 distinct identifiers
-across 2,000 candidate slots. OpenAlex supplied the first 44 pools. When
+Each claim had 25 initial candidates. The 2,000 slots contain 639 distinct
+raw source IDs in the release. The original pools yielded 637 keys using
+the DOI when available and the source ID otherwise, preserving case and
+formatting. The release omits DOI mappings for unselected candidates.
+Neither count establishes the number of independent studies. OpenAlex supplied the first 44 pools. When
 its shared quota ran out, Crossref and Europe PMC supplied the remaining
 36. The first pass selected five articles. Twelve claims stopped with
 decisive literature evidence and ten stopped with errors. The other 58

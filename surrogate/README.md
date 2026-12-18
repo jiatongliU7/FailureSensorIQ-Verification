@@ -4,7 +4,7 @@
 
 This package evaluates changes in seven sensor classes relative to the healthy pump at the same operating point and temperature. The simulation uses **v1.10 parameters**. The second round adds 126 L1/L2 cases for seven faults. The [local MCP service](../pump_mcp/README.md) looks up records first and uses piecewise linear interpolation for supported off-grid requests. Interpolation had the lowest mean macro NRMSE on both splits.
 
-详细指标见 [W&B 项目](https://forge.coreweave.com/wandb/py2304-columbia/verified-failuresensoriq)和本地存档。
+See the [W&B project](https://forge.coreweave.com/wandb/py2304-columbia/verified-failuresensoriq) and the local archives for detailed metrics.
 
 ## Offline tests
 
