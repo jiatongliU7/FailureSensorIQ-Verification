@@ -1,0 +1,35 @@
+{
+ "original": {
+  "n": 80,
+  "counts": {
+   "INCONCLUSIVE": 27,
+   "REFUTED": 28,
+   "ERROR": 16,
+   "SUPPORTED": 9
+  },
+  "decisive": 37,
+  "matches": 26
+ },
+ "retry": {
+  "n": 16,
+  "counts": {
+   "REFUTED": 12,
+   "INCONCLUSIVE": 3,
+   "SUPPORTED": 1
+  },
+  "decisive": 13,
+  "matches": 8
+ },
+ "combined": {
+  "n": 80,
+  "counts": {
+   "INCONCLUSIVE": 30,
+   "REFUTED": 40,
+   "SUPPORTED": 10
+  },
+  "decisive": 50,
+  "matches": 34
+ },
+ "retry_seconds": 764.993290157,
+ "retry_calls": 186
+}

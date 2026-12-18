@@ -8,6 +8,7 @@ import time
 from collections import Counter
 from .pump_batch import (
     DocumentFirst,
+    digest,
     LiteratureAgent,
     Settings,
     ROOT,
@@ -39,19 +40,38 @@ class WideAgent(LiteratureAgent):
 
 
 class WideModel(DocumentFirst):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.identity = digest([self.identity, "single_sentence_cards_v1"])
+
     def generate(self, messages, schema):
         docs = json.loads(messages[-1]["content"])["documents"]
         constrained = deepcopy(schema)
         items = constrained["properties"]["evidence"]
         props = items["items"]["properties"]
-        if len(docs) == 1:
-            props["sentence_ids"]["items"] = {
-                "type": "integer",
-                "enum": list(range(len(docs[0]["sentences"]))),
-            }
+        # Each extraction card contains exactly one quotation. Synthesis
+        # renumbers each card locally, so every card has just sentence 0.
+        if not docs or any(not d["sentences"] for d in docs):
+            raise ValueError("Empty evidence source")
+        if len(docs) > 1 and any(len(d["sentences"]) != 1 for d in docs):
+            raise ValueError("Expected single-quotation cards")
+        ids = [s["sentence_id"] for s in docs[0]["sentences"]]
+        props["sentence_ids"] = {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {"type": "integer", "enum": ids},
+        }
+        messages = deepcopy(messages)
+        messages[0]["content"] = messages[0]["content"].replace(
+            "Evidence may span multiple sentences.",
+            "Use one sentence per item. Cite additional sentences separately. Be concise.",
+        )
         items["maxItems"] = 3
         constrained["properties"]["limitations"]["maxItems"] = 3
-        return super().generate(messages, constrained)
+        result = super().generate(messages, constrained)
+        result.usage["wire_system"] = messages[0]["content"]
+        return result
 
 
 def config(directory, url):
@@ -66,6 +86,7 @@ def config(directory, url):
     cfg.max_search_rounds = 2
     cfg.max_model_calls = 12
     cfg.max_context_chars = 64000
+    cfg.timeout = 360
     cfg.model_cache = True
     cfg.batch_workers = 4
     cfg.max_model_concurrency = 4
@@ -83,7 +104,9 @@ def config(directory, url):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", default="wide_l4")
-    parser.add_argument("--probe", action="store_true")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--probe", action="store_true")
+    selection.add_argument("--ids", nargs="+", help="Run only these unique claim IDs")
     args = parser.parse_args()
     if not args.name.replace("_", "").isalnum():
         parser.error("Invalid output name")
@@ -107,6 +130,11 @@ def main():
     )
     if args.probe:
         ordered = [all_claims[i] for i in (0, 79)]
+    if args.ids:
+        requested = set(args.ids)
+        ordered = [c for c in ordered if c["question_id"] in requested]
+        if len(ordered) != len(args.ids):
+            parser.error("Unknown or duplicate claim IDs")
     url = "http://127.0.0.1:8000/v1"
     cfg = config(dest, url)
     save(dest / "settings.json", vars(cfg))

@@ -72,3 +72,32 @@ class TestAdaptive(unittest.TestCase):
                 self.assertEqual(len(r["retrieved_documents"]), 10 if abstain else 5)
                 self.assertEqual(model.synth, [5, 10] if abstain else [5])
                 self.assertEqual(len(r["model_calls"]), 12 if abstain else 6)
+
+    def test_citation_constraints(self):
+        from unittest.mock import patch
+        from workflow.wide_batch import WideModel, DocumentFirst
+        from literature_agent.core import SCHEMA, SYSTEM
+
+        with tempfile.TemporaryDirectory() as folder:
+            cfg = config(Path(folder), "http://localhost:8000/v1")
+            self.assertEqual(cfg.timeout, 360)
+            model = WideModel(cfg)
+            for sizes in ([7], [1, 1, 1], [1]):
+                docs = [
+                    {"doc_id": str(i), "sentences": [
+                        {"sentence_id": j, "text": "sample"} for j in range(n)
+                    ]}
+                    for i, n in enumerate(sizes)
+                ]
+                messages = [{"content": SYSTEM}, {"content": json.dumps({"documents": docs})}]
+                with patch.object(DocumentFirst, "generate", return_value=Completion("{}")) as send:
+                    result = model.generate(messages, SCHEMA)
+                    sent, schema = send.call_args.args
+                    self.assertIn("one sentence per item", sent[0]["content"])
+                    self.assertEqual(result.usage["wire_system"], sent[0]["content"])
+                    self.assertEqual(messages[0]["content"], SYSTEM)
+                    ids = schema["properties"]["evidence"]["items"]["properties"]["sentence_ids"]
+                    self.assertEqual(ids["items"]["enum"], list(range(sizes[0])))
+                    self.assertEqual((ids["minItems"], ids["maxItems"]), (1, 1))
+            with self.assertRaises(ValueError):
+                model.generate([{"content": json.dumps({"documents": []})}], SCHEMA)

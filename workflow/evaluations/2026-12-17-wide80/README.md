@@ -73,3 +73,5 @@ simulation or separate Prepare benchmark was included.
 See [the workflow instructions](../../WIDE.md), [summary](summary.json),
 [paired outcomes](paired.json) and [source identifiers](sources.json).
 Run `python3 verify.py` here to check the published counts.
+
+[Follow-up on the 16 errors](retry16/) reports the selective rerun and keeps the original measurements above intact.

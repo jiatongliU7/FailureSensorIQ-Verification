@@ -42,7 +42,10 @@ def compare(run, dest, partial=False):
             payload = json.dumps({"documents": supplied, **fields}, ensure_ascii=False)
             wire = [*ms[:-1], dict(ms[-1], content=payload)]
             usage = call.get("usage", {})
-            assert digest(wire) == usage.get("original_usage", usage)["wire_sha256"]
+            actual = usage.get("original_usage", usage)
+            if "wire_system" in actual:
+                wire[0] = dict(wire[0], content=actual["wire_system"])
+            assert digest(wire) == actual["wire_sha256"]
             inferences += 1
             if call["stage"] != "extract":
                 continue

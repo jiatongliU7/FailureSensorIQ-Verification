@@ -64,3 +64,18 @@ Use `python -m unittest workflow.tests.test_wide` to exercise early stopping
 and cross-round synthesis. The full preflight forces abstention for all
 claims to verify that retrieval returns distinct papers and stays within
 the call budget. Its synthetic responses are discarded.
+
+## Selective recovery
+
+The original adaptive run used commit a12fee2. The revised client limits
+each evidence item to one sentence and allows 360 seconds per model call.
+With the original private inputs and a running server, reproduce the
+[selective rerun](evaluations/2026-12-17-wide80/retry16/) from the repository root.
+
+```bash
+python -m workflow.wide_batch --name retry16 --ids PA053 PA062 PA073 PA003 PA008 PA013 PA015 PA033 PA040 PA043 PA002 PA036 PA034 PA012 PA005 PA017
+python -m workflow.wide_retry_report
+```
+
+The report requires both original run directories. It verifies the retry
+IDs against the original failures and writes a separate merged result.
