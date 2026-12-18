@@ -42,9 +42,18 @@ def matrix_poles(c,time,state):
     masses=np.repeat([st['rotorMass_kg'],st['rotorTransverseInertia_kg_m2'],
                       st['housingMass_kg'],st['housingTransverseInertia_kg_m2']],2)
     M=np.diag(masses);K=np.zeros((8,8));C=K.copy()
-    for station in st['supportStations_m']:
+    # Match p83_matrices.m: reduce stiffness per station and axis, never damping.
+    stations=st['supportStations_m']
+    reduction=np.zeros((len(stations),2))
+    if 'mount' in c:
+        reduction=np.asarray(c['mount'].get('stiffnessReduction'),dtype=float)
+        if (reduction.shape!=(len(stations),2) or not np.isfinite(reduction).all()
+                or np.any(reduction<0) or np.any(reduction>1)):
+            raise ValueError('Expected one X/Y stiffnessReduction pair in [0, 1] per support')
+    for j,station in enumerate(stations):
         B=np.c_[np.zeros((2,4)),point(station)]
-        K+=B.T@st['supportStiffnessTotal_N_m']@B/2
+        R=np.diag(np.sqrt(1-reduction[j]))
+        K+=B.T@(R@(st['supportStiffnessTotal_N_m']/2)@R)@B
         C+=B.T@st['supportDampingTotal_Ns_m']@B/2
     C[2,3]+=st['rotorPolarInertia_kg_m2']*w
     C[3,2]-=st['rotorPolarInertia_kg_m2']*w
