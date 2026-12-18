@@ -1,9 +1,7 @@
 """Real archived values; mutations exercise rejection only, never scientific validation."""
-import copy
 import json
 from pathlib import Path
 import unittest
-from workflow.archive_adapter import read_pair, ArchiveInputError
 from workflow.judge import simulation_result
 
 ROOT = Path(__file__).resolve().parents[2]

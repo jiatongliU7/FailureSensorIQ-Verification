@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from workflow.run import main, parser, preflight, execute, matlab_pair
+from workflow.run import parser, preflight, execute, matlab_pair
 
 ROOT=Path(__file__).resolve().parents[2]
 FIXTURES=Path(__file__).resolve().parent/'fixtures'

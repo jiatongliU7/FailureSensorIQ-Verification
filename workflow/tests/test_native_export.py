@@ -1,5 +1,4 @@
 """Export contract tests with real saved values and explicitly synthetic execution receipts."""
-import copy
 import contextlib
 import io
 import hashlib

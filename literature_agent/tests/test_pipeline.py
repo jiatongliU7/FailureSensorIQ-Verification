@@ -12,7 +12,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from literature_agent.agent import LiteratureAgent, normalize_claim
+from literature_agent.agent import LiteratureAgent
 from literature_agent.api import create_server
 from literature_agent.config import Settings
 from literature_agent.core import SCHEMA, retrieve
