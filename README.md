@@ -47,34 +47,70 @@ See the [server configuration and driver history](literature_agent/hpml%20work/R
 
 ## 3. Baseline, Bottleneck and Optimizations
 
-In the document-first baseline, the first token arrived after 999.3 ms on average. With prefix caching it arrived after 296.6 ms. The [L4 profiling study](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) reports that decoding accounted for 95.6% of GPU kernel time in the uncached 64-token trace.
+The [L4 trace](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) attributes 95.6% of GPU kernel time to decoding in one uncached 64-token run (slide 11). The cache study held the prompt order fixed within each comparison and measured both time to first token and total time per claim.
 
-The [Pump80 control](workflow/evaluations/2026-12-17-pump80-l4/) processed claims serially. The optimized run combined indexed retrieval, connection reuse, four concurrent inference slots and prefix caching.
+The [Pump80 benchmark](workflow/evaluations/2026-12-17-pump80-l4/) changed several settings together. Both runs used the same L4, Qwen2.5-7B-Instruct, document-first prompts, two fixed papers per claim and the same Pump MCP archive at L3 and 25 °C. All 80 retrieved text digests matched.
+
+| Verify component | Serial control | Optimized |
+|---|---|---|
+| Literature retrieval | Recompute BM25 for each search | Precomputed postings and a local query cache |
+| SQLite | New connection per operation | Reuse a connection within a request |
+| Scheduling | One claim and one inference slot | Groups of four claims and four inference slots |
+| vLLM prefix cache | Off | On, 33.04% of queried prefix tokens hit |
+| Model response cache | Off | Enabled, zero hits |
+
+Pump80 queried stored simulation features. Its timer excluded paper downloads, model startup, VM downtime and Prepare. Neither run processed raw vibration signals, trained a surrogate or launched MATLAB.
 
 ## 4. Results Summary
 
-| Comparison | Baseline | Optimized | Measurement |
-|---|---:|---:|---|
-| Document-first, cache off vs. on | 68.31 s | 64.99 s | Mean wall time per claim attempt |
-| Pump80, serial vs. combined optimizations | 3,534.05 s | 1,335.84 s | Active wall time for 80 claims |
+### Pump80 results
+
+**The fixed two-paper workload took 58m 54s in serial and 22m 16s with the combined optimizations.** That is **2.65×** the throughput for 80 attempts, or **62.2% less active time**. This comparison measures the settings above together. It does not isolate any one contributor’s speedup.
+
+| Same L4, 80 claims | Active time | LLM calls | Decisive | Inconclusive | Errors | Label matches |
+|---|---:|---:|---:|---:|---:|---:|
+| Serial | 3,534.05 s | 236 | 46 | 27 | 7 | 34/80 |
+| Optimized | 1,335.84 s | 235 | 47 | 27 | 6 | 34/80 |
+
+For the **73 claims that completed in both runs**, the literature verdicts and joint verdicts agreed across runs. Six failed in both runs. PA053 failed only in serial. Each configuration ran once. The optimized service was warm, and the serial run resumed after claim 48. See the [paired records and timing protocol](workflow/evaluations/2026-12-17-pump80-l4/).
+
+### Component experiments in the presentation
+
+Each row uses its own baseline. The slide numbers refer to the [team presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf). The speedups cannot be multiplied.
+
+| Slide | Experiment and workload | Baseline → comparison | Reported result and check |
+|---|---|---|---|
+| 7 | [FFT](simulation_optimization/README.md), 57 records | Serial NumPy → eight SciPy processes, longest files first | 19.39 → 5.21 s, **3.72×**. All 35,611,172 complex bins matched. |
+| 8 | [Scheduling](simulation_optimization/results/runs.csv), eight processes | Static blocks → longest files first | 5.87 → 5.21 s, **11.1% less time**. Both use eight processes. |
+| 9 | [BM25](literature_agent/benchmarks/README.md), 12 SciFact queries over 5,183 abstracts | Full scan → indexed search | 5.121 → 0.393 s, **13.03×** after setup and **5.15×** including startup. Zero first-pass query-cache hits. |
+| 9 | [Offline Prepare](literature_agent/benchmarks/README.md), 80 synthetic pump inputs | Baseline → optimized after startup | 9.651 → 2.247 s, **4.30×**. No live inference. |
+| 10–12 | [Verify](literature_agent/hpml%20work/README.md), L4, document first | Prefix cache off → on | First token 999.3 → 296.6 ms (**70.3% less**). Mean claim time 68.31 → 64.99 s (**4.86% less**). All 206 jointly completed pairs agreed. |
+| 13 | [OP05](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md), Apple M5, Qwen3-4B | Cache off → on for one repeated L1 claim | 15.955 → 14.443 s, **9.48% less time**. All eight verdicts were inconclusive. |
+| 14 | [Surrogate](surrogate/runs/v111_round2/SUMMARY.md), 63 held-out L2 cases | Fastest network → interpolation | Mean NRMSE fell from 0.2422 to 0.1517. Latency rose from 14.16 to 112.72 μs per prediction. |
+| 17 | Prepare, 16 relations on one H100 | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
+| 20 | [Envelope extraction](simulation_optimization/README.md), two axes | Separate spectra → shared spectrum | **1.99×** median paired speedup. All six peaks matched. |
+
+**Prepare evidence.** Slide 17 reports 576 model requests across 12 batches. The measurement covers attempts, regardless of whether the resulting inputs qualified for simulation. The underlying H100 trial logs are unavailable in this repository. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
 
 ![Mean latency and throughput across the four L4 prompt and cache settings](literature_agent/hpml%20work/KV-cache-L4.png)
 
-### Pump80 results
+### Supplementary experiment: expanding literature coverage
 
-On one NVIDIA L4, the optimized workflow took **22m 16s** versus **58m 54s**
-for the serial control. All 73 claims completed by both runs received the
-same verdict. The [paired benchmark](workflow/evaluations/2026-12-17-pump80-l4/)
-measures the combined effect of the optimizations.
+**Why did the adaptive run take 74m 10s?** It processed the same 80 claims with a larger reading workload. Model call attempts rose from 235 to 828 (**3.52×**), and active time rose from 22m 16s to 74m 10s (**3.33×**). Indexed retrieval, four concurrent Verify workers, document-first prompts and prefix caching stayed enabled.
 
-[Adaptive retrieval](workflow/evaluations/2026-12-17-wide80/) found article
-body passages for all 80 claims. It took 74m 10s and encountered 16 errors.
-A [targeted rerun](workflow/evaluations/2026-12-17-wide80/retry16/) recovered
-all 16. The combined results contain 50 decisive answers, 34 of which
-match the dataset labels.
+| Literature workload | Fixed, optimized | Adaptive, first run |
+|---|---:|---:|
+| Papers selected per claim | 2 | 5 initially, then 5 more for 58 claims |
+| Claims with article body passages | 57/80 | 80/80 |
+| Errors | 6 | 16 |
+| Label matches across all attempts | 34/80 | 26/80 |
+| Label matches among the same 58 completed claims | 26/58 | 24/58 |
 
-These experiments use archived simulations. A simulated detection under
-specific conditions does not establish performance on a physical pump.
+[Adaptive retrieval](workflow/evaluations/2026-12-17-wide80/) started with 25 candidates per claim and searched prefetched reserves when more evidence was needed. The model read selected passages or abstracts. The run used another L4 instance and changed sources, ranking and extraction rules. These changes prevent attributing the timing difference to paper count alone.
+
+[Recovery of the 16 errors](workflow/evaluations/2026-12-17-wide80/retry16/) took an additional 12m 45s. The other 64 outcomes stayed unchanged. The merged results had 50 decisive answers, 30 inconclusive answers and no execution errors. Label agreement was **34/50 among decisions** and **34/80 across all attempts**. The revised prompt was tested only on the 16 failures.
+
+The simulation results apply to the modeled operating conditions. The dataset labels do not provide independent physical validation.
 
 ## 5. Repository Structure
 
@@ -161,15 +197,6 @@ Across the four caching settings, 821 of 960 attempts completed and 139 failed v
 See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict checks. The workflow queries archived sensor readings. The benchmark excludes fresh MATLAB simulation.
 
 ## 9. AI Use Disclosure
-
-Qwen models ran the inference experiments. The tools below assisted with project development and writing.
-
-| Tool | Assistance | Affected material | Checks |
-|---|---|---|---|
-| ChatGPT / Codex | Implemented and debugged workflow and retrieval changes, ran experiments, interpreted results and drafted text | Workflow code, Pump80 runs, README, demo and presentation materials | Unit tests, paired comparisons and checks against saved logs |
-| Cursor Agent | Earlier project overview | Root README history | [Recorded revision](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/4639d8a) |
-
-Contributor confirmations and conversation links are pending.
 
 ## 10. License and Citation
 
