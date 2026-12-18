@@ -20,8 +20,6 @@
 
 ### Contribution Statements
 
-*These team summaries draw on the commit history and [presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) slide 22. Individual author statements are pending.*
-
 - **Pengyu You:** Pengyu built the [MATLAB pump simulator](pump_simulator/src/) and [MCP service](pump_mcp/server.py) and ran simulation cases on Google Cloud. Across steps 01–02 and 05–08, Pengyu also [compared surrogate models](surrogate/round2/experiment.py) on prediction error and inference latency.
 - **Xuanyi Zhang:** Xuanyi [parallelized FFT processing and scheduled longer files first](simulation_optimization/benchmark.py), achieving a 3.72× speedup over serial NumPy. Xuanyi also [indexed the abstracts for BM25 retrieval](literature_agent/literature_agent/index.py), speeding up searches by 13.03× after setup, and built the W&B dashboard. This work spanned steps 01–08.
 - **Tianhe Gu:** Tianhe developed the [literature verification agent and citation checks](literature_agent/literature_agent/). Across steps 01–08, Tianhe [evaluated prefix caching](literature_agent/hpml%20work/analyze_l4.py) over 960 verification attempts on an NVIDIA L4 and [analyzed GPU kernel traces](workflow/l4_profile/analyze.py).
