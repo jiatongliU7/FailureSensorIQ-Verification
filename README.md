@@ -272,6 +272,7 @@ See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict che
 ---
 
 ## 9. AI Use Disclosure
+We used ChatGPT and Codex to clarify technical concepts, debug code, and improve the grammar and readability of our writing. We verified the suggested changes through testing and manual review.
 
 ## 10. License and Citation
 
