@@ -19,6 +19,15 @@ class TierTests(unittest.TestCase):
         self.assertFalse(r['simulation_executed'])
         return r
 
+    def test_unrepresentable_json_integer_is_refused(self):
+        for field in ("severity", "ambient_C", "severity_ratio"):
+            with self.subTest(field=field):
+                result = self.get(**{field: 10**500})
+                self.assertEqual(result["status"], "OUT_OF_RANGE")
+                self.assertIsNone(result["source"])
+                self.assertIsNone(result["case"])
+                self.assertIsNone(result["estimate"])
+
     def test_registered_new_levels_never_estimated(self):
         for lv in (1,2):
             with patch('pump_mcp.lookup.estimate',side_effect=AssertionError('unexpected estimation')):

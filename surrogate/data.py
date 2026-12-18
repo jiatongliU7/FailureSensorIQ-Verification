@@ -71,6 +71,8 @@ def csv_source(path, summary_path):
 
 
 def load(config, base):
+    if not __debug__:
+        raise RuntimeError("Enable Python assertions for archive and split checks. Remove -O or PYTHONOPTIMIZE.")
     paths, timings, raw = {}, {}, []
     def source(name):
         p = (base / name).resolve()

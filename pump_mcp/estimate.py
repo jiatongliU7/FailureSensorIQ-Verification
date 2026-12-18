@@ -20,7 +20,12 @@ def prepare_query(args,grid,result):
     fault=args['fault_type']
     args=dict(args)
     numeric=('severity','severity_ratio','ambient_C','synchronous_setting_rad_s','K_total','support_modal_gap_percent')
-    if any(not math.isfinite(args[k]) for k in numeric if k in args):
+    # JSON integers can exceed the floating-point range used for interpolation.
+    try:
+        finite = all(math.isfinite(args[k]) for k in numeric if k in args)
+    except OverflowError:
+        return None,reject(result,'OUT_OF_RANGE','Coordinate exceeds the floating-point range.')
+    if not finite:
         return None,reject(result,'OUT_OF_RANGE','All coordinates must be finite.')
     if 'support_modal_gap_percent' in args and fault!='mounting_fault':
         return None,reject(result,'NOT_APPLICABLE','Modal clearance applies only to mounting_fault.')

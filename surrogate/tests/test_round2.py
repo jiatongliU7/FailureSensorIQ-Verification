@@ -7,7 +7,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "round2"))
 from experiment import prepare
-from evaluate import replay
+from evaluate import replay, records
+from models import Interpolator
+import pandas as pd
 from tables import counts
 
 
@@ -28,6 +30,23 @@ class RoundTwoDataTests(unittest.TestCase):
         self.assertEqual(len({(r["fault_type"], r["op"]) for r in test}), 63)
         self.assertTrue(all(r["ambient_C"] == 25 and r["fault_type"] != "bearing_damage"
                             for r in dev + test))
+
+    def test_heldout_l2_interpolation(self):
+        """Recompute the primary archived score without training or remote logging."""
+        fold, = [f for f in self.folds if f["split"] == "B"]
+        ids = fold["train"] + fold["val"]
+        predictions = Interpolator(self.data, ids).predict(self.data["x"][fold["test"]])
+        values, decisions = records(self.data, fold, "interpolation", 0, predictions, ids)
+        frame = pd.DataFrame(values)
+        primary = frame[frame.primary & ~frame.healthy_identity]
+        self.assertTrue(primary.normalized_squared_error.notna().all())
+        errors = primary.groupby(["sensor", "feature_key"]).normalized_squared_error.mean().pow(0.5)
+        macro = errors.groupby(level="sensor").mean()
+        self.assertEqual(len(macro), 7)
+        self.assertEqual(round(macro.mean(), 4), 0.1517)
+        self.assertEqual(len(decisions), 423)
+        self.assertEqual(sum(d["truth_category"] == "NOT_DETECTABLE" for d in decisions), 411)
+        self.assertTrue(all(d["correct"] for d in decisions))
 
     def test_qualified_decisions(self):
         self.assertEqual(replay(self.data)["exact_replayed_decisions"], 2178)
