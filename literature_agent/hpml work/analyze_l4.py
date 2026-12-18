@@ -9,6 +9,9 @@ for p in sorted(base.glob('*_first')):
  print(p.name,len(rows),[round(i['wall_s'],1) for i in s], [i['errors'] for i in s],len(set(r['question_id'] for r in rows)),co.Counter((r['status'],r['verdict']) for r in rows))
  calls=[c['usage'] for r in rows for c in r['calls']]
  T=sum(i['wall_s'] for i in s)
+ request_s=st.mean(c['seconds'] for r in rows for c in r['calls'])
+ first_s=st.mean(c['ttft_s'] for c in calls)
+ print('request_s, remaining_s, TTFT share',request_s,request_s-first_s,first_s/request_s)
  print('wall,avg,ok/h,hits,ttft,tpot,out,requests,p95',T,T/len(rows),sum(i['completed'] for i in s)*3600/T,sum(c['cache_hit_tokens'] for c in calls)/sum(c['input_tokens'] for c in calls),st.mean(c['ttft_s'] for c in calls),st.mean(c['tpot_s'] for c in calls),sum(c['output_tokens'] for c in calls),len(calls),sorted(r['seconds'] for r in rows)[227])
  gpu=list(csv.reader(p.with_suffix('.csv').open()))[1:]
  print('gpu',len(gpu),st.mean(float(r[3].split()[0]) for r in gpu),max(int(r[5].split()[0]) for r in gpu))

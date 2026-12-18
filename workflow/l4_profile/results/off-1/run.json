@@ -1,0 +1,13 @@
+{
+  "mode": "off",
+  "generated": 1,
+  "cached": 0,
+  "prompt": 636,
+  "input_sha256": "1648201c2a5ab26b25a57c1982fafaaa6672a6c37da13540470084e0e94c9e37",
+  "output_ids": [
+    515
+  ],
+  "gpu": "NVIDIA L4",
+  "torch": "2.13.0+cu130",
+  "vllm": "0.31.0"
+}

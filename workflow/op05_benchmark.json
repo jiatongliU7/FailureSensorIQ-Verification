@@ -1,0 +1,227 @@
+{
+  "rows": [
+    {
+      "pair": 1,
+      "mode": "off",
+      "cached_tokens": [
+        0,
+        0
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 12.995742125436664,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 15.15649833297357,
+      "literature_s": 13.002104500308633,
+      "mcp_s": 2.1524075833149254,
+      "judge_s": 9.104190394282341e-05,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 1,
+      "mode": "on",
+      "cached_tokens": [
+        579,
+        579
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 11.462328583933413,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 14.75578087521717,
+      "literature_s": 11.473274750169367,
+      "mcp_s": 3.2797927921637893,
+      "judge_s": 0.00025245780125260353,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "on",
+      "cached_tokens": [
+        579,
+        579
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 12.013836875092238,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 14.385538500268012,
+      "literature_s": 12.020996625069529,
+      "mcp_s": 2.362322334200144,
+      "judge_s": 0.00014083413407206535,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 2,
+      "mode": "off",
+      "cached_tokens": [
+        0,
+        0
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 13.963774790521711,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 16.648502041120082,
+      "literature_s": 13.971980416681617,
+      "mcp_s": 2.6734502078033984,
+      "judge_s": 0.00016320915892720222,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 3,
+      "mode": "off",
+      "cached_tokens": [
+        0,
+        0
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 14.016607291530818,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 16.50604545790702,
+      "literature_s": 14.023839583154768,
+      "mcp_s": 2.4797984999604523,
+      "judge_s": 0.00011562509462237358,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 3,
+      "mode": "on",
+      "cached_tokens": [
+        579,
+        579
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 12.041386000346392,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 14.523788709193468,
+      "literature_s": 12.050584624987096,
+      "mcp_s": 2.470418999902904,
+      "judge_s": 9.600026533007622e-05,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 4,
+      "mode": "on",
+      "cached_tokens": [
+        579,
+        579
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 11.69611004088074,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 14.105447124689817,
+      "literature_s": 11.702617375180125,
+      "mcp_s": 2.400375791825354,
+      "judge_s": 9.670807048678398e-05,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    },
+    {
+      "pair": 4,
+      "mode": "off",
+      "cached_tokens": [
+        0,
+        0
+      ],
+      "input_tokens": [
+        682,
+        692
+      ],
+      "output_tokens": [
+        249,
+        238
+      ],
+      "model_s": 13.129516958259046,
+      "literature": "INCONCLUSIVE",
+      "simulation": "INCONCLUSIVE",
+      "wall_s": 15.509514833800495,
+      "literature_s": 13.136031667236239,
+      "mcp_s": 2.3696599998511374,
+      "judge_s": 0.00011141737923026085,
+      "final": {
+        "verdict": "INCONCLUSIVE",
+        "basis": "insufficient_evidence"
+      }
+    }
+  ],
+  "mean_s": {
+    "off": 15.955140166450292,
+    "on": 14.442638802342117
+  },
+  "speedup": 1.1047247241177904,
+  "reduction_pct": 9.479712170054079,
+  "same_decisions": true
+}
