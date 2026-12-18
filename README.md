@@ -45,6 +45,12 @@ The inference study measures the time spent processing shared papers and generat
 
 See the [server configuration and driver history](literature_agent/hpml%20work/README.md). The [two-paper workflow](workflow/PUMP80.md) and [adaptive retrieval](workflow/WIDE.md) use separate protocols.
 
+### Pump archive and prediction task
+
+The [case table](pump_mcp/data/sensor_responses.parquet) contains 381 records. The v1.10 plan covered 255 cases. Of these, 225 steady runs and 12 coast-downs finished. The 18 outer-race runs at 15 and 35 °C were cancelled. The [severity extension](surrogate/runs/v111_round2/detection_counts_25C.csv) added 126 completed steady cases at 25 °C for seven faults at L1 and L2. These cases support descriptive comparisons and training only.
+
+The [surrogate](surrogate/README.md) predicts signed changes from a matched healthy case for seven sensor classes. Vibration uses acceleration in m/s². The 351 steady cases include 27 healthy references. MCP returns the archived case when available. Within the documented limits it can interpolate missing steady changes. Estimates contain no new detection verdict. [Input fields and units](pump_mcp/docs/INTERFACE.md) · [Operating points and severities](pump_simulator/protocol/V8-S1-v1.0/)
+
 ## 3. Baseline, Bottleneck and Optimizations
 
 The [L4 trace](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) attributes 95.6% of GPU kernel time to decoding in one uncached 64-token run (slide 11). The cache study held the prompt order fixed within each comparison and measured both time to first token and total time per claim.
@@ -112,6 +118,20 @@ Each row uses its own baseline. The slide numbers refer to the [team presentatio
 
 The simulation results apply to the modeled operating conditions. The dataset labels do not provide independent physical validation.
 
+### Simulation decisions and surrogate checks
+
+The [80 simulation decisions](pump_mcp/data/relation_results.csv) include 7 conditional supports, 46 cases of conditional counterevidence and 27 inconclusive results. The [decision guide](pump_mcp/data/RELATIONS_README.md) preserves both aggregation rules. The team revised the rule **after seeing the results** to align with the requirements. PA027 and PA070 changed. PA009 remains inconclusive because its environmental check is incomplete. An unmodeled path gives no evidence of irrelevance.
+
+| Evaluation | Interpolation NRMSE | Original MLP NRMSE | Interpolation agreement | Always predict no detection |
+|---|---:|---:|---:|---:|
+| [Round 1, unseen operating points](surrogate/runs/v110_round1/SUMMARY.md) | 0.0814 | 0.1242 | 1,326/1,332 | 1,215/1,332 (91.22%) |
+| [Round 2, unseen operating points](surrogate/runs/v111_round2/SUMMARY.md) | 0.0822 | 0.1167 | 2,172/2,178 | 2,040/2,178 (93.66%) |
+| [Round 2, held-out L2](surrogate/runs/v111_round2/SUMMARY.md) | 0.1517 | 0.2422 | 423/423 | 411/423 (97.16%) |
+
+Interpolation had lower macro NRMSE than every tested network. Both operating-point evaluations produced the same six PA070 false positives at L3, OP04 and OP06 at 15, 25 and 35 °C. Exclude near-resonant support cases and outer-race severity extrapolation. Agreement uses archived thresholds and numerical error bounds. Only 12 L2 comparisons were detectable.
+
+[Timing protocol](surrogate/round2/config.json) · Apple M5 Pro CPU, batch one, 100 warm-ups and 1,000 timed calls per fold and seed. Interpolation used NumPy/SciPy float64. Networks used single-threaded PyTorch float32 with float64 transforms and five seeds. The recorded latencies exclude loading, encoding, MCP transport and decisions.
+
 ## 5. Repository Structure
 
 | Component | Purpose |
@@ -125,9 +145,9 @@ The simulation results apply to the modeled operating conditions. The dataset la
 
 ## 6. How to Reproduce
 
-### Rebuild the L4 figure and verify the Pump80 tables
+### 6.1 Environment and headline reproduction
 
-From the repository root, use Python 3.11 and Bash. This runs the existing
+From the repository root, use Python 3.11 or 3.12 and Bash. This runs the existing
 [L4 analysis](literature_agent/hpml%20work/README.md) on bundled measurements
 and checks the [Pump80 release](workflow/evaluations/README.md) against its checksum.
 
@@ -141,6 +161,14 @@ Use `bash scripts/verify_results.sh --l4-only` to skip the release download.
 Generated figures stay under `local_runs/`. The checks reuse recorded outputs.
 Fresh inference requires separate [fixed-candidate](workflow/PUMP80.md)
 or [adaptive](workflow/WIDE.md) inputs and a running model server.
+
+Expect a 2.646× throughput ratio for the fixed benchmark and 73 paired completions. The L4 output includes the two document-first means (68.31 and 64.99 seconds). This CPU check takes seconds to minutes after installation, depending on downloads and font caching. No model checkpoint is required.
+
+### 6.2 Data and runtime requirements
+
+The [recorded L4 runs](literature_agent/hpml%20work/metrics/), pump tables and [surrogate configurations](surrogate/) are included. The full check above downloads the Pump80 ZIP once per invocation unless a verified copy is present at `local_runs/pump80-evidence-v1.zip`. For an offline check after installation, use the L4-only option or supply the ZIP in advance.
+
+Fresh physical cases require [MATLAB and simulator inputs](pump_simulator/README.md). Recreating cloud timings also requires comparable hardware and the original workloads. The private FFT input archive and raw simulation trajectories are not bundled. A fresh L4 inference experiment requires a model server and GPU. The tests below need neither cloud resources nor MATLAB.
 
 ### Quick start
 
@@ -163,14 +191,28 @@ The launcher sets up a missing environment and downloads the model if needed. It
 bundled paper excerpt and archived simulation results. The [runbook](workflow/RUNBOOK.md)
 also covers live search and new MATLAB runs.
 
-### Tests
+### 6.3 Offline workflow tests
 
 ```bash
 ./workflow/setup.sh
 .venv-workflow/bin/python -m unittest discover -s workflow/tests
 ```
 
-### Baseline, optimized runs and profiling
+### 6.4 Archive tests and minimal evaluation
+
+Use the workflow environment above for the MCP and simulator tests. Use a separate Python 3.14 environment for evaluation because the archived PyArrow versions differ.
+
+```bash
+.venv-workflow/bin/python -m unittest discover -s pump_mcp/tests
+.venv-workflow/bin/python -m unittest discover -s pump_simulator/tests
+python3.14 -m venv surrogate/.venv
+surrogate/.venv/bin/python -m pip install -r surrogate/requirements.txt
+surrogate/.venv/bin/python -m unittest discover -s surrogate/tests
+```
+
+The last command checks the 80-row detection table and recomputes the primary interpolation result on 63 held-out L2 cases. It checks macro NRMSE of 0.1517 and agreement on 423 comparisons. It does not train networks, log runs or change the archive. Keep Python assertions enabled. See [full evaluation instructions](surrogate/README.md) for optional training.
+
+### 6.5 Baseline, optimized runs and profiling
 
 | Experiment | Measurements | Records |
 |---|---|---|
@@ -180,6 +222,10 @@ also covers live search and new MATLAB runs.
 | Retrieval | [Protocol](literature_agent/benchmarks/README.md) | [Baseline](literature_agent/benchmarks/baseline.json) · [Optimized](literature_agent/benchmarks/optimized.json) |
 | Surrogate | [Evaluation protocol](surrogate/README.md) | [Held-out results](surrogate/runs/v111_round2/SUMMARY.md) |
 
+### 6.6 Quickstart for the reported speedup
+
+With the environment installed, run `bash scripts/verify_results.sh` from the repository root. The [single-case example](#quick-start) checks a separate decision path.
+
 ## 7. Experiment Tracking
 
 The [public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) compares baseline and optimized runs. The [experiment guide](workflow/evaluations/) documents the release checksum, record layout and verification commands.
@@ -187,6 +233,10 @@ The [public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-univ
 ## 8. Correctness, Trade-offs and Observations
 
 Across the four caching settings, 821 of 960 attempts completed and 139 failed validation. Of the 206 document-first pairs that completed in both settings, all agreed. For claim-first prompts, 7 of 193 completed pairs differed. The [experiment notes](literature_agent/hpml%20work/README.md) document run order, output lengths and the driver change.
+
+**Counting outcomes.** The [12 attempt logs](literature_agent/hpml%20work/metrics/) contain 45 supported, 776 completed but inconclusive, zero refuted and 139 failed attempts. Count status before verdict because failed attempts also carry an inconclusive verdict.
+
+**Physical scope.** The simulator uses illustrative parameters that have not been validated on an EBARA pump. It is not a digital twin. Only vibration was compared with public pump measurements. The separate V9-B comparison checked consistency after calibration and provides no independent validation. Conditional counterevidence applies only to the modeled conditions, L3 severity and specified instrument precision. End-to-end diagnostic accuracy on real equipment remains unverified.
 
 ### How a claim is evaluated
 
@@ -198,6 +248,13 @@ See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict che
 
 ## 9. AI Use Disclosure
 
+**Yes. Known assistance so far.** Each member still needs to verify the scope of use and the checks performed before submission. The final disclosure must also appear in the report appendix.
+
+| Tool | Use | Material affected | Checks and outstanding review |
+|---|---|---|---|
+| ChatGPT / Codex | Development and debugging assistance, code review, result checks and documentation edits | Pump simulator, MCP, surrogate pipeline, tests and this README | Offline tests and interpolation checks against archived data. No fresh MATLAB validation in the final review. |
+| ChatGPT / Codex | Help drafting and revising presentation material and preparing the demonstration | Presentation and demo materials | Compared selected slide figures with the archived tables. Authors still need to review the text, interpretation and full disclosure. |
+
 ## 10. License and Citation
 
 The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/FailureSensorIQ) is distributed under Apache-2.0. Third-party materials retain their own terms. The team has not granted a repository-wide license.
@@ -205,5 +262,14 @@ The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/Failu
 **Suggested citation**
 
 Pengyu You, Xuanyi Zhang, Tianhe Gu, Shi Chen and Jiatong Liu. *Verified FailureSensorIQ*. Columbia University, COMS 6998, Fall 2026. [Source and version history](https://github.com/jiatongliU7/FailureSensorIQ-Verification).
+
+```bibtex
+@misc{verifiedfailuresensoriq2026,
+  author = {You, Pengyu and Zhang, Xuanyi and Gu, Tianhe and Chen, Shi and Liu, Jiatong},
+  title = {Verified FailureSensorIQ},
+  year = {2026},
+  url = {https://github.com/jiatongliU7/FailureSensorIQ-Verification}
+}
+```
 
 For questions, [open an issue](https://github.com/jiatongliU7/FailureSensorIQ-Verification/issues).
