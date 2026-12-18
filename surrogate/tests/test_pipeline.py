@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 
@@ -19,6 +20,16 @@ class PipelineTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cfg=json.loads((ROOT/'config.json').read_text())
         cls.data=load(cls.cfg,ROOT)
+
+    def test_optimized_python_cannot_skip_integrity_checks(self):
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", "-c",
+             "import json, pathlib, data; "
+             "data.load(json.loads(pathlib.Path('config.json').read_text()), pathlib.Path('.'))"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        )
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("Python assertions", proc.stderr)
 
     def test_population_and_units(self):
         d=self.data
