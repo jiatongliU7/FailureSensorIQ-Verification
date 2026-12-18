@@ -1,4 +1,5 @@
 """Bounded retrieval → extraction → synthesis → auditable report pipeline."""
+from copy import deepcopy
 from datetime import datetime, timezone
 import json
 import time
@@ -207,7 +208,7 @@ class LiteratureAgent:
 
         return self.store.get_or_compute('pdf-v1', [url, cfg.max_pdf_pages], cfg.search_ttl_seconds, fetch)
 
-    def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget):
+    def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget, prior_evidence=()):
         start = time.perf_counter()
         cfg = self.settings
         retrieval_seconds = 0.0
@@ -239,7 +240,12 @@ class LiteratureAgent:
             tick = time.perf_counter()
             try:
                 run.model_call()
-                completion = self.tools.call(run, 'judge_evidence', messages, SCHEMA)
+                schema = SCHEMA
+                if cfg.constrain_document_ids:
+                    schema = deepcopy(SCHEMA)
+                    doc_id = schema['properties']['evidence']['items']['properties']['doc_id']
+                    doc_id['enum'] = [doc['id'] for doc in chunk_docs]
+                completion = self.tools.call(run, 'judge_evidence', messages, schema)
             except Exception as exc:
                 calls.append({'stage': stage, 'seconds': time.perf_counter()-tick, 'error': type(exc).__name__, 'usage': {}})
                 raise
@@ -281,6 +287,8 @@ class LiteratureAgent:
                         errors.append({'stage': 'extract', 'doc_id': doc['id'], 'error': type(exc).__name__})
             if budget_exhausted:
                 errors.append({'stage': 'budget', 'error': 'Model call budget exhausted before all selected chunks were processed'})
+            if prior_evidence:
+                evidence = list(prior_evidence) + evidence
             if evidence and len(calls) < call_budget:
                 # Synthesis sees exact source quotations, not ungrounded extraction explanations.
                 sources = [{'id': e['evidence_id'], 'title': e['title'], 'sentences': [q['text'] for q in e['quotes']],
