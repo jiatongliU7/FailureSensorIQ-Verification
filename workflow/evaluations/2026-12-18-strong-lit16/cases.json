@@ -1,0 +1,274 @@
+[
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "damaged impeller",
+      "sensor": "power",
+      "question_id": "PREP001"
+    },
+    "verify_input": {
+      "question_id": "PA026",
+      "asset": "centrifugal pump",
+      "fault": "damaged impeller",
+      "sensor": "power",
+      "claim": "In a centrifugal pump, power can be used to detect damaged impeller."
+    },
+    "weak_prepare_id": "PREP001",
+    "weak_verify_id": "PA026"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "damaged impeller",
+      "sensor": "pressure or vacuum",
+      "question_id": "PREP002"
+    },
+    "verify_input": {
+      "question_id": "PA027",
+      "asset": "centrifugal pump",
+      "fault": "damaged impeller",
+      "sensor": "pressure or vacuum",
+      "claim": "In a centrifugal pump, pressure or vacuum can be used to detect damaged impeller."
+    },
+    "weak_prepare_id": "PREP002",
+    "weak_verify_id": "PA027"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "damaged seals",
+      "sensor": "fluid leakage",
+      "question_id": "PREP003"
+    },
+    "verify_input": {
+      "question_id": "PA032",
+      "asset": "centrifugal pump",
+      "fault": "damaged seals",
+      "sensor": "fluid leakage",
+      "claim": "In a centrifugal pump, fluid leakage can be used to detect damaged seals."
+    },
+    "weak_prepare_id": "PREP003",
+    "weak_verify_id": "PA032"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "damaged seals",
+      "sensor": "oil leakage",
+      "question_id": "PREP004"
+    },
+    "verify_input": {
+      "question_id": "PA035",
+      "asset": "centrifugal pump",
+      "fault": "damaged seals",
+      "sensor": "oil leakage",
+      "claim": "In a centrifugal pump, oil leakage can be used to detect damaged seals."
+    },
+    "weak_prepare_id": "PREP004",
+    "weak_verify_id": "PA035"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "eccentric impeller",
+      "sensor": "vibration",
+      "question_id": "PREP005"
+    },
+    "verify_input": {
+      "question_id": "PA050",
+      "asset": "centrifugal pump",
+      "fault": "eccentric impeller",
+      "sensor": "vibration",
+      "claim": "In a centrifugal pump, vibration can be used to detect eccentric impeller."
+    },
+    "weak_prepare_id": "PREP005",
+    "weak_verify_id": "PA050"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "eccentric impeller",
+      "sensor": "speed",
+      "question_id": "PREP006"
+    },
+    "verify_input": {
+      "question_id": "PA048",
+      "asset": "centrifugal pump",
+      "fault": "eccentric impeller",
+      "sensor": "speed",
+      "claim": "In a centrifugal pump, speed can be used to detect eccentric impeller."
+    },
+    "weak_prepare_id": "PREP006",
+    "weak_verify_id": "PA048"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "bearing damage",
+      "sensor": "vibration",
+      "question_id": "PREP007"
+    },
+    "verify_input": {
+      "question_id": "PA010",
+      "asset": "centrifugal pump",
+      "fault": "bearing damage",
+      "sensor": "vibration",
+      "claim": "In a centrifugal pump, vibration can be used to detect bearing damage."
+    },
+    "weak_prepare_id": "PREP007",
+    "weak_verify_id": "PA010"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "bearing damage",
+      "sensor": "coast down time",
+      "question_id": "PREP008"
+    },
+    "verify_input": {
+      "question_id": "PA001",
+      "asset": "centrifugal pump",
+      "fault": "bearing damage",
+      "sensor": "coast down time",
+      "claim": "In a centrifugal pump, coast down time can be used to detect bearing damage."
+    },
+    "weak_prepare_id": "PREP008",
+    "weak_verify_id": "PA001"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "bearing wear",
+      "sensor": "temperature",
+      "question_id": "PREP009"
+    },
+    "verify_input": {
+      "question_id": "PA019",
+      "asset": "centrifugal pump",
+      "fault": "bearing wear",
+      "sensor": "temperature",
+      "claim": "In a centrifugal pump, temperature can be used to detect bearing wear."
+    },
+    "weak_prepare_id": "PREP009",
+    "weak_verify_id": "PA019"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "bearing wear",
+      "sensor": "oil debris",
+      "question_id": "PREP010"
+    },
+    "verify_input": {
+      "question_id": "PA014",
+      "asset": "centrifugal pump",
+      "fault": "bearing wear",
+      "sensor": "oil debris",
+      "claim": "In a centrifugal pump, oil debris can be used to detect bearing wear."
+    },
+    "weak_prepare_id": "PREP010",
+    "weak_verify_id": "PA014"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "mounting fault",
+      "sensor": "vibration",
+      "question_id": "PREP011"
+    },
+    "verify_input": {
+      "question_id": "PA070",
+      "asset": "centrifugal pump",
+      "fault": "mounting fault",
+      "sensor": "vibration",
+      "claim": "In a centrifugal pump, vibration can be used to detect mounting fault."
+    },
+    "weak_prepare_id": "PREP011",
+    "weak_verify_id": "PA070"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "mounting fault",
+      "sensor": "length measurement",
+      "question_id": "PREP012"
+    },
+    "verify_input": {
+      "question_id": "PA063",
+      "asset": "centrifugal pump",
+      "fault": "mounting fault",
+      "sensor": "length measurement",
+      "claim": "In a centrifugal pump, length measurement can be used to detect mounting fault."
+    },
+    "weak_prepare_id": "PREP012",
+    "weak_verify_id": "PA063"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "unbalance",
+      "sensor": "vibration",
+      "question_id": "PREP013"
+    },
+    "verify_input": {
+      "question_id": "PA080",
+      "asset": "centrifugal pump",
+      "fault": "unbalance",
+      "sensor": "vibration",
+      "claim": "In a centrifugal pump, vibration can be used to detect unbalance."
+    },
+    "weak_prepare_id": "PREP013",
+    "weak_verify_id": "PA080"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "unbalance",
+      "sensor": "temperature",
+      "question_id": "PREP014"
+    },
+    "verify_input": {
+      "question_id": "PA079",
+      "asset": "centrifugal pump",
+      "fault": "unbalance",
+      "sensor": "temperature",
+      "claim": "In a centrifugal pump, temperature can be used to detect unbalance."
+    },
+    "weak_prepare_id": "PREP014",
+    "weak_verify_id": "PA079"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "misalignment",
+      "sensor": "vibration",
+      "question_id": "PREP015"
+    },
+    "verify_input": {
+      "question_id": "PA060",
+      "asset": "centrifugal pump",
+      "fault": "misalignment",
+      "sensor": "vibration",
+      "claim": "In a centrifugal pump, vibration can be used to detect misalignment."
+    },
+    "weak_prepare_id": "PREP015",
+    "weak_verify_id": "PA060"
+  },
+  {
+    "prepare_input": {
+      "asset": "pump",
+      "fault": "misalignment",
+      "sensor": "power",
+      "question_id": "PREP016"
+    },
+    "verify_input": {
+      "question_id": "PA056",
+      "asset": "centrifugal pump",
+      "fault": "misalignment",
+      "sensor": "power",
+      "claim": "In a centrifugal pump, power can be used to detect misalignment."
+    },
+    "weak_prepare_id": "PREP016",
+    "weak_verify_id": "PA056"
+  }
+]

@@ -1,0 +1,259 @@
+% HPML partial report draft, 2026-12-17.
+% Filled: I, II, III-A, III-B, IV-C. Other sections are short TODO stubs.
+% Authors must review the course AI policy and supply their own analysis.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{xcolor}
+\definecolor{todocolor}{RGB}{160,35,35}
+\newcommand{\todo}[1]{\par\noindent{\color{todocolor}\textbf{TODO:} #1}\par}
+\newcommand{\flag}[1]{\texttt{#1}}
+\graphicspath{{figures/}}
+
+\title{Verified FailureSensorIQ: System Design and Performance Evaluation}
+\author{\IEEEauthorblockN{Pengyu You, Xuanyi Zhang, Tianhe Gu, Shi Chen, and Jiatong Liu}
+\IEEEauthorblockA{Columbia University, New York, USA}}
+
+\begin{document}
+\maketitle
+\noindent\textbf{Code:} \url{https://github.com/jiatongliU7/FailureSensorIQ-Verification}\\
+\textbf{Dashboard:} \url{https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==}
+\todo{Confirm the course Team ID and final author metadata.}
+
+\begin{abstract}
+This working draft describes a pump fault--sensor verification system and its performance studies.
+\todo{Write the final abstract after the remaining experiments, interpretation, and conclusions have been reviewed.}
+\end{abstract}
+\begin{IEEEkeywords}
+industrial fault verification, literature evidence, simulation input preparation, performance evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+Industrial condition monitoring links equipment failure modes to measurements that may reveal them. FailureSensorIQ studies this knowledge through multiple-choice questions about industrial assets, failure modes, and sensors~\cite{failuresensoriq}. A dataset association, however, does not specify a complete experiment: a physical comparison also needs an operating condition, a fault intervention, a measurement definition, and model inputs. Our project, Verified FailureSensorIQ, develops a traceable verification prototype around these requirements, with centrifugal pumps as the implemented simulation testbed.
+
+The prototype combines literature processing with matched healthy and faulty pump responses. Its literature agent exposes two task interfaces. \emph{Verify} retrieves source passages and returns a literature-based claim judgment. \emph{Prepare} takes a raw asset--fault--sensor relation and retrieves information for a fixed simulator input checklist, returning a native request together with citations, unresolved fields, and readiness flags. These interfaces support different tasks: producing a document-backed verdict and preparing the inputs of a conditioned physical experiment. The system retains the distinction between independent literature and simulation evidence and a hybrid experiment in which literature supplies simulation inputs.
+
+The implementation also provides several computational workloads for performance evaluation: local document retrieval, LLM extraction and synthesis, simulation signal processing, and surrogate prediction. We evaluate these workloads separately, recording their hardware, timing boundaries, and output checks. In particular, our Prepare study fixes sixteen relations and varies client workers against one H100-hosted language model. Its median batch time changes from 661.3 to 121.6 seconds between one and eight workers, while none of the 192 attempts reaches evidence readiness. Reporting both measurements preserves the distinction between attempt throughput and the production of qualified simulator inputs.
+
+This project contributes (1) a verification and preparation interface with explicit evidence and execution contracts; (2) implementations and measurements of retrieval reuse, prefix caching, bounded task parallelism, signal-processing optimizations, and surrogate alternatives; and (3) artifacts that retain configurations, errors, numerical checks, and unresolved evidence. Our claims are scoped to these software and model experiments. The report does not establish real-pump validity or an industrial accuracy score against independently annotated pump relations.
+
+\section{Related Work}
+\label{sec:related}
+\textbf{Industrial knowledge and evidence verification.}
+FailureSensorIQ evaluates sensor--failure knowledge through industrial MCQA derived from ISO material~\cite{failuresensoriq}. We use its pump mappings as a source of relations to investigate, while attaching experiment conditions and evidence records. Scientific claim verification provides a related evidence-centered task: SciFact pairs scientific claims with abstracts, labels, and supporting rationales~\cite{scifact}. Our repository includes a small SciFact development pilot, but the pump studies do not inherit SciFact labels or constitute a held-out industrial verification benchmark.
+
+\textbf{Retrieval-grounded generation.}
+Retrieval-augmented generation combines a language model with external document memory~\cite{rag}. Our agent follows a retrieve--read--check workflow using lexical BM25 ranking~\cite{bm25}, bounded source extraction, and sentence references. It does not train the dense retriever and sequence-to-sequence RAG model studied by Lewis et al. In addition to document-backed classification, Prepare maps a relation to versioned input requirements and records values, units, source passages, scenario conditions, and missing information. This adds an explicit simulator handoff to the retrieval workflow; it does not make quotation matching a proof of physical applicability.
+
+\textbf{LLM serving and request reuse.}
+PagedAttention and vLLM address KV-cache management and request serving~\cite{pagedattention}. Automatic prefix caching reuses cached computations for shared prompt prefixes; the vLLM documentation distinguishes this reuse from the generation of new tokens~\cite{apc}. Our Verify experiment varies prompt layout and caching, whereas the Prepare scaling experiment disables model-result and prefix caches and varies independent client workers. Qwen2.5-7B-Instruct~\cite{qwen} is the fixed model in the latter experiment. The retrieval index, bounded scheduler, FFT-processing alternatives, and surrogate comparisons are evaluated as project components with their own measurement and validation protocols.
+
+\section{Methodology}
+\label{sec:method}
+\subsection{Task Scope and System Architecture}
+\label{sec:architecture}
+We represent a raw relation as $r=(a,f,s)$, where $a$ is an asset class, $f$ a failure mode, and $s$ a sensor type. Applicable conditions and execution selections are stored separately rather than inferred from the dataset label. The pump evaluation space contains eight failure categories and ten sensor categories, giving eighty candidate relations: thirty-six carry related labels in the source mapping and forty-four carry unrelated labels. These labels are preserved as dataset assertions, separate from the evidence generated by our system.
+
+The architecture has four principal components. The literature agent retrieves and processes documents through Verify or Prepare. The MATLAB pump runtime evaluates a fixed model structure with hydraulic/drive, rotor--bearing, thermal, and implemented fault paths, returning qualified quantities or explicit unavailable outputs. The pump MCP service exposes archived cases and bounded interpolation through tool calls. The joint judge checks whether literature and simulation evidence refer to the requested conditions and feature before combining admissible branch results.
+
+A simulation comparison matches the healthy and faulty cases by operating point, environment, scenario, model identity, and measurement definition. Fault parameters identify the intervention; the sensor selects the observation rather than prescribing its expected value. Numerical qualification and physical validity remain separate report fields. The current model retains unimplemented outputs, including oil leakage, debris, and housing Z motion, and does not claim measured-device validation.
+
+The archived simulation collection contains 351 cases. The performance experiments use different subsets or inputs: for example, FFT processing uses 57 records, while the real-LLM Prepare study uses sixteen fixed relations. These counts refer to distinct experimental units and are not combined into a single verification sample size.
+
+\subsection{Verification, Preparation, and Simulation Contracts}
+\label{sec:contracts}
+\textbf{Verify.}
+The Verify interface accepts an explicit claim and structured asset, fault, sensor, and condition fields. A bounded loop generates queries, retrieves and deduplicates documents, ranks them, and obtains source excerpts or available public full text. LLM extraction identifies evidence and sentence references; program checks reconstruct quotations from the supplied source sentences. Synthesis returns \flag{SUPPORTED}, \flag{REFUTED}, or \flag{INCONCLUSIVE}, with citations and limitations. A valid source reference establishes that a quotation exists in the retrieved text, while applicability and interpretation remain separate checks. Applicable conflicting evidence is retained rather than silently discarded. The default integrated workflow on the main branch calls Verify.
+
+\textbf{Prepare.}
+Prepare accepts the raw relation, together with optional explicit execution selections. A versioned rules registry determines required fields and units from the supported asset, fault, sensor, and model requirements. Physical fields begin unknown. The agent uses the resulting checklist for retrieval and extracts only source-backed candidates, including a value, unit, source identifier, sentence references, source scenario, and operating conditions. Checks retain missing, invalid, or conflicting candidates. The runner may search again for missing fields when its budget and stopping rules permit; invalid evidence and execution errors can stop the measured main-branch path earlier. Prepare returns an evidence report and simulator handoff, not a standalone relation verdict.
+
+Three states distinguish interface compatibility from evidential completeness: \flag{request\_valid} records whether the native request conforms to the execution interface; \flag{evidence\_ready} records whether its required evidence passes the relevant checks and profile status; and \flag{ready\_to\_simulate} additionally requires the execution prerequisites. A legal request can therefore remain unready. For the main-branch case 3.0 interface, the caller supplies severity, operating point, ambient temperature, variant, and scenario selections. Retrieved physical values remain in the evidence report and do not arbitrarily overwrite the registered simulator configuration.
+
+\textbf{Physical execution and archived access.}
+The MATLAB runtime produces matched responses under a selected model and numerical protocol. The MCP lookup path reads existing responses; bounded interpolation is separately identified and does not launch MATLAB. The joint judge checks source and case identities, feature units and location, numerical gates, error bounds, and the relevant detection policy. It distinguishes an execution failure from an evaluated but inconclusive claim. In particular, a below-threshold response does not by itself refute a directional claim. Literature-only and simulation-only results retain their respective evidence origins; using literature to configure a simulation is a hybrid path.
+
+An opt-in local extension adds a case 4.0 physical-parameter channel while retaining the main registered route. It consumes explicit physical inputs for the fixed topology, blocks missing inputs by default, and optionally fills absent values from a caller-selected registered configuration. Every filled field records its source, and fallback does not change the original literature readiness flag. This extension and its native MATLAB pilot are distinct from the case 3.0 H100 scaling workload in Section~\ref{sec:prepare-scaling}.
+
+\subsection{Physical Logic of the Pump Simulator}
+\label{sec:pump-physics}
+The working simulator requirements organize a relation as a causal path from fault parameters, through physical interactions, to a specified observation~\cite{pump-spec}. The reference implementation uses coupled low-order hydraulic/drive, rotor--bearing, and thermal models, with the available seal mechanisms. Figure~\ref{fig:pump-physics} summarizes the physical feedback.
+
+\textbf{Drive and hydraulic working point.}
+Actual shaft speed $\omega$ follows the balance between motor torque and hydraulic, bearing, and seal loads. Flow $Q$ follows the intersection of the speed-dependent pump curve and the pipe-system curve:
+\begin{align}
+J\dot{\omega} &= \tau_m-\tau_{\mathrm{hyd}}-\tau_b-\tau_s,\\
+H_{\mathrm{pump}}(Q,\omega) &= H_{\mathrm{static}}+K_{\mathrm{pipe}}Q^2.
+\end{align}
+Here $J$ is rotating inertia and $K_{\mathrm{pipe}}$ describes network resistance. Speed changes the pump curve; the resulting flow and head change load torque, which feeds back to speed. Bearing and seal losses also enter that balance. Hydraulic power $\rho gQH$, shaft power, and electrical input power retain separate loss accounts.
+
+\textbf{Faults, contact, and vibration.}
+A fault perturbs a shared physical quantity: unbalance adds a rotating force of magnitude $U\omega^2$ for unbalance moment $U$; mounting faults change support properties; misalignment changes coupling offsets; bearing defects or wear change contact geometry or clearance. Rotor and housing motion then follow the structural dynamics, schematically
+\begin{equation}
+M\ddot q+C\dot q+Kq=f_{\mathrm{hyd}}+f_{\mathrm{fault}}+f_{\mathrm{contact}}(q,\dot q).
+\end{equation}
+The contact term is nonlinear. Housing acceleration and its frequency/order features are computed at the specified observation point. Shaft displacement is a different quantity and requires a transfer relation before it can represent housing vibration.
+
+\textbf{Friction, heat, and feedback.}
+Bearing reactions determine frictional loss and heating. A lumped thermal network balances heat generation, transfer, and cooling, with node balances of the form $C_i\dot T_i=P_i-\sum_jG_{ij}(T_i-T_j)$. Oil temperature changes viscosity, which changes friction and seal behavior and therefore the torque and heat balances. Each loss enters the energy ledger once. The native case iterates actual speed, flow, temperatures, and mean window loads to joint steady state, then evaluates short structural windows at those conditions; it does not integrate every slow thermal process at the vibration time step.
+
+\textbf{From physical states to observations.}
+Fixed conversions give speed $n=60\omega/(2\pi)$ and shaft power $P=\tau\omega$. Converting head to pressure requires density and the relevant velocity, elevation, and reference-pressure terms. Leakage needs a compatible gap/area, pressure-drop, and fluid-property model. Coast-down requires a distinct drive-release experiment, integrating inertia against resisting torque. Particle concentration additionally requires generation, transport, oil-volume, and removal balances; a wear parameter alone is insufficient. The current implementation leaves oil leakage, oil debris, and housing Z acceleration unavailable where their physical paths are absent. Numerical qualification and physical validation remain separate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/pump-physical-coupling.pdf}
+\caption{Physical feedback in the low-order reference model. Shared fault parameters perturb the coupled states; virtual measurements are derived from the resulting response. The working specification also identifies output paths that remain unimplemented.}
+\label{fig:pump-physics}
+\end{figure}
+
+\subsection{Workloads and Measurement Protocol}
+Separate workloads measure retrieval, Verify inference, Prepare batches, FFT processing, surrogate prediction, and an integrated OP05 case.
+\todo{Add the shared workload/hardware table, complete software versions, timing boundaries, cache states, repetition counts, and metric definitions for all experiments.}
+
+\subsection{Optimization Methods and Validation Criteria}
+The implementation includes retrieval indexing and caching, prefix reuse, bounded relation workers, FFT-processing alternatives, and surrogate models.
+\todo{Describe each owner's optimization and its control, profiling evidence, numerical or output checks, and failure policy.}
+
+\section{Experimental Results}
+\label{sec:results}
+\subsection{Local Retrieval and Signal Processing}
+The archived measurements report 13.03$\times$ local retrieval speedup excluding setup and 3.72$\times$ FFT-processing speedup.
+\todo{Add baseline/optimized settings, three-trial statistics, initialization and memory costs, and the retrieval/FFT correctness checks.}
+
+\subsection{Prefix Caching for Literature Verification}
+The document-first comparison reports 70.3\% lower time to first token and 4.86\% lower wall time per claim attempt.
+\todo{Add the full comparison, profiling evidence, driver and output controls, 206 complete pairs, incomplete/error denominators, and the author's interpretation.}
+
+\subsection{Strong Scaling of Simulation Input Preparation}
+\label{sec:prepare-scaling}
+\textbf{Setup.}
+We fixed sixteen raw pump relations covering the eight configured faults and ten sensor types, and varied Prepare client workers over $p\in\{1,2,4,8\}$. Each setting ran three trials with rotated setting order and fresh agent/storage instances. The model server remained one H100 running Qwen2.5-7B-Instruct in BF16 through vLLM 0.26.0. Model-result and server prefix caches were disabled. Search and model-call ceilings remained eight at every setting; generation used temperature zero, request seed 42, and a 4,096-token completion limit. This is a client-concurrency sweep against a fixed single-GPU service, not a multi-GPU or kernel-scaling experiment.
+
+The source pool was frozen after 39 real OpenAlex searches and contained 128 deduplicated real documents, including four extracted public PDFs. Native BM25 retrieval, LLM parameter extraction, evidence checks, request adaptation, and the runner's actual stopping behavior were timed. Corpus acquisition, model startup, warm-up, and batch initialization were excluded. The caller supplied the same execution selection for all tasks: L3, OP05, $25\,^{\circ}\mathrm{C}$, nominal scenario, and primary variant. These choices were not values inferred from the literature.
+
+\textbf{Batch performance.}
+Let $T_p$ be the median batch wall time at $p$ workers. We report speedup $S_p=T_1/T_p$ and worker efficiency $E_p=S_p/p$. Table~\ref{tab:prepare-scaling} gives the measured medians. Eight workers reduced batch time from 661.3 to 121.6 seconds, corresponding to 5.44$\times$ speedup and 68.0\% worker efficiency. Attempt throughput changed from 1.45 to 7.89 attempts per minute. Each batch contained sixteen relations and 48 real model requests, giving twelve batches, 192 attempts, and 576 requests overall. Figure~\ref{fig:prepare-scaling} shows the measured scaling and trial ranges.
+
+\begin{table}[t]
+\caption{Real-LLM Prepare scaling; three trials per worker count. Efficiency is $S_p/p$, not GPU utilization.}
+\label{tab:prepare-scaling}
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $T_p$ (s) & $S_p$ & $E_p$ (\%) & Attempts/min \\
+\midrule
+1 & 661.3 & 1.00 & 100.0 & 1.45 \\
+2 & 361.2 & 1.83 & 91.5 & 2.66 \\
+4 & 216.5 & 3.05 & 76.4 & 4.43 \\
+8 & 121.6 & 5.44 & 68.0 & 7.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{prepare-batch-time.pdf}
+\caption{Median Prepare batch time and min--max ranges over three trials on one H100 service, with sixteen relations per batch. The measured unit is a preparation attempt; no attempt reached evidence readiness.}
+\label{fig:prepare-scaling}
+\end{figure}
+
+\textbf{Output validity and stopping behavior.}
+All 192 native requests passed schema validation, but zero attempts became evidence-ready or proceeded to physical simulation. There were 186 stops for invalid parameter evidence and six execution-error stops; every attempt ended after the first search round. Thus the measurement includes the configured loop's actual first-round exits, rather than a successful multi-round evidence-completion path. The evidence profile also remained draft. The six execution-error relations were distributed as 3, 1, 2, and 0 across the respective worker settings, each with 48 attempts.
+
+The runner retained 49 nonconflicting field values across the sweep, including six numeric instances. These were mechanically accepted fields, not independently approved pump parameters. The source audit includes an induction-machine current description accepted as a pump-vibration measurement location. Quotation and value checks therefore cannot be reported as a domain accuracy score. No independent pump gold labels were supplied.
+
+\textbf{Comparability and scope.}
+Raw inputs, retrieved source records, and ordered extraction documents matched the first serial reference in all 192 attempts. Of 564 comparable successful-call prompts, 563 matched exactly; complete accepted-parameter maps matched in 183 of 192 attempts. Per-call usage and output volume were retained because generated lengths were not assumed equal, and failed-call usage was not filled with zero. The median p95 within-worker service latency was 60.8 seconds at one worker and 66.7 seconds at eight workers, a different measure from batch completion time. Accordingly, the 5.44$\times$ result describes measured attempt throughput under the stated controls, with zero qualified-input throughput. The earlier 7.16$\times$ scripted-wait result used eighty relations and a synthetic workload and is reported separately.
+
+\subsection{Surrogate Accuracy and Latency}
+On the reported held-out L2 test, interpolation has NRMSE 0.1517 at 112.72 microseconds, versus 0.2422 at 14.16 microseconds for the original MLP.
+\todo{Add split/seed details, all methods, per-sensor errors, the detectable-case denominator, and the author's accuracy--latency analysis.}
+
+\subsection{Integrated Workflow and Case Study}
+The OP05 microbenchmark compares live Verify with two archived MCP lookups and joint judgment; its reported mean time changes from 15.955 to 14.443 seconds.
+\todo{Add the exact feature and case identity, four paired trials, quality checks, inconclusive outcomes, and the profile-branch source. Distinguish this from new MATLAB execution.}
+
+\subsection{Strong-Model Literature Evaluation: Reserved}
+\label{sec:strong-lit-reserved}
+The planned evaluation uses the same sixteen relation tuples as the Prepare workload above, covering eight faults and ten sensor types. Verify reuses their Pump80 claim text; Prepare uses the current local physical-input profile. Each interface runs once per relation, giving thirty-two relation-level tasks with DeepSeek-V4-Pro-0813. No new MATLAB execution is part of this evaluation.
+\todo{Reserved for the separately reported results. Add per-relation Verify verdicts, citations and errors; Prepare source-backed fields, rejected candidates, missing-input groups and readiness; and fresh API usage, cache state and timing boundaries. State the code, profile, catalogue and retrieval differences from the weaker-model runs; do not present this as a model-only ablation.}
+
+\section{Discussion}
+The experiments have different workloads, timing scopes, and validation levels.
+\todo{Each author supplies their own profiling interpretation, performance reasoning, trade-offs, negative results, limits, and proposed checks. Retain the zero-ready Prepare result and the absence of real-pump validation.}
+
+\section{Conclusion}
+The project implements literature verification, simulation input preparation, and separate performance studies.
+\todo{Write the final conclusion only after the remaining results and author analyses have been reviewed.}
+\label{main-content-end}
+
+\begin{thebibliography}{00}
+\bibitem{failuresensoriq}
+C. Constantinides, D. Patel, S. Lin, C. Guerrero, S. D. Patil, and J. Kalagnanam,
+FailureSensorIQ: A Multi-Choice QA Dataset for Understanding Sensor Relationships and Failure Modes,
+in \emph{NeurIPS Datasets and Benchmarks Track}, 2025.
+[Online]. Available: \url{https://arxiv.org/abs/2506.03278}
+
+\bibitem{scifact}
+D. Wadden et al., Fact or Fiction: Verifying Scientific Claims,
+in \emph{Proc. EMNLP}, 2020, pp. 7534--7550,
+doi: 10.18653/v1/2020.emnlp-main.609.
+
+\bibitem{rag}
+P. Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,
+in \emph{Advances in Neural Information Processing Systems}, 2020.
+[Online]. Available: \url{https://arxiv.org/abs/2005.11401}
+
+\bibitem{bm25}
+S. Robertson and H. Zaragoza,
+The Probabilistic Relevance Framework: BM25 and Beyond,
+\emph{Foundations and Trends in Information Retrieval}, 2009,
+doi: 10.1561/1500000019.
+
+\bibitem{pagedattention}
+W. Kwon et al., Efficient Memory Management for Large Language Model Serving with PagedAttention,
+in \emph{Proc. ACM SOSP}, 2023.
+[Online]. Available: \url{https://arxiv.org/abs/2309.06180}
+
+\bibitem{apc}
+vLLM Contributors, Automatic Prefix Caching, vLLM v0.31.0 documentation.
+[Online]. Available: \url{https://docs.vllm.ai/en/v0.31.0/features/automatic_prefix_caching/}.
+Accessed: Dec. 17, 2026.
+
+\bibitem{qwen}
+A. Yang et al., Qwen2.5 Technical Report, arXiv:2412.15115, 2024.
+[Online]. Available: \url{https://arxiv.org/abs/2412.15115}
+\bibitem{pump-spec}
+\emph{Pump Simulator Implementation Requirements}, project working specification, Oct. 30, 2026. Artifact: \texttt{PUMP\_SIMULATOR\_REQUIREMENTS.pdf}.
+
+\end{thebibliography}
+
+\appendices
+\section{Reproducibility and Experiment Configuration}
+The report draws on main revision \flag{3129e04}, the separately pinned OP05 profile branch, and an uncommitted local physical-input extension.
+\todo{Publish or link exact code/data snapshots, configurations, dashboard exports, environments, reproduction commands, and artifact hashes. Verify public access.}
+
+\section{Additional Profiling and Scheduling Results}
+Supplementary material includes full FFT scheduling, BM25 setup/pass comparisons, L4 traces, and older offline scaling workloads.
+\todo{Insert the reviewed plots, complete trial tables, and scoped captions.}
+
+\section{Evidence Quality and Failure Audit}
+Run artifacts preserve invalid evidence, missing inputs, request validity, readiness, and execution errors.
+\todo{Add the detailed Verify and Prepare audits, source-applicability examples, and denominators.}
+
+\section{Native MATLAB Parameter-Input Pilot}
+In the earlier native pilot, both healthy/fault pairs completed and passed the recorded numerical gates. The strict Prepare path remained blocked by 206 missing fields; explicit registered fallback supplied all 206 fields for its fault request, with zero literature values and the original evidence readiness false. Both evaluated paths remained inconclusive.
+\todo{Add the frozen source identities, raw-case receipts, target features, thresholds, parameter provenance, and qualification limits. This local pilot is separate from the H100 scaling workload.}
+
+\section{AI Use Disclosure}
+\todo{Insert an accurate disclosure of actual assistance, identical to the README block. This draft and its references were prepared with AI assistance; all authors must review the content and follow the course policy. Disclosure does not waive prohibited uses.}
+
+\section{Team Contributions and Artifact Index}
+The existing division covers simulation/MCP/surrogates, CPU optimization, Verify inference, Prepare/parallelism, and joint workflow integration.
+\todo{Each member supplies their own technical statement and commit/PR references in README Team Information; optionally summarize the reviewed statements here.}
+\end{document}

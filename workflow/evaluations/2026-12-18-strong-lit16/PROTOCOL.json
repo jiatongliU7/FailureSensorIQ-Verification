@@ -1,0 +1,29 @@
+{
+  "status": "RUNNING",
+  "relations": 16,
+  "modes": [
+    "verify",
+    "prepare"
+  ],
+  "relation_tasks": 32,
+  "model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+  "temperature": 0,
+  "thinking": false,
+  "max_tokens": 8192,
+  "frozen_weak_prepare_corpus_documents": 128,
+  "corpus_sha256": "d508bb13f8c81191ae5c77f670a5057e284d9f72d5f0db39e32d8cade0d4d7c9",
+  "prior_model_answers_seeded": 0,
+  "pdf_cache_entries_copied": 252,
+  "simulator_executed": false,
+  "registered_fallback": false,
+  "max_fresh_http_attempts": 1200,
+  "global_http_concurrency": 2,
+  "minimum_http_start_interval_s": 5,
+  "comparison_limit": "Same 16 relation tuples as weak Prepare and exact Pump80 Verify claim texts; current code/profile/catalogue and source policy differ, so not a model-only ablation or speedup benchmark.",
+  "dependencies": {
+    "pypdf": "6.21.4",
+    "PyMuPDF": "1.26.7",
+    "fonttools": "4.69.1"
+  },
+  "environment_trial_excluded": "attempt01-missing-fonttools,7 completed HTTP receipts,up to2 in-flight unknown responses"
+}

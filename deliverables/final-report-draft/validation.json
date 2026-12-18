@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-18",
+  "completed_sections": {
+    "I": {
+      "filled": true,
+      "todo_count": 0
+    },
+    "II": {
+      "filled": true,
+      "todo_count": 0
+    },
+    "III-A": {
+      "filled": true,
+      "todo_count": 0
+    },
+    "III-B": {
+      "filled": true,
+      "todo_count": 0
+    },
+    "IV-C": {
+      "filled": true,
+      "todo_count": 0
+    }
+  },
+  "remaining_sections_have_todos": true,
+  "pdf_pages": 5,
+  "main_content_end_page": 5,
+  "main_page_limit": 6,
+  "source_csv_sha256": "6a551970612f0df51b8d8cd8595f2a0e5b04a16e5ba45084e1f6ac46be4bb615",
+  "pdf_sha256": "b24f6de997741ad54a6ac5a1af034deb4863fc697ea632afd6a7d06104539a31",
+  "overfull_boxes": 0,
+  "unresolved_citations_or_references": false,
+  "fonts": [
+    "/AKHCZK+CMR10",
+    "/BZIVMZ+NimbusRomNo9L-Medi",
+    "/CAFSZL+CMSY10",
+    "/DDIEWW+CMSY7",
+    "/FKPJSN+CMMI7",
+    "/IHAIZV+NimbusRomNo9L-Regu",
+    "/IXFAWU+NimbusRomNo9L-MediItal",
+    "/JAGKKY+CMMI8",
+    "/NOMARO+CMMI6",
+    "/PVTTLK+CMR7",
+    "/TQTHRL+NimbusRomNo9L-ReguItal",
+    "/VDVGTR+NimbusMonL-Regu",
+    "/YEUUOC+CMMI10"
+  ],
+  "review_status": "Latest pages rendered and visually reviewed. Physical simulator explanation/diagram added; strong-model outcomes remain reserved.",
+  "is_final_submission": false,
+  "visual_review_passed": true,
+  "final_pdf_pages_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "figure_generator": "Matplotlib 3.11.2; plot_prepare.py; unchanged source summary CSV",
+  "tex_sha256": "af5d023b3a8247642c1705712783d2035a58501d179326a52b8ed6c2dbd75e4d",
+  "strong_model_reserved_section": "IV-F",
+  "strong_model_results_in_manuscript": false,
+  "simulator_physics_section": "III-C"
+}
