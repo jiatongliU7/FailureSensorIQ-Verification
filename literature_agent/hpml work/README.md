@@ -37,6 +37,8 @@ Qwen2.5-7B-Instruct on vLLM 0.31.0 processed [80 pump claims](pump80.jsonl) thre
 
 Hit rate is weighted by input tokens. TTFT and TPOT are request means based on streamed chunks. Mean time divides total group wall time by 240 attempts. P95 uses the pooled per-claim timings. GPU utilization averaged 99.66–99.73%, with peak memory of 21,144–21,348 MiB.
 
+See the [OP05 GPU traces and end-to-end comparison](../../workflow/BENCHMARK.md) for separate experiments on a single question.
+
 ## Interpretation and limits
 
 - The first group ran under driver 580.178.04. A driver update interrupted the experiment before the other three groups resumed. The document-first comparison avoids this change. Sequential run order and differing output lengths can also influence timing.
