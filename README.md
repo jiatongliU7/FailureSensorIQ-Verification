@@ -162,14 +162,14 @@ See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict che
 
 ## 9. AI Use Disclosure
 
-Qwen models provided inference for the experiments. The table lists assistance with the project itself.
+Qwen models ran the inference experiments. The tools below assisted with project development and writing.
 
 | Tool | Assistance | Affected material | Checks |
 |---|---|---|---|
-| ChatGPT / Codex | Workflow implementation and debugging, retrieval changes, experiment execution, interpretation of results, presentation and documentation support | Workflow code, Pump80 experiments, README, demo and presentation materials | Unit tests, paired record checks and comparison with saved logs |
+| ChatGPT / Codex | Implemented and debugged workflow and retrieval changes, ran experiments, interpreted results and drafted text | Workflow code, Pump80 runs, README, demo and presentation materials | Unit tests, paired comparisons and checks against saved logs |
 | Cursor Agent | Earlier project overview | Root README history | [Recorded revision](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/4639d8a) |
 
-This record covers the assistance identified so far. Individual contributors have yet to confirm completeness and provide their conversation references.
+Contributor confirmations and conversation links are pending.
 
 ## 10. License and Citation
 
