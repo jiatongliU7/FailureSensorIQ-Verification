@@ -4,21 +4,25 @@ COMS 6998 High Performance Machine Learning · Columbia University · Fall 2026 
 
 **Which sensors can detect a pump fault?** The project evaluates 80 claims across eight faults and ten sensors. On an NVIDIA L4, prefix caching reduced mean time per claim by **4.86%** with document-first prompts. A separate benchmark measured a **2.65×** speedup for the combined workflow optimizations.
 
-[Reproduce the results](#6-how-to-reproduce) · [Run one example](#quick-start) · [View the dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Download the records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/releases/tag/pump80-data-v1)
+**[Presentation slides (PDF, 23 pages)](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf)** · [Reproduce the results](#6-how-to-reproduce) · [Run one example](#quick-start) · [View the dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Download the records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/releases/tag/pump80-data-v1)
 
 ## Team Information
 
+### Team contributions
+
+The [presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) defines the workflow steps on slide 2 and summarizes team roles on slide 22. The links below trace each role to project files and selected commits.
+
+| Member | UNI | GitHub | Technical work and artifacts | Workflow steps | Selected commits |
+|---|---|---|---|---|---|
+| Pengyu You | py2304 | [YouPengyu](https://github.com/YouPengyu) | [MATLAB pump simulator](pump_simulator/src/), GCP cases, [MCP service](pump_mcp/server.py) and [surrogate evaluation](surrogate/round2/experiment.py) | 01–02, 05–08 | [`6ca9d12`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/6ca9d12008c58dfb248dab488472c21f1b0f136c) [`945a480`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/945a480f551b4fa2399406f85beb48a5707997ea) [`0c10ab9`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/0c10ab9c71e3707ef7cc08d29808347676fa9349) |
+| Xuanyi Zhang | xz3588 | [JoyE-0705](https://github.com/JoyE-0705) | [Parallel FFT and workload scheduling](simulation_optimization/benchmark.py), [BM25 indexing](literature_agent/literature_agent/index.py) and W&B dashboard | 01–08 | [`d51d310`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/d51d3100d866c69e066411b20da062cfe7bccb1e) [`6738951`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/67389514fd43fbaac9e899db1da1cb7f5e969dc0) |
+| Tianhe Gu | tg3039 | [CsEgir](https://github.com/CsEgir) | [Literature verification and citation checks](literature_agent/literature_agent/), [L4 prefix caching](literature_agent/hpml%20work/analyze_l4.py) and [GPU profiling](workflow/BENCHMARK.md) | 01–08 | [`5ac3318`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/5ac33186205c50e1c3ca8a84a626694a85dd3734) [`a1d2bfe`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/a1d2bfecc52c4831d803397b90e15d8685d43d4a) [`faa1c11`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/faa1c11bf945f146f01eac1a9af340acf2b1bc4e) |
+| Shi Chen | cs4797 | [chen172225](https://github.com/chen172225) | [Simulator input preparation and parameter extraction](literature_agent/literature_agent/preparation.py), [batch parallelism and strong scaling](literature_agent/benchmarks/strong_scaling.py) | 01–08 | [`ec1dc36`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/ec1dc364d1b3c3a5f1aaac8ba4d047d7299e8f1e) [`1b714a4`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/1b714a4c527cf12ccb5085676f40037965b71fa0) |
+| Jiatong Liu | jl7751 | [jiatongliU7](https://github.com/jiatongliU7) | [Joint verification](workflow/judge.py), [workflow automation](workflow/auto.py) and [end-to-end Pump80 evaluation](workflow/evaluations/2026-12-17-pump80-l4/) | 01, 05, 07–08 | [`8037b6f`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/8037b6f114e9982166462ceba0a235a8b72fccf5) [`b1eadf1`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/b1eadf175ee46813037f7712e21148478aa949c9) [`1668814`](https://github.com/jiatongliU7/FailureSensorIQ-Verification/commit/16688149748ce10d6ca2304f41a2cc26373c66af) |
+
 ### Contribution Statements
 
-Slide 22 of the presentation summarizes the team roles below. Each member’s personal statement is still outstanding.
-
-| Member | UNI | GitHub | Work and artifacts | Course steps |
-|---|---|---|---|---|
-| Pengyu You | py2304 | [YouPengyu](https://github.com/YouPengyu) | [Pump simulator](pump_simulator/), [MCP](pump_mcp/), GCP cases and [surrogates](surrogate/) | 01–02, 05–08 |
-| Xuanyi Zhang | xz3588 | [JoyE-0705](https://github.com/JoyE-0705) | [Parallel FFT](simulation_optimization/), [BM25 retrieval](literature_agent/benchmarks/) and W&B | 01–08 |
-| Tianhe Gu | tg3039 | [CsEgir](https://github.com/CsEgir) | [Literature agent](literature_agent/), citation checks and [L4 caching](literature_agent/hpml%20work/) | 01–08 |
-| Shi Chen | cs4797 | [chen172225](https://github.com/chen172225) | [Prepare and worker scaling](literature_agent/benchmarks/) | 01–08 |
-| Jiatong Liu | jl7751 | [jiatongliU7](https://github.com/jiatongliU7) | [Joint decisions](workflow/judge.py), [automation](workflow/auto.py) and [tests](workflow/tests/) | 01, 05, 07–08 |
+Individual statements from the five team members are pending.
 
 ## Submission Links
 
