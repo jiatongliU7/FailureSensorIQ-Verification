@@ -8,7 +8,7 @@
 
 ## Team Information
 
-**Team ID:** Dhaval_2
+**Team ID:** 38
 
 | Member | UNI | GitHub | Primary Contribution |
 |---|---|---|---|
@@ -143,6 +143,7 @@ The simulation results apply to the modeled operating conditions. The dataset la
 ```text
 .
 ├── README.md
+├── LICENSE                  # MIT license for original team code
 ├── requirements.txt         # CPU verification environment
 ├── scripts/                 # Rebuild figures and verify released results
 ├── workflow/                # Joint verification, evaluations and tests
@@ -167,7 +168,7 @@ python3 -m venv .venv-workflow
 .venv-workflow/bin/python -m pip install -r requirements.txt
 ```
 
-**Requirements:** Python 3.11, Bash and curl for CPU verification. Fresh inference needs a separate [GPU environment](workflow/PUMP80.md).
+**Requirements:** Python 3.11, Matplotlib 3.11.2 (pinned in `requirements.txt`), Bash and curl for CPU verification. Fresh inference needs a separate [GPU environment](workflow/PUMP80.md).
 
 ### 6.2 Data
 
@@ -274,10 +275,12 @@ We used ChatGPT and Codex to clarify technical concepts, debug code, and improve
 
 ## 10. License and Citation
 
-The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/FailureSensorIQ) is distributed under Apache-2.0. Third-party materials retain their own terms. The team has not granted a repository-wide license.
+The [MIT License](LICENSE) applies only to original code that Team 38 has the right to license. It excludes all data and third-party materials.
+
+The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/FailureSensorIQ) is distributed under Apache-2.0. Third-party materials retain their own terms.
 
 ```bibtex
-@misc{teamDhaval22026hpml,
+@misc{team382026hpml,
   title  = {Verified FailureSensorIQ},
   author = {You, Pengyu and Zhang, Xuanyi and Gu, Tianhe and Chen, Shi and Liu, Jiatong},
   year   = {2026},

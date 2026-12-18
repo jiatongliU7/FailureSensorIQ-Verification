@@ -1,4 +1,4 @@
 # CPU verification and archived MCP example. Python 3.11 or 3.12.
 # GPU serving, FFT benchmarks and surrogate evaluation use separate environments.
 -r workflow/requirements.txt
-matplotlib==3.10.0
+matplotlib==3.11.2
