@@ -1,57 +1,72 @@
-# Verified FailureSensorIQ
+# HPML Final Project: Verified FailureSensorIQ
 
-COMS 6998 High Performance Machine Learning · Columbia University · Fall 2026 · Dr. Kaoutar El Maghraoui · Team Dhaval_2
+> **Course:** COMS 6998 High Performance Machine Learning, Columbia University
+> **Semester:** Fall 2026
+> **Instructor:** Dr. Kaoutar El Maghraoui
 
-**Which sensors can detect a pump fault?** The project evaluates 80 claims across eight faults and ten sensors. On an NVIDIA L4, prefix caching reduced mean time per claim by **4.86%** with document-first prompts. A separate benchmark measured a **2.65×** speedup for the combined workflow optimizations.
-
-**[Presentation slides (PDF, 23 pages)](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf)** · [Reproduce the results](#6-how-to-reproduce) · [Run one example](#quick-start) · [View the dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Download the records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/releases/tag/pump80-data-v1)
+---
 
 ## Team Information
 
-### Team contributions
-
-The [presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) defines the workflow steps on slide 2 and summarizes team roles on slide 22. The links below trace each role to project files.
-
-| Member | UNI | GitHub | Technical work and artifacts | Workflow steps |
-|---|---|---|---|---|
-| Pengyu You | py2304 | [YouPengyu](https://github.com/YouPengyu) | [MATLAB pump simulator](pump_simulator/src/), GCP cases, [MCP service](pump_mcp/server.py) and [surrogate evaluation](surrogate/round2/experiment.py) | 01–02, 05–08 |
-| Xuanyi Zhang | xz3588 | [JoyE-0705](https://github.com/JoyE-0705) | [Parallel FFT and workload scheduling](simulation_optimization/benchmark.py), [BM25 indexing](literature_agent/literature_agent/index.py) and W&B dashboard | 01–08 |
-| Tianhe Gu | tg3039 | [CsEgir](https://github.com/CsEgir) | [Literature verification and citation checks](literature_agent/literature_agent/), [L4 prefix caching](literature_agent/hpml%20work/analyze_l4.py) and [GPU profiling](workflow/BENCHMARK.md) | 01–08 |
-| Shi Chen | cs4797 | [chen172225](https://github.com/chen172225) | [Simulator input preparation and parameter extraction](literature_agent/literature_agent/preparation.py), [batch parallelism and strong scaling](literature_agent/benchmarks/strong_scaling.py) | 01–08 |
-| Jiatong Liu | jl7751 | [jiatongliU7](https://github.com/jiatongliU7) | [Joint verification](workflow/judge.py), [workflow automation](workflow/auto.py) and [end-to-end Pump80 evaluation](workflow/evaluations/2026-12-17-pump80-l4/) | 01, 05, 07–08 |
+- **Team ID:** Dhaval_2
+- **Members**
+  - Pengyu You (py2304, GitHub: [@YouPengyu](https://github.com/YouPengyu)): [MATLAB pump simulator](pump_simulator/src/), GCP cases, [MCP service](pump_mcp/server.py) and [surrogate evaluation](surrogate/round2/experiment.py).
+  - Xuanyi Zhang (xz3588, GitHub: [@JoyE-0705](https://github.com/JoyE-0705)): [Parallel FFT and workload scheduling](simulation_optimization/benchmark.py), [BM25 indexing](literature_agent/literature_agent/index.py) and W&B dashboard.
+  - Tianhe Gu (tg3039, GitHub: [@CsEgir](https://github.com/CsEgir)): [Literature verification and citation checks](literature_agent/literature_agent/), [L4 prefix caching](literature_agent/hpml%20work/analyze_l4.py) and [GPU profiling](workflow/BENCHMARK.md).
+  - Shi Chen (cs4797, GitHub: [@chen172225](https://github.com/chen172225)): [Simulator input preparation and parameter extraction](literature_agent/literature_agent/preparation.py), [batch parallelism and strong scaling](literature_agent/benchmarks/strong_scaling.py).
+  - Jiatong Liu (jl7751, GitHub: [@jiatongliU7](https://github.com/jiatongliU7)): [Joint verification](workflow/judge.py), [workflow automation](workflow/auto.py) and [end-to-end Pump80 evaluation](workflow/evaluations/2026-12-17-pump80-l4/).
 
 ### Contribution Statements
 
-Individual statements from the five team members are pending.
+- **Pengyu You:** *Awaiting personal statement.* Workflow steps 01–02, 05–08 (slide 22).
+- **Xuanyi Zhang:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
+- **Tianhe Gu:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
+- **Shi Chen:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
+- **Jiatong Liu:** *Awaiting personal statement.* Workflow steps 01, 05, 07–08 (slide 22).
 
 ## Submission Links
 
-[GitHub repository](https://github.com/jiatongliU7/FailureSensorIQ-Verification) · [Public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Presentation PDF](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf)
+| Item | Link |
+| --- | --- |
+| GitHub repository | [FailureSensorIQ-Verification](https://github.com/jiatongliU7/FailureSensorIQ-Verification) |
+| Experiment-tracking dashboard (public) | [W&B results report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) |
+| Final report | `deliverables/TeamDhaval_2_HPML_Final_Report.pdf` (pending) |
+| Final presentation | [`deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf`](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) |
+
+---
 
 ## 1. Problem Statement
 
-Can a sensor detect a particular pump fault under specified operating conditions?
-This project checks claims from [FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)
-against published research and simulated pump readings. Each decision includes
-the evidence used and the reason for the verdict.
+Which sensors can detect a pump fault under specified operating conditions?
+We checked 80 claims across eight faults and ten sensors against published research and simulated readings.
+We optimized inference and retrieval to reduce the time spent searching the same papers, processing shared prompts and waiting for model responses.
+The experiments measured both runtime and agreement between verification decisions.
 
-The inference study measures the time spent processing shared papers and generating answers. The workflow benchmark also covers retrieval, storage and request scheduling.
+---
 
 ## 2. Model and Setup
 
-| Item | L4 prefix cache experiment |
-|---|---|
-| Model | Qwen2.5-7B-Instruct, BF16, one NVIDIA L4 |
-| Server | Python 3.10, vLLM 0.31.0, PyTorch 2.13.0+cu132 |
-| Workload | [80 pump claims](literature_agent/hpml%20work/pump80.jsonl), three passes per setting, four settings |
-| Requests | Five extractions per claim with up to four in flight, then one synthesis |
-| Controls | Claim-first or document-first prompts, each with caching off and on |
+- **Model:** Qwen2.5-7B-Instruct, BF16.
+- **Framework:** The [prefix cache study](literature_agent/hpml%20work/README.md) used Python 3.10, vLLM 0.31.0 and PyTorch 2.13.0+cu132. The separate [Pump80 server](workflow/PUMP80.md) used Python 3.12 and vLLM 0.31.0 with CUDA 13.0 wheels.
+- **Dataset:** [FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ), Apache-2.0. The [pump subset](literature_agent/hpml%20work/pump80.jsonl) contains 80 claims.
+- **Changes from the upstream implementation:** We varied prompt order and prefix caching. The integrated workflow also changed retrieval, storage and request scheduling.
+- **Hardware:** One NVIDIA L4 for each inference benchmark. CPU benchmarks and the H100 scaling study used separate systems.
 
-See the [server configuration and driver history](literature_agent/hpml%20work/README.md). The [two-paper workflow](workflow/PUMP80.md) and [adaptive retrieval](workflow/WIDE.md) use separate protocols.
+---
 
 ## 3. Baseline, Bottleneck and Optimizations
 
-The [L4 trace](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) attributes 95.6% of GPU kernel time to decoding in one uncached 64-token run (slide 11). The cache study held the prompt order fixed within each comparison and measured both time to first token and total time per claim.
+- **Baseline:** The [serial Pump80 run](workflow/evaluations/2026-12-17-pump80-l4/) took 3,534.05 s for 80 claims. The separate [document-first cache experiment](literature_agent/hpml%20work/README.md) averaged 68.31 s per claim with caching off.
+- **Bottleneck:** The [L4 trace](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) attributes 95.6% of GPU kernel time to decoding in one uncached 64-token run (slide 11). The cache study held the prompt order fixed within each comparison and measured both time to first token and total time per claim.
+
+| Hypothesis | Optimization | Predicted effect | Measured effect |
+| --- | --- | --- | --- |
+| Workers can process vibration files independently. | Eight SciPy workers with one FFT thread each, longest files first | 71.8% less time in run 1 | [73.1–75.2% less time in runs 2–3](simulation_optimization/results/runs.csv) |
+| One long file can keep a worker busy after others finish. | Schedule large files first from a shared queue | 9.0% less time in run 1 | [16.3–20.4% less time in runs 2–3](simulation_optimization/results/runs.csv) |
+| Repeated searches scan the same abstracts. | Index 5,183 abstracts and score matching documents | 80.1% less time in run 1 | [80.8–81.2% less time in runs 2–3, including setup](literature_agent/benchmarks/README.md) |
+| Placing the paper first lets vLLM reuse a shared prefix. | Enable prefix caching with document-first prompts | Earlier first token | [70.3% lower mean time to first token](literature_agent/hpml%20work/README.md) |
+
+[Slide 7](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) uses run 1 as a retrospective estimate for runs 2 and 3 on the same inputs. The cache comparison on slide 10 has no recorded numerical prediction.
 
 The [Pump80 benchmark](workflow/evaluations/2026-12-17-pump80-l4/) changed several settings together. Both runs used the same L4, Qwen2.5-7B-Instruct, document-first prompts, two fixed papers per claim and the same Pump MCP archive at L3 and 25 °C. All 80 retrieved text digests matched.
 
@@ -65,18 +80,23 @@ The [Pump80 benchmark](workflow/evaluations/2026-12-17-pump80-l4/) changed sever
 
 Pump80 queried stored simulation features. Its timer excluded paper downloads, model startup, VM downtime and Prepare. Neither run processed raw vibration signals, trained a surrogate or launched MATLAB.
 
+---
+
 ## 4. Results Summary
 
-### Pump80 results
+| Metric | Baseline | Optimized | Change | Source (run or file) |
+| --- | --- | --- | --- | --- |
+| Pump80 active time | 3,534.05 s | 1,335.84 s | −62.2% | [Paired records](workflow/evaluations/2026-12-17-pump80-l4/) |
+| Pump80 attempts per minute | 1.36 | 3.59 | 2.65× using unrounded times | [Timing records](workflow/evaluations/2026-12-17-pump80-l4/) |
+| Agreement with dataset labels | 34/80 | 34/80 | Unchanged | [Verdicts](workflow/evaluations/2026-12-17-pump80-l4/) |
+| Decisive answers | 46/80 | 47/80 | +1 | [Verdicts](workflow/evaluations/2026-12-17-pump80-l4/) |
+| Execution errors | 7 | 6 | −1 | [Error analysis](workflow/evaluations/2026-12-17-pump80-l4/) |
+| Document-first time to first token | 999.3 ms | 296.6 ms | −70.3% | [L4 logs](literature_agent/hpml%20work/README.md) |
+| Document-first time per claim | 68.31 s | 64.99 s | −4.86% | [L4 logs](literature_agent/hpml%20work/README.md) |
 
-**The fixed two-paper workload took 58m 54s in serial and 22m 16s with the combined optimizations.** That is **2.65×** the throughput for 80 attempts, or **62.2% less active time**. This comparison measures the settings above together. It does not isolate any one contributor’s speedup.
+**Measurement method:** [Pump80](workflow/evaluations/2026-12-17-pump80-l4/) measured active wall time once per configuration. The optimized service ran first after probe requests. The serial control started fresh and resumed after claim 48. The [cache study](literature_agent/hpml%20work/README.md) timed three passes of 80 claims per setting after server initialization, with no client warm-up. It measured the first streamed token per request and divided total wall time by all 240 attempts per setting.
 
-| Same L4, 80 claims | Active time | LLM calls | Decisive | Inconclusive | Errors | Label matches |
-|---|---:|---:|---:|---:|---:|---:|
-| Serial | 3,534.05 s | 236 | 46 | 27 | 7 | 34/80 |
-| Optimized | 1,335.84 s | 235 | 47 | 27 | 6 | 34/80 |
-
-For the **73 claims that completed in both runs**, the literature verdicts and joint verdicts agreed across runs. Six failed in both runs. PA053 failed only in serial. Each configuration ran once. The optimized service was warm, and the serial run resumed after claim 48. See the [paired records and timing protocol](workflow/evaluations/2026-12-17-pump80-l4/).
+**Headline result (one sentence):** On one L4, the [combined optimizations](workflow/evaluations/2026-12-17-pump80-l4/) increased throughput 2.65× for 80 attempts, with 34 label matches in each run.
 
 ### Component experiments in the presentation
 
@@ -91,16 +111,14 @@ Each row uses its own baseline. The slide numbers refer to the [team presentatio
 | 10–12 | [Verify](literature_agent/hpml%20work/README.md), L4, document first | Prefix cache off → on | First token 999.3 → 296.6 ms (**70.3% less**). Mean claim time 68.31 → 64.99 s (**4.86% less**). All 206 jointly completed pairs agreed. |
 | 13 | [OP05](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md), Apple M5, Qwen3-4B | Cache off → on for one repeated L1 claim | 15.955 → 14.443 s, **9.48% less time**. All eight verdicts were inconclusive. |
 | 14 | [Surrogate](surrogate/runs/v111_round2/SUMMARY.md), 63 held-out L2 cases | Fastest network → interpolation | Mean NRMSE fell from 0.2422 to 0.1517. Latency rose from 14.16 to 112.72 μs per prediction. |
-| 17 | Prepare, 16 relations on one H100 | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
+| 17 | Prepare, [16 relations on one H100](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
 | 20 | [Envelope extraction](simulation_optimization/README.md), two axes | Separate spectra → shared spectrum | **1.99×** median paired speedup. All six peaks matched. |
 
 **Prepare evidence.** Slide 17 reports 576 model requests across 12 batches. The measurement covers attempts, regardless of whether the resulting inputs qualified for simulation. The underlying H100 trial logs are unavailable in this repository. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
 
-![Mean latency and throughput across the four L4 prompt and cache settings](literature_agent/hpml%20work/KV-cache-L4.png)
-
 ### Supplementary experiment: expanding literature coverage
 
-**Why did the adaptive run take 74m 10s?** It processed the same 80 claims with a larger reading workload. Model call attempts rose from 235 to 828 (**3.52×**), and active time rose from 22m 16s to 74m 10s (**3.33×**). Indexed retrieval, four concurrent Verify workers, document-first prompts and prefix caching stayed enabled.
+[Adaptive run records](workflow/evaluations/2026-12-17-wide80/) · **Why did the adaptive run take 74m 10s?** It processed the same 80 claims with a larger reading workload. Model call attempts rose from 235 to 828 (**3.52×**), and active time rose from 22m 16s to 74m 10s (**3.33×**). Indexed retrieval, four concurrent Verify workers, document-first prompts and prefix caching stayed enabled.
 
 | Literature workload | Fixed, optimized | Adaptive, first run |
 |---|---:|---:|
@@ -116,37 +134,56 @@ Each row uses its own baseline. The slide numbers refer to the [team presentatio
 
 The simulation results apply to the modeled operating conditions. The dataset labels do not provide independent physical validation.
 
+---
+
 ## 5. Repository Structure
 
-| Component | Purpose |
-|---|---|
-| [Workflow](workflow/) | Run verification, inspect evidence and combine decisions |
-| [Literature agent](literature_agent/) | Retrieve papers, validate quotations and prepare simulator inputs |
-| [Pump MCP](pump_mcp/) | Query archived sensor measurements and relation verdicts |
-| [Pump simulator](pump_simulator/) | Run the MATLAB model and inspect its assumptions |
-| [Signal processing](simulation_optimization/) | Benchmark feature extraction and parallel scheduling |
-| [Surrogate](surrogate/) | Explore learned approximations of the simulation |
+```text
+.
+├── README.md
+├── requirements.txt         # CPU verification environment
+├── scripts/                 # Rebuild figures and verify released results
+├── workflow/                # Joint verification, evaluations and tests
+├── literature_agent/        # Verify, Prepare and retrieval benchmarks
+├── pump_mcp/                # Archived sensor readings and relation lookups
+├── pump_simulator/          # MATLAB model, protocols and examples
+├── simulation_optimization/ # Signal processing benchmarks
+├── surrogate/               # Surrogate training and evaluation
+└── deliverables/            # Presentation PDF
+```
+
+---
 
 ## 6. How to Reproduce
 
-### Rebuild the L4 figure and verify the Pump80 tables
-
-From the repository root, use Python 3.11 and Bash. This runs the existing
-[L4 analysis](literature_agent/hpml%20work/README.md) on bundled measurements
-and checks the [Pump80 release](workflow/evaluations/README.md) against its checksum.
+### 6.1 Environment
 
 ```bash
+git clone https://github.com/jiatongliU7/FailureSensorIQ-Verification.git
+cd FailureSensorIQ-Verification
 python3 -m venv .venv-workflow
 .venv-workflow/bin/python -m pip install -r requirements.txt
-bash scripts/verify_results.sh
 ```
 
-Use `bash scripts/verify_results.sh --l4-only` to skip the release download.
-Generated figures stay under `local_runs/`. The checks reuse recorded outputs.
-Fresh inference requires separate [fixed-candidate](workflow/PUMP80.md)
-or [adaptive](workflow/WIDE.md) inputs and a running model server.
+**Requirements:** Python 3.11, Bash and curl for CPU verification. Fresh inference needs a separate [GPU environment](workflow/PUMP80.md).
 
-### Quick start
+### 6.2 Data
+
+The [L4 logs](literature_agent/hpml%20work/metrics/) are in the repository. The quickstart downloads the [Pump80 archive](https://github.com/jiatongliU7/FailureSensorIQ-Verification/releases/tag/pump80-data-v1) and verifies its SHA-256 checksum. See the [manual download instructions](workflow/evaluations/README.md#verify-the-results) for offline preparation.
+
+### 6.3 Baseline and Optimized Runs
+
+Section 6.6 checks both recorded configurations. Fresh Pump80 inference requires the original private evidence snapshot, which the release excludes. The [fixed-candidate protocol](workflow/PUMP80.md) documents server setup and batch execution. The [serial and optimized settings](workflow/evaluations/2026-12-17-pump80-l4/) define the comparison.
+
+| Experiment | Measurements | Records |
+|---|---|---|
+| L4 prefix caching | [Configuration and four settings](literature_agent/hpml%20work/README.md) | [Attempt logs and GPU samples](literature_agent/hpml%20work/metrics/) |
+| OP05 | [Latency and kernel tracing](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) | [Profiler records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/tree/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/l4_profile/results) |
+| FFT | [CPU benchmark](simulation_optimization/README.md) | [Trials](simulation_optimization/results/runs.csv) |
+| Retrieval | [Protocol](literature_agent/benchmarks/README.md) | [Baseline](literature_agent/benchmarks/baseline.json) · [Optimized](literature_agent/benchmarks/optimized.json) |
+| Surrogate | [Evaluation protocol](surrogate/README.md) | [Held-out results](surrogate/runs/v111_round2/SUMMARY.md) |
+
+### 6.4 Evaluation
 
 Run the bundled healthy and unbalanced pump cases from the repository root
 with Python 3.11 or later. This example needs no model, GPU or API key.
@@ -167,30 +204,58 @@ The launcher sets up a missing environment and downloads the model if needed. It
 bundled paper excerpt and archived simulation results. The [runbook](workflow/RUNBOOK.md)
 also covers live search and new MATLAB runs.
 
-### Tests
-
 ```bash
-./workflow/setup.sh
 .venv-workflow/bin/python -m unittest discover -s workflow/tests
 ```
 
-### Baseline, optimized runs and profiling
+### 6.5 Profiling
 
-| Experiment | Measurements | Records |
-|---|---|---|
-| L4 prefix caching | [Configuration and four settings](literature_agent/hpml%20work/README.md) | [Attempt logs and GPU samples](literature_agent/hpml%20work/metrics/) |
-| OP05 | [Latency and kernel tracing](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) | [Profiler records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/tree/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/l4_profile/results) |
-| FFT | [CPU benchmark](simulation_optimization/README.md) | [Trials](simulation_optimization/results/runs.csv) |
-| Retrieval | [Protocol](literature_agent/benchmarks/README.md) | [Baseline](literature_agent/benchmarks/baseline.json) · [Optimized](literature_agent/benchmarks/optimized.json) |
-| Surrogate | [Evaluation protocol](surrogate/README.md) | [Held-out results](surrogate/runs/v111_round2/SUMMARY.md) |
+Rebuild the [OP05 figure](workflow/l4_profile/OP05-L4.png) from archived CUDA traces in a separate directory.
+
+```bash
+mkdir -p local_runs
+profile_dir=$(mktemp -d local_runs/profile.XXXXXXXX)
+cp -R workflow/l4_profile "$profile_dir/op05"
+MPLBACKEND=Agg .venv-workflow/bin/python "$profile_dir/op05/analyze.py"
+```
+
+### 6.6 Quickstart: Headline Result
+
+After Section 6.1, run this command from the repository root to recompute the headline speedup from archived records on CPU.
+
+```bash
+bash scripts/verify_results.sh
+```
+
+Expected output includes `Verified 80 pairs, 73 completed in both arms, 2.646x speedup.` The script also checks adaptive retrieval and rebuilds the L4 plots under `local_runs/`. Use `bash scripts/verify_results.sh --l4-only` to skip the Pump80 download and checks.
+
+**Checkpoints:** None required for archived verification.
+
+---
 
 ## 7. Experiment Tracking
 
-The [public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) compares baseline and optimized runs. The [experiment guide](workflow/evaluations/) documents the release checksum, record layout and verification commands.
+- **Dashboard:** [Public W&B dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==)
+- **Platform:** Weights & Biases
+- **Run tags:** Exact tags are unconfirmed. The [record index](workflow/evaluations/) identifies the paired runs as “L4 serial control” and “L4 optimized.”
+- **Report or saved view:** [FailureSensorIQ HPML results](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==)
+
+---
 
 ## 8. Correctness, Trade-offs and Observations
 
+**Correctness or quality check:** For the **73 claims that completed in both runs**, the literature verdicts and joint verdicts agreed across runs. Six failed in both runs. PA053 failed only in serial. Each configuration ran once. The optimized service was warm, and the serial run resumed after claim 48. See the [paired records and timing protocol](workflow/evaluations/2026-12-17-pump80-l4/).
+
 Across the four caching settings, 821 of 960 attempts completed and 139 failed validation. Of the 206 document-first pairs that completed in both settings, all agreed. For claim-first prompts, 7 of 193 completed pairs differed. The [experiment notes](literature_agent/hpml%20work/README.md) document run order, output lengths and the driver change.
+
+**Observations**
+
+- **Prefix caching:** [Slide 10](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) reports a 70.3% reduction in first-token time. Generation still accounted for most of the work, and mean claim time fell 4.86%.
+- **FFT:** [All 35,611,172 complex bins](simulation_optimization/README.md) matched with zero maximum error at relative and absolute tolerances of 1e-10.
+- **Trade-offs:** [Interpolation](surrogate/runs/v111_round2/SUMMARY.md) reduced mean NRMSE from 0.2422 to 0.1517 but took 112.72 μs per prediction compared with 14.16 μs for the fastest network.
+- **What did not work:** The [adaptive run](workflow/evaluations/2026-12-17-wide80/) used more papers and made 828 model calls. Errors rose from 6 to 16, and label matches fell from 34 to 26 across 80 attempts. Other settings changed too.
+
+![Mean latency and throughput across the four L4 prompt and cache settings](literature_agent/hpml%20work/KV-cache-L4.png)
 
 ### How a claim is evaluated
 
@@ -200,14 +265,22 @@ Across the four caching settings, 821 of 960 attempts completed and 139 failed v
 
 See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict checks. The workflow queries archived sensor readings. The benchmark excludes fresh MATLAB simulation.
 
+---
+
 ## 9. AI Use Disclosure
 
 ## 10. License and Citation
 
 The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/FailureSensorIQ) is distributed under Apache-2.0. Third-party materials retain their own terms. The team has not granted a repository-wide license.
 
-**Suggested citation**
+```bibtex
+@misc{teamDhaval22026hpml,
+  title  = {Verified FailureSensorIQ},
+  author = {You, Pengyu and Zhang, Xuanyi and Gu, Tianhe and Chen, Shi and Liu, Jiatong},
+  year   = {2026},
+  note   = {HPML Fall 2026 Final Project, Columbia University},
+  url    = {https://github.com/jiatongliU7/FailureSensorIQ-Verification}
+}
+```
 
-Pengyu You, Xuanyi Zhang, Tianhe Gu, Shi Chen and Jiatong Liu. *Verified FailureSensorIQ*. Columbia University, COMS 6998, Fall 2026. [Source and version history](https://github.com/jiatongliU7/FailureSensorIQ-Verification).
-
-For questions, [open an issue](https://github.com/jiatongliU7/FailureSensorIQ-Verification/issues).
+**Contact:** [Open a GitHub issue](https://github.com/jiatongliU7/FailureSensorIQ-Verification/issues).
