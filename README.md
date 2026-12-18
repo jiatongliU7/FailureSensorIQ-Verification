@@ -22,6 +22,8 @@ This work complements the public [FailureSensorIQ](https://github.com/IBM/Failur
 
 ## Decision workflow
 
+[Adaptive literature retrieval](workflow/evaluations/2026-12-17-wide80/) screened 25 candidates per claim. Body passages reached all 80 claims, but Verify took 3.33 times as long and errors rose from 6 to 16.
+
 [Pump80 paired L4 evaluation](workflow/evaluations/2026-12-17-pump80-l4/) compares serial and optimized Verify on the same GPU. The optimized run took 22m 16s versus 58m 54s (2.65×). All 73 jointly completed decisions agreed across runs.
 
 For a fresh local literature model call plus fast archived pump MCP and joint

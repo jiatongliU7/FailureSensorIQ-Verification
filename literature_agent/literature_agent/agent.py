@@ -208,7 +208,7 @@ class LiteratureAgent:
 
         return self.store.get_or_compute('pdf-v1', [url, cfg.max_pdf_pages], cfg.search_ttl_seconds, fetch)
 
-    def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget):
+    def _verify_round(self, claim, *, dry_run, run, queries, docs, search_trace, call_budget, prior_evidence=()):
         start = time.perf_counter()
         cfg = self.settings
         retrieval_seconds = 0.0
@@ -287,6 +287,8 @@ class LiteratureAgent:
                         errors.append({'stage': 'extract', 'doc_id': doc['id'], 'error': type(exc).__name__})
             if budget_exhausted:
                 errors.append({'stage': 'budget', 'error': 'Model call budget exhausted before all selected chunks were processed'})
+            if prior_evidence:
+                evidence = list(prior_evidence) + evidence
             if evidence and len(calls) < call_budget:
                 # Synthesis sees exact source quotations, not ungrounded extraction explanations.
                 sources = [{'id': e['evidence_id'], 'title': e['title'], 'sentences': [q['text'] for q in e['quotes']],
