@@ -1,256 +1,209 @@
-# FailureSensorIQ-Verification
+# Verified FailureSensorIQ
 
-Literature-Grounded and Physics-Based Verification of Industrial Failure-Sensor Relationships
+COMS 6998 High Performance Machine Learning · Columbia University · Fall 2026 · Dr. Kaoutar El Maghraoui · Team Dhaval_2
 
-We verify claimed relationships among industrial **assets**, **failure modes**, and **sensors** with two complementary modules:
+**Which sensors can detect a pump fault?** The project evaluates 80 claims across eight faults and ten sensors. On an NVIDIA L4, prefix caching reduced mean time per claim by **4.86%** with document-first prompts. A separate benchmark measured a **2.65×** speedup for the combined workflow optimizations.
 
-1. **Literature agent** — retrieve papers, extract traceable evidence, and (when asked) return `SUPPORTED`, `REFUTED`, or `INCONCLUSIVE`.
-2. **Physics simulator** — currently centered on a **centrifugal pump** model (with power transformers as a parallel track) that compares healthy vs fault behavior under stated operating conditions.
+[Reproduce the results](#6-how-to-reproduce) · [Run one example](#quick-start) · [View the dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Download the records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/releases/tag/pump80-data-v1)
 
-Our preferred coupling is:
+## Team Information
 
-- the literature agent supplies **simulation-ready knowledge** (parameter values or ranges, units, applicable conditions, mechanism notes, source passages, and unresolved gaps);
-- the **simulator** produces the conditioned physical outcome used to support, leave open, or narrowly counter a failure–sensor relation.
+### Contribution Statements
 
-Asking the literature agent alone for a final industrial verdict is often unreliable (many pump relations come back `INCONCLUSIVE`). In that setting we treat literature as a **supplement** to simulation rather than the sole judge. Using literature to configure a model and then simulating is a **hybrid** workflow: those two steps are not fully independent proofs of the same relation.
+Slide 22 of the presentation summarizes the team roles below. Each member’s personal statement is still outstanding.
 
-This work complements the public [FailureSensorIQ](https://github.com/IBM/FailureSensorIQ) benchmark (NeurIPS 2025 Datasets & Benchmarks), which probes LLM knowledge of ISO-derived sensor–failure mappings. We focus on **verification**, not on regenerating that MCQA dataset.
+| Member | UNI | GitHub | Work and artifacts | Course steps |
+|---|---|---|---|---|
+| Pengyu You | py2304 | [YouPengyu](https://github.com/YouPengyu) | [Pump simulator](pump_simulator/), [MCP](pump_mcp/), GCP cases and [surrogates](surrogate/) | 01–02, 05–08 |
+| Xuanyi Zhang | xz3588 | [JoyE-0705](https://github.com/JoyE-0705) | [Parallel FFT](simulation_optimization/), [BM25 retrieval](literature_agent/benchmarks/) and W&B | 01–08 |
+| Tianhe Gu | tg3039 | [CsEgir](https://github.com/CsEgir) | [Literature agent](literature_agent/), citation checks and [L4 caching](literature_agent/hpml%20work/) | 01–08 |
+| Shi Chen | cs4797 | [chen172225](https://github.com/chen172225) | [Prepare and worker scaling](literature_agent/benchmarks/) | 01–08 |
+| Jiatong Liu | jl7751 | [jiatongliU7](https://github.com/jiatongliU7) | [Joint decisions](workflow/judge.py), [automation](workflow/auto.py) and [tests](workflow/tests/) | 01, 05, 07–08 |
 
-> **Current honesty limits.** The literature agent is runnable and we have recorded SciFact and pump simulation pilots. That does **not** mean measured-device validation of the pump model, a finished FailureSensorIQ industrial gold evaluation, or an automated closed loop from paper retrieval into MATLAB. Demo corpora are synthetic. API keys are not in Git. Pump MATLAB coefficients in the recorded re-run are **illustrative**.
+## Submission Links
 
----
+[GitHub repository](https://github.com/jiatongliU7/FailureSensorIQ-Verification) · [Public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) · [Presentation PDF](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf)
 
-## Decision workflow
+## 1. Problem Statement
 
-For a fresh local literature model call plus fast archived pump MCP and joint
-judgment, run **`./workflow/auto.sh`**. Requires Python 3.11+ and official Ollama;
-the command sets up Python dependencies and downloads the model on first use.
-It uses a bundled, limited real-paper excerpt and explicitly model-assessed scope
-(no human review). See the [one-command runbook](workflow/RUNBOOK.md#one-command-fresh-literature--fast-simulation)
-for inputs, outputs and custom literature configuration.
+Can a sensor detect a particular pump fault under specified operating conditions?
+This project checks claims from [FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)
+against published research and simulated pump readings. Each decision includes
+the evidence used and the reason for the verdict.
 
+The inference study measures the time spent processing shared papers and generating answers. The workflow benchmark also covers retrieval, storage and request scheduling.
 
-Use the [decision workflow](workflow/README.md) to combine a literature report with matched healthy and fault simulation outputs. The OP05 example runs directly from the saved simulator outputs.
+## 2. Model and Setup
 
-## Motivation
-
-Condition-based maintenance needs trustworthy links from failure modes to sensors under real operating conditions. Model answers and dataset mappings can still be:
-
-- unsupported by published evidence,
-- valid only under unstated conditions, or
-- inconsistent with the physics of a given asset.
-
-We keep both sides auditable: citations must resolve to source sentences; simulation claims must state governing physics, interventions, operating conditions, and limits.
-
----
-
-## Approach
-
-### Module coupling
-
-```text
-Failure–sensor relation (asset / fault / sensor / conditions)
-        │
-        ▼
- Literature agent  ──►  parameters, ranges, units, conditions,
- (retrieve + extract)     mechanism notes, source passages, gaps
-        │
-        ▼
- Pump / asset simulator  ──►  healthy vs fault time series
- (unified entry + modules)      (or derived sensor quantities)
-        │
-        ▼
- Conditioned judgment: in-scope support · INCONCLUSIVE · narrow counter-evidence
-```
-
-- **Literature agent → simulator:** provide values/ranges, units, conditions, mechanism justification, source passages, and gaps. Keep missing values missing; mark assumptions and run sensitivity analysis. Do not invent a new coupling topology for every relation.
-- **Simulator:** accept pump configuration, operating conditions, fault parameters, and model settings; run matched healthy/fault experiments; return sensor-level quantities or intermediates with an explicit conversion.
-- **Current handoff:** literature preparation preserves bounded retrieval/extraction and separates its evidence checklist from main’s native `case` schema 3.0. With explicit severity, OP, environment and scenario choices, `simulation_handoff.simulator_input` is directly accepted by the existing JSON interface; an offline `export-simulation` command writes the request alone. Missing choices remain explicit. Physical literature parameters are retained as evidence, never arbitrary overrides. `request_valid` means interface compatibility; `ready_to_simulate` also requires evidence checks. The agent does not launch MATLAB. See the [operator manual](literature_agent/README.md).
-
-A third verification idea—e.g. a VLM that inspects plotted time series and feeds text feedback back into the simulator—is under discussion for the project architecture. It is **not** implemented here yet.
-
-### Literature agent (`literature_agent/`)
-
-Python package **v0.3.0** on `main`.
-
-```text
-Precise claim + asset / fault / sensor / conditions
-  → deterministic query generation
-  → local / arXiv / OpenAlex / Semantic Scholar retrieval
-  → deduplicate + BM25 rank
-  → optional public PDF full text
-  → LLM evidence extraction (chunked)
-  → code citation validation (reconstruct quotations from source text)
-  → LLM synthesis with conflict retention
-  → optional rule-based follow-up search (budgeted)
-  → report + evidence cards + simulation handoff fields
-```
-
-Design notes:
-
-- Verdicts: `SUPPORTED` / `REFUTED` / `INCONCLUSIVE`. Missing evidence is not refutation.
-- Citation checks prove a quotation exists in the supplied text; they do **not** independently prove scientific interpretation.
-- Default per-claim budgets: up to **3** search rounds, **8** queries, **10** model-call attempts.
-- Runs persist SQLite event traces; REST and MCP can read them.
-
-English workflow: [`literature_agent/workflow.md`](literature_agent/workflow.md).  
-English operator manual: [`literature_agent/README.md`](literature_agent/README.md).
-
-### Physics / pump simulator
-
-We are building a **unified centrifugal-pump simulator** aligned with FailureSensorIQ pump mappings.
-
-| Scope | Target |
+| Item | L4 prefix cache experiment |
 |---|---|
-| Fault classes | 8 — impeller damage, seal damage, impeller eccentricity, bearing damage, bearing wear, installation fault, unbalance, misalignment |
-| Sensor / output classes | 10 — speed, pressure/vacuum, power, temperature, vibration, fluid leakage, oil leakage, coast-down time, length measurement, oil debris |
-| Positive relations (deduped mapping) | 36 pump relations from FailureSensorIQ accompanying data (mapping counts are not independently verified relations) |
-| Modeling style | Component-level simplified physics (not whole-pump 3D CFD/FEA as the starting point); fidelity enough to answer selected relations within stated validation limits |
-| Modules | Hydraulics & drive; rotor/bearing dynamics; thermal; seal/leakage; wear & debris — coordinated through one entry point |
+| Model | Qwen2.5-7B-Instruct, BF16, one NVIDIA L4 |
+| Server | Python 3.10, vLLM 0.31.0, PyTorch 2.13.0+cu132 |
+| Workload | [80 pump claims](literature_agent/hpml%20work/pump80.jsonl), three passes per setting, four settings |
+| Requests | Five extractions per claim with up to four in flight, then one synthesis |
+| Controls | Claim-first or document-first prompts, each with caching off and on |
 
-Each target output is either a **direct** virtual measurement, a quantity **derived** by an explicit formula/table/small model, or honestly left as a **mechanism proxy** (not enough to claim sensor-relation support). Healthy vs fault runs share pump configuration and external conditions and change only the fault parameters of interest. The first-round factorial suggestion in our requirements (healthy / light / medium / severe × speed × network load) is a project starting point, not a universal standard.
+See the [server configuration and driver history](literature_agent/hpml%20work/README.md). The [two-paper workflow](workflow/PUMP80.md) and [adaptive retrieval](workflow/WIDE.md) use separate protocols.
 
-After screening many candidate asset models, we focus simulation effort on **pumps** (simple workflow testbed) and **power transformers** (condition monitoring relevance). Transformer thermal/electrical cases are in progress; their code and device-validated numbers are not published in this Git tree yet. Reported transformer temperature deltas from internal runs still need real-data checks.
+## 3. Baseline, Bottleneck and Optimizations
 
-#### Current V8 runtime
+The [L4 trace](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) attributes 95.6% of GPU kernel time to decoding in one uncached 64-token run (slide 11). The cache study held the prompt order fixed within each comparison and measured both time to first token and total time per claim.
 
-The accepted runtime is in [`pump_simulator/`](pump_simulator/), with a MATLAB quickstart and a versioned JSON `case` interface. `case` balances speed, flow, temperature, viscosity and friction at joint steady state, then returns actual formal-window vibration/displacement waveforms; it does not fabricate a slow-variable time series or run the historical 1800 s pilot. Ten output classes carry trust metadata, and unavailable outputs remain null.
+The [Pump80 benchmark](workflow/evaluations/2026-12-17-pump80-l4/) changed several settings together. Both runs used the same L4, Qwen2.5-7B-Instruct, document-first prompts, two fixed papers per claim and the same Pump MCP archive at L3 and 25 °C. All 80 retrieved text digests matched.
 
-Parameters remain `demo` and `realPumpValidated=false`. Step 5 PB/OA screening and sensor-relation verdicts have not run. Oil leakage/debris and housing Z acceleration remain unmodeled; the Z cross-sensitivity bound is only a design assumption. Existing CWRU evidence stays within its registered bearing-rig frequency scope.
-
-See the [runtime README](pump_simulator/README.md) and [case acceptance report](pump_simulator/CASE_ACCEPTANCE.md). The package preserves the audited delivery snapshot byte for byte, including its pre-publication status note and three frozen protocol directories; this PR publishes that snapshot.
-
-#### Historical MATLAB pump re-run (2026-10-30)
-
-- MATLAB R2026b (`26.2.0.3386108`), macOS ARM, base `ode45`, **1800 s** per case.
-- Explicit log disclaimer: *“Model coefficients are illustrative; no measured-device validation. Inputs include prescribed fault parameters, not agent observations.”*
-- Numerical / archive checks passed; that is **not** real-device validation.
-
-**Baseline (5 cases):** `healthy`, `impeller_loss`, `bearing_friction`, `combined_fault`, `healthy_speed_reduction`.
-
-**NPSH / cavitation (7 cases):** healthy and impeller-loss references, low-pressure without cavitation loss, mild/severe NPSH deficit, plus interventions (speed reduction or pressure recovery).
-
-Under those illustrative settings, examples include impeller loss cutting final flow by about **16%**, a healthy **10%** speed-command reduction cutting flow by about **13%**, and severe NPSH deficit producing cavitation head loss on the order of **19%**. Operating conditions matter: the same relation can look different when speed or suction pressure changes.
-
-The figures above describe the historical 2026-10-30 pilot, not the current V8 runtime. The compact current runtime is in `pump_simulator/`; historical result archives and raw external datasets are not included.
-
----
-
-## Simulation post-processing benchmarks
-
-[Parallel signal processing](simulation_optimization/README.md) benchmarks 57 pump cases on an eight-vCPU GCP VM. Median four-channel acceleration processing time fell from 19.39 s to 5.21 s (3.72×). The [results](simulation_optimization/results/REPORT.md) cover post-processing, with solver timing replay reported separately.
-
-## Repository layout
-
-```text
-FailureSensorIQ-Verification/
-├── README.md                 ← this file
-├── simulation_optimization/  ← Python benchmarks, validation and measured results
-├── pump_simulator/           ← accepted V8 runtime, examples, tests and frozen protocols
-└── literature_agent/         ← literature verification prototype
-    ├── literature_agent/     ← Python package
-    ├── examples/             ← configs, demo corpus, sample claims
-    ├── docs/                 ← OpenAPI, validation notes, reporting diagrams
-    ├── experiments/          ← packaged SciFact development pilot (2026-10-29)
-    ├── tests/
-    ├── workflow.md           ← English workflow
-    ├── dataflow-note.en.md   ← English data-flow walkthrough (SciFact examples)
-    └── README.md             ← full operator manual (English)
-```
-
----
-
-## Quick start (literature agent)
-
-Requires **Python 3.11+**.
-
-```bash
-cd literature_agent
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -e '.[all]'   # PDF + MCP extras; core also runs with stdlib only
-.venv/bin/python -m literature_agent --config examples/config.local.json doctor
-.venv/bin/python -m unittest discover -s tests -v
-```
-
-Retrieval-only dry run (no model calls; verdict is forced `INCONCLUSIVE`):
-
-```bash
-.venv/bin/python -m literature_agent --config examples/config.local.json verify \
-  'A broken rotor bar is associated with stator current spectral sidebands at fixed load.' \
-  --asset 'induction motor' --fault 'broken rotor bar' \
-  --sensor 'stator current' --conditions 'fixed load' --dry-run
-```
-
-Results go under the config’s `data_dir` (SQLite, JSON, Markdown). Relative paths in configs resolve relative to the **config file’s directory**.
-
-### Commands
-
-| Command | Purpose |
-|---|---|
-| `verify` | Verify one claim |
-| `search` | Search configured literature sources |
-| `batch` / `evaluate` | JSONL batch verification / gold evaluation |
-| `ingest` | Import a local PDF/text into a new corpus JSONL |
-| `serve` | Local REST API (default `127.0.0.1:8765`) |
-| `mcp` | stdio MCP tools |
-| `trace` / `doctor` | Read a run’s events / check local config |
-
-Environment variables (export in the shell; `.env` is **not** auto-loaded): [`literature_agent/.env.example`](literature_agent/.env.example). Typical keys: `LIT_MODEL_API_KEY`, `LIT_API_TOKEN`, `OPENALEX_API_KEY`, `SEMANTIC_SCHOLAR_API_KEY`.
-
-Model backends: `none` (dry-run / retrieval-only), local **Ollama**, or any **OpenAI-compatible** Chat Completions endpoint. Example configs: `literature_agent/examples/`.
-
-REST contract: [`literature_agent/docs/openapi.json`](literature_agent/docs/openapi.json).
-
-### SciFact development pilot
-
-Packaged snapshot: [`literature_agent/experiments/scifact_pilot_2026-10-29/`](literature_agent/experiments/scifact_pilot_2026-10-29/).
-
-- 12 SciFact **train** claims × 4 methods (direct / oracle / single-round / iterative) = 48 outcomes.
-- Development pilot only — not held-out evaluation and not industrial-domain validation.
-- Aggregate accuracies (errors counted incorrect): direct 50%, oracle 66.7%, single 50%, iterative 50%.
-- Retrieval-only smoke test recalled 7/8 annotated evidence documents.
-
-Download SciFact data separately (not in Git): [`literature_agent/docs/SCIFACT_PILOT.md`](literature_agent/docs/SCIFACT_PILOT.md).
-
-### Pump simulation
-
-In MATLAB, from this repository root:
-
-```matlab
-cd('pump_simulator');
-r = quickstart();
-```
-
-Validated on macOS with MATLAB R2026b. The quickstart runs healthy OP06 quasistatic coast-down and numerical checks in about 7.5 s on the acceptance machine; it needs no Python or Simulink. A full `operation="case"` additionally uses an existing NumPy/SciPy Python environment and took approximately 990 s for healthy OP05 and 1053 s for unbalance L1 OP05. Follow the [runtime README](pump_simulator/README.md) for exact requests and prerequisites. This is numerical/software acceptance, not real-pump or vibration-amplitude validation. The JSON entry point is available. The [pump MCP service](pump_mcp/README.md) exposes archived lookup/interpolation, and the [verification workflow](workflow/RUNBOOK.md) coordinates literature review and native MATLAB case execution. Automatic paper-to-physics parameter calibration and real-pump validation are not implemented; live end-to-end acceptance still requires the configured model and licensed MATLAB environment.
-
-## Data and artifacts
-
-| Artifact | In this repo? | Notes |
+| Verify component | Serial control | Optimized |
 |---|---|---|
-| Synthetic demo corpus / example claims | Yes | Software-test / demo data |
-| SciFact pilot predictions & reports | Yes (packaged) | Raw SciFact corpus not included |
-| SciFact `corpus.jsonl` / claims | No | Download from AllenAI release |
-| FailureSensorIQ industrial gold set | No | Human-curated evaluation still required for industrial claims |
-| Model API keys / `.venv` / local `runs/` | No | Keep private; gitignored |
-| V8 pump runtime, tests, example summaries and frozen protocols | Yes, `pump_simulator/` | Accepted compact snapshot; raw datasets and large trajectories excluded |
-| Historical pump result archives | No | Historical 2026-10-30 pilot is described above |
-| Pump simulator requirements / meeting notes | Requirements retained in frozen V8-S1-v1.0; meeting notes external | Define scope and literature→simulator interface |
+| Literature retrieval | Recompute BM25 for each search | Precomputed postings and a local query cache |
+| SQLite | New connection per operation | Reuse a connection within a request |
+| Scheduling | One claim and one inference slot | Groups of four claims and four inference slots |
+| vLLM prefix cache | Off | On, 33.04% of queried prefix tokens hit |
+| Model response cache | Off | Enabled, zero hits |
 
----
+Pump80 queried stored simulation features. Its timer excluded paper downloads, model startup, VM downtime and Prepare. Neither run processed raw vibration signals, trained a surrogate or launched MATLAB.
 
-## Related resources
+## 4. Results Summary
 
-- Literature agent operator manual (English): [`literature_agent/README.md`](literature_agent/README.md)
-- English workflow: [`literature_agent/workflow.md`](literature_agent/workflow.md)
-- SciFact data-flow notes: [`literature_agent/dataflow-note.en.md`](literature_agent/dataflow-note.en.md)
-- Software validation record: [`literature_agent/docs/VALIDATION.md`](literature_agent/docs/VALIDATION.md)
-- FailureSensorIQ dataset / software: [IBM/FailureSensorIQ](https://github.com/IBM/FailureSensorIQ)
-- Hugging Face dataset card: [ibm-research/FailureSensorIQ](https://huggingface.co/datasets/ibm-research/FailureSensorIQ)
+### Pump80 results
 
-The compact V8 package includes the frozen requirements and final acceptance reports. Shared planning notes, historical logs and large result archives remain outside this Git tree.
+**The fixed two-paper workload took 58m 54s in serial and 22m 16s with the combined optimizations.** That is **2.65×** the throughput for 80 attempts, or **62.2% less active time**. This comparison measures the settings above together. It does not isolate any one contributor’s speedup.
 
----
+| Same L4, 80 claims | Active time | LLM calls | Decisive | Inconclusive | Errors | Label matches |
+|---|---:|---:|---:|---:|---:|---:|
+| Serial | 3,534.05 s | 236 | 46 | 27 | 7 | 34/80 |
+| Optimized | 1,335.84 s | 235 | 47 | 27 | 6 | 34/80 |
 
-## License / citation
+For the **73 claims that completed in both runs**, the literature verdicts and joint verdicts agreed across runs. Six failed in both runs. PA053 failed only in serial. Each configuration ran once. The optimized service was warm, and the serial run resumed after claim 48. See the [paired records and timing protocol](workflow/evaluations/2026-12-17-pump80-l4/).
 
-No project-level `LICENSE` or citation BibTeX is in the repo yet. For upstream work, follow FailureSensorIQ notices, SciFact, MATLAB / MathWorks references used by the pump requirements, and the licenses of any literature APIs we call.
+### Component experiments in the presentation
+
+Each row uses its own baseline. The slide numbers refer to the [team presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf). The speedups cannot be multiplied.
+
+| Slide | Experiment and workload | Baseline → comparison | Reported result and check |
+|---|---|---|---|
+| 7 | [FFT](simulation_optimization/README.md), 57 records | Serial NumPy → eight SciPy processes, longest files first | 19.39 → 5.21 s, **3.72×**. All 35,611,172 complex bins matched. |
+| 8 | [Scheduling](simulation_optimization/results/runs.csv), eight processes | Static blocks → longest files first | 5.87 → 5.21 s, **11.1% less time**. Both use eight processes. |
+| 9 | [BM25](literature_agent/benchmarks/README.md), 12 SciFact queries over 5,183 abstracts | Full scan → indexed search | 5.121 → 0.393 s, **13.03×** after setup and **5.15×** including startup. Zero first-pass query-cache hits. |
+| 9 | [Offline Prepare](literature_agent/benchmarks/README.md), 80 synthetic pump inputs | Baseline → optimized after startup | 9.651 → 2.247 s, **4.30×**. No live inference. |
+| 10–12 | [Verify](literature_agent/hpml%20work/README.md), L4, document first | Prefix cache off → on | First token 999.3 → 296.6 ms (**70.3% less**). Mean claim time 68.31 → 64.99 s (**4.86% less**). All 206 jointly completed pairs agreed. |
+| 13 | [OP05](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md), Apple M5, Qwen3-4B | Cache off → on for one repeated L1 claim | 15.955 → 14.443 s, **9.48% less time**. All eight verdicts were inconclusive. |
+| 14 | [Surrogate](surrogate/runs/v111_round2/SUMMARY.md), 63 held-out L2 cases | Fastest network → interpolation | Mean NRMSE fell from 0.2422 to 0.1517. Latency rose from 14.16 to 112.72 μs per prediction. |
+| 17 | Prepare, 16 relations on one H100 | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
+| 20 | [Envelope extraction](simulation_optimization/README.md), two axes | Separate spectra → shared spectrum | **1.99×** median paired speedup. All six peaks matched. |
+
+**Prepare evidence.** Slide 17 reports 576 model requests across 12 batches. The measurement covers attempts, regardless of whether the resulting inputs qualified for simulation. The underlying H100 trial logs are unavailable in this repository. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
+
+![Mean latency and throughput across the four L4 prompt and cache settings](literature_agent/hpml%20work/KV-cache-L4.png)
+
+### Supplementary experiment: expanding literature coverage
+
+**Why did the adaptive run take 74m 10s?** It processed the same 80 claims with a larger reading workload. Model call attempts rose from 235 to 828 (**3.52×**), and active time rose from 22m 16s to 74m 10s (**3.33×**). Indexed retrieval, four concurrent Verify workers, document-first prompts and prefix caching stayed enabled.
+
+| Literature workload | Fixed, optimized | Adaptive, first run |
+|---|---:|---:|
+| Papers selected per claim | 2 | 5 initially, then 5 more for 58 claims |
+| Claims with article body passages | 57/80 | 80/80 |
+| Errors | 6 | 16 |
+| Label matches across all attempts | 34/80 | 26/80 |
+| Label matches among the same 58 completed claims | 26/58 | 24/58 |
+
+[Adaptive retrieval](workflow/evaluations/2026-12-17-wide80/) started with 25 candidates per claim and searched prefetched reserves when more evidence was needed. The model read selected passages or abstracts. The run used another L4 instance and changed sources, ranking and extraction rules. These changes prevent attributing the timing difference to paper count alone.
+
+[Recovery of the 16 errors](workflow/evaluations/2026-12-17-wide80/retry16/) took an additional 12m 45s. The other 64 outcomes stayed unchanged. The merged results had 50 decisive answers, 30 inconclusive answers and no execution errors. Label agreement was **34/50 among decisions** and **34/80 across all attempts**. The revised prompt was tested only on the 16 failures.
+
+The simulation results apply to the modeled operating conditions. The dataset labels do not provide independent physical validation.
+
+## 5. Repository Structure
+
+| Component | Purpose |
+|---|---|
+| [Workflow](workflow/) | Run verification, inspect evidence and combine decisions |
+| [Literature agent](literature_agent/) | Retrieve papers, validate quotations and prepare simulator inputs |
+| [Pump MCP](pump_mcp/) | Query archived sensor measurements and relation verdicts |
+| [Pump simulator](pump_simulator/) | Run the MATLAB model and inspect its assumptions |
+| [Signal processing](simulation_optimization/) | Benchmark feature extraction and parallel scheduling |
+| [Surrogate](surrogate/) | Explore learned approximations of the simulation |
+
+## 6. How to Reproduce
+
+### Rebuild the L4 figure and verify the Pump80 tables
+
+From the repository root, use Python 3.11 and Bash. This runs the existing
+[L4 analysis](literature_agent/hpml%20work/README.md) on bundled measurements
+and checks the [Pump80 release](workflow/evaluations/README.md) against its checksum.
+
+```bash
+python3 -m venv .venv-workflow
+.venv-workflow/bin/python -m pip install -r requirements.txt
+bash scripts/verify_results.sh
+```
+
+Use `bash scripts/verify_results.sh --l4-only` to skip the release download.
+Generated figures stay under `local_runs/`. The checks reuse recorded outputs.
+Fresh inference requires separate [fixed-candidate](workflow/PUMP80.md)
+or [adaptive](workflow/WIDE.md) inputs and a running model server.
+
+### Quick start
+
+Run the bundled healthy and unbalanced pump cases from the repository root
+with Python 3.11 or later. This example needs no model, GPU or API key.
+
+```bash
+python3 workflow/judge.py \
+  --claim workflow/op05_unbalance.json \
+  --healthy pump_simulator/examples/results/case_healthy_OP05.output.json \
+  --fault pump_simulator/examples/results/case_unbalance_L1_OP05.output.json
+```
+
+Expect **INCONCLUSIVE**. The vibration feature changes, but the example
+lacks a numeric detection threshold. See the [worked example](workflow/README.md)
+for the inputs required to reach a decision.
+
+For fresh literature inference, install Ollama and run `./workflow/auto.sh`.
+The launcher sets up a missing environment and downloads the model if needed. It uses a
+bundled paper excerpt and archived simulation results. The [runbook](workflow/RUNBOOK.md)
+also covers live search and new MATLAB runs.
+
+### Tests
+
+```bash
+./workflow/setup.sh
+.venv-workflow/bin/python -m unittest discover -s workflow/tests
+```
+
+### Baseline, optimized runs and profiling
+
+| Experiment | Measurements | Records |
+|---|---|---|
+| L4 prefix caching | [Configuration and four settings](literature_agent/hpml%20work/README.md) | [Attempt logs and GPU samples](literature_agent/hpml%20work/metrics/) |
+| OP05 | [Latency and kernel tracing](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md) | [Profiler records](https://github.com/jiatongliU7/FailureSensorIQ-Verification/tree/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/l4_profile/results) |
+| FFT | [CPU benchmark](simulation_optimization/README.md) | [Trials](simulation_optimization/results/runs.csv) |
+| Retrieval | [Protocol](literature_agent/benchmarks/README.md) | [Baseline](literature_agent/benchmarks/baseline.json) · [Optimized](literature_agent/benchmarks/optimized.json) |
+| Surrogate | [Evaluation protocol](surrogate/README.md) | [Held-out results](surrogate/runs/v111_round2/SUMMARY.md) |
+
+## 7. Experiment Tracking
+
+The [public W&B report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) compares baseline and optimized runs. The [experiment guide](workflow/evaluations/) documents the release checksum, record layout and verification commands.
+
+## 8. Correctness, Trade-offs and Observations
+
+Across the four caching settings, 821 of 960 attempts completed and 139 failed validation. Of the 206 document-first pairs that completed in both settings, all agreed. For claim-first prompts, 7 of 193 completed pairs differed. The [experiment notes](literature_agent/hpml%20work/README.md) document run order, output lengths and the driver change.
+
+### How a claim is evaluated
+
+1. **Literature** — Retrieve relevant passages and check each citation against the supplied document and sentence IDs.
+2. **Simulation** — Match the fault, sensor and operating conditions. Compare the change from a healthy baseline with the registered detection threshold.
+3. **Decision** — Keep the decisive result when the other source abstains. Return `INCONCLUSIVE` when the sources disagree or both abstain. Track execution errors separately.
+
+See the [decision rules](workflow/JUDGMENT.md) for the evidence and conflict checks. The workflow queries archived sensor readings. The benchmark excludes fresh MATLAB simulation.
+
+## 9. AI Use Disclosure
+
+## 10. License and Citation
+
+The [FailureSensorIQ dataset](https://huggingface.co/datasets/ibm-research/FailureSensorIQ) is distributed under Apache-2.0. Third-party materials retain their own terms. The team has not granted a repository-wide license.
+
+**Suggested citation**
+
+Pengyu You, Xuanyi Zhang, Tianhe Gu, Shi Chen and Jiatong Liu. *Verified FailureSensorIQ*. Columbia University, COMS 6998, Fall 2026. [Source and version history](https://github.com/jiatongliU7/FailureSensorIQ-Verification).
+
+For questions, [open an issue](https://github.com/jiatongliU7/FailureSensorIQ-Verification/issues).
