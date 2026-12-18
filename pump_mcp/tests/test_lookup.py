@@ -1,11 +1,10 @@
 import copy
-import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import ValidationError
 from pump_mcp.lookup import Archive, ROOT, DEFAULT_MODEL_VERSION, output_validator
 
 QUERY = dict(fault_type="unbalance", severity=3, op="OP05", ambient_C=25,

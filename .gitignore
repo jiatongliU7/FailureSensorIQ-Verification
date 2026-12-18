@@ -12,3 +12,12 @@ __pycache__/
 /workflow/evaluations/**/*.json
 /workflow/evaluations/**/*.csv
 /workflow/evaluations/**/*.zip
+
+# Module-specific environments, packaging and test output
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.local

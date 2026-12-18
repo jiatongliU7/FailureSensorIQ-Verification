@@ -1,7 +1,5 @@
-import json
 import unittest
-from jsonschema import Draft202012Validator
-from pump_mcp.lookup import Archive, ROOT, output_validator
+from pump_mcp.lookup import Archive, output_validator
 
 
 class RelationTests(unittest.TestCase):

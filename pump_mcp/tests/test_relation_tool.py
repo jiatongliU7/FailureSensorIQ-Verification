@@ -6,7 +6,7 @@ from pathlib import Path
 import shutil
 import unittest
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import ValidationError
 from pump_mcp.lookup import Archive, ROOT, output_validator
 
 

@@ -1,4 +1,4 @@
-import json,unittest,math
+import json,unittest
 from unittest.mock import patch
 from jsonschema import ValidationError
 from pump_mcp.lookup import Archive,output_validator
