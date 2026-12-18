@@ -1,4 +1,3 @@
-
 # Local verification workflow environments and receipts
 .venv-workflow/
 /local_runs/
@@ -21,3 +20,9 @@ __pycache__/
 .DS_Store
 .env
 .env.local
+
+# Local editor settings and assistant workspaces
+/.codex/
+/.cursor/
+/.idea/
+*.swp
