@@ -33,7 +33,7 @@
 | GitHub repository | [FailureSensorIQ-Verification](https://github.com/jiatongliU7/FailureSensorIQ-Verification) |
 | Experiment-tracking dashboard (public) | [W&B results report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) |
 | Final report | [`deliverables/Team38_HPML_Final_Report.pdf`](deliverables/Team38_HPML_Final_Report.pdf) |
-| Final presentation | [`deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf`](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) |
+| Final presentation | [`deliverables/Team38_HPML_Final_Presentation.pdf`](deliverables/Team38_HPML_Final_Presentation.pdf) |
 
 ---
 
@@ -68,7 +68,7 @@ The experiments measured both runtime and agreement between verification decisio
 | Repeated searches scan the same abstracts. | Index 5,183 abstracts and score matching documents | 80.1% less time in run 1 | [80.8–81.2% less time in runs 2–3, including setup](literature_agent/benchmarks/README.md) |
 | Placing the paper first lets vLLM reuse a shared prefix. | Enable prefix caching with document-first prompts | Earlier first token | [70.3% lower mean time to first token](literature_agent/hpml%20work/README.md) |
 
-[Slide 7](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) uses run 1 as a retrospective estimate for runs 2 and 3 on the same inputs. The cache comparison on slide 10 has no recorded numerical prediction.
+[Slide 7](deliverables/Team38_HPML_Final_Presentation.pdf) uses run 1 as a retrospective estimate for runs 2 and 3 on the same inputs. The cache comparison on slide 10 has no recorded numerical prediction.
 
 The [Pump80 benchmark](workflow/evaluations/2026-12-17-pump80-l4/) changed several settings together. Both runs used the same L4, Qwen2.5-7B-Instruct, document-first prompts, two fixed papers per claim and the same Pump MCP archive at L3 and 25 °C. All 80 retrieved text digests matched.
 
@@ -102,7 +102,7 @@ Pump80 queried stored simulation features. Its timer excluded paper downloads, m
 
 ### Component experiments in the presentation
 
-Each row uses its own baseline. The slide numbers refer to the [team presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf). The speedups cannot be multiplied.
+Each row uses its own baseline. The slide numbers refer to the [team presentation](deliverables/Team38_HPML_Final_Presentation.pdf). The speedups cannot be multiplied.
 
 | Slide | Experiment and workload | Baseline → comparison | Reported result and check |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Each row uses its own baseline. The slide numbers refer to the [team presentatio
 | 10–12 | [Verify](literature_agent/hpml%20work/README.md), L4, document first | Prefix cache off → on | First token 999.3 → 296.6 ms (**70.3% less**). Mean claim time 68.31 → 64.99 s (**4.86% less**). All 206 jointly completed pairs agreed. |
 | 13 | [OP05](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md), Apple M5, Qwen3-4B | Cache off → on for one repeated L1 claim | 15.955 → 14.443 s, **9.48% less time**. All eight verdicts were inconclusive. |
 | 14 | [Surrogate](surrogate/runs/v111_round2/SUMMARY.md), 63 held-out L2 cases | Fastest network → interpolation | Mean NRMSE fell from 0.2422 to 0.1517. Latency rose from 14.16 to 112.72 μs per prediction. |
-| 17 | Prepare, [16 relations on one H100](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
+| 17 | Prepare, [16 relations on one H100](deliverables/Team38_HPML_Final_Presentation.pdf) | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
 | 20 | [Envelope extraction](simulation_optimization/README.md), two axes | Separate spectra → shared spectrum | **1.99×** median paired speedup. All six peaks matched. |
 
 **Prepare evidence.** Slide 17 reports 576 model requests across 12 batches. The measurement covers attempts, regardless of whether the resulting inputs qualified for simulation. The underlying H100 trial logs are unavailable in this repository. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
@@ -253,7 +253,7 @@ Across the four caching settings, 821 of 960 attempts completed and 139 failed v
 
 **Observations**
 
-- **Prefix caching:** [Slide 10](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) reports a 70.3% reduction in first-token time. Generation still accounted for most of the work, and mean claim time fell 4.86%.
+- **Prefix caching:** [Slide 10](deliverables/Team38_HPML_Final_Presentation.pdf) reports a 70.3% reduction in first-token time. Generation still accounted for most of the work, and mean claim time fell 4.86%.
 - **FFT:** [All 35,611,172 complex bins](simulation_optimization/README.md) matched with zero maximum error at relative and absolute tolerances of 1e-10.
 - **Trade-offs:** [Interpolation](surrogate/runs/v111_round2/SUMMARY.md) reduced mean NRMSE from 0.2422 to 0.1517 but took 112.72 μs per prediction compared with 14.16 μs for the fastest network.
 - **What did not work:** The [adaptive run](workflow/evaluations/2026-12-17-wide80/) used more papers and made 828 model calls. Errors rose from 6 to 16, and label matches fell from 34 to 26 across 80 attempts. Other settings changed too.
