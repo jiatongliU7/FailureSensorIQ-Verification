@@ -32,7 +32,7 @@
 | --- | --- |
 | GitHub repository | [FailureSensorIQ-Verification](https://github.com/jiatongliU7/FailureSensorIQ-Verification) |
 | Experiment-tracking dashboard (public) | [W&B results report](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==) |
-| Final report | `deliverables/TeamDhaval_2_HPML_Final_Report.pdf` (pending) |
+| Final report | [`deliverables/Team38_HPML_Final_Report.pdf`](deliverables/Team38_HPML_Final_Report.pdf) |
 | Final presentation | [`deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf`](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) |
 
 ---
