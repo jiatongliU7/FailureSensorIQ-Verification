@@ -8,21 +8,25 @@
 
 ## Team Information
 
-- **Team ID:** Dhaval_2
-- **Members**
-  - Pengyu You (py2304, GitHub: [@YouPengyu](https://github.com/YouPengyu)): [MATLAB pump simulator](pump_simulator/src/), GCP cases, [MCP service](pump_mcp/server.py) and [surrogate evaluation](surrogate/round2/experiment.py).
-  - Xuanyi Zhang (xz3588, GitHub: [@JoyE-0705](https://github.com/JoyE-0705)): [Parallel FFT and workload scheduling](simulation_optimization/benchmark.py), [BM25 indexing](literature_agent/literature_agent/index.py) and W&B dashboard.
-  - Tianhe Gu (tg3039, GitHub: [@CsEgir](https://github.com/CsEgir)): [Literature verification and citation checks](literature_agent/literature_agent/), [L4 prefix caching](literature_agent/hpml%20work/analyze_l4.py) and [GPU profiling](workflow/BENCHMARK.md).
-  - Shi Chen (cs4797, GitHub: [@chen172225](https://github.com/chen172225)): [Simulator input preparation and parameter extraction](literature_agent/literature_agent/preparation.py), [batch parallelism and strong scaling](literature_agent/benchmarks/strong_scaling.py).
-  - Jiatong Liu (jl7751, GitHub: [@jiatongliU7](https://github.com/jiatongliU7)): [Joint verification](workflow/judge.py), [workflow automation](workflow/auto.py) and [end-to-end Pump80 evaluation](workflow/evaluations/2026-12-17-pump80-l4/).
+**Team ID:** Dhaval_2
+
+| Member | UNI | GitHub | Primary Contribution |
+|---|---|---|---|
+| Pengyu You | py2304 | [@YouPengyu](https://github.com/YouPengyu) | Physics-based simulation, cloud experiments, MCP service and surrogate modeling |
+| Xuanyi Zhang | xz3588 | [@JoyE-0705](https://github.com/JoyE-0705) | Parallel FFT processing, workload-aware scheduling and retrieval optimization |
+| Tianhe Gu | tg3039 | [@CsEgir](https://github.com/CsEgir) | Literature verification, citation validation and LLM inference optimization |
+| Shi Chen | cs4797 | [@chen172225](https://github.com/chen172225) | Simulation input preparation, parameter extraction and strong scaling |
+| Jiatong Liu | jl7751 | [@jiatongliU7](https://github.com/jiatongliU7) | System integration, joint verification and end-to-end evaluation |
 
 ### Contribution Statements
 
-- **Pengyu You:** *Awaiting personal statement.* Workflow steps 01–02, 05–08 (slide 22).
-- **Xuanyi Zhang:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
-- **Tianhe Gu:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
-- **Shi Chen:** *Awaiting personal statement.* Workflow steps 01–08 (slide 22).
-- **Jiatong Liu:** *Awaiting personal statement.* Workflow steps 01, 05, 07–08 (slide 22).
+*These team summaries draw on the commit history and [presentation](deliverables/TeamDhaval_2_HPML_Final_Presentation.pdf) slide 22. Individual author statements are pending.*
+
+- **Pengyu You:** Pengyu built the [MATLAB pump simulator](pump_simulator/src/) and [MCP service](pump_mcp/server.py) and ran simulation cases on Google Cloud. Across steps 01–02 and 05–08, Pengyu also [compared surrogate models](surrogate/round2/experiment.py) on prediction error and inference latency.
+- **Xuanyi Zhang:** Xuanyi [parallelized FFT processing and scheduled longer files first](simulation_optimization/benchmark.py), achieving a 3.72× speedup over serial NumPy. Xuanyi also [indexed the abstracts for BM25 retrieval](literature_agent/literature_agent/index.py), speeding up searches by 13.03× after setup, and built the W&B dashboard. This work spanned steps 01–08.
+- **Tianhe Gu:** Tianhe developed the [literature verification agent and citation checks](literature_agent/literature_agent/). Across steps 01–08, Tianhe [evaluated prefix caching](literature_agent/hpml%20work/analyze_l4.py) over 960 verification attempts on an NVIDIA L4 and [analyzed GPU kernel traces](workflow/l4_profile/analyze.py).
+- **Shi Chen:** Shi implemented [parameter extraction and simulator input preparation](literature_agent/literature_agent/preparation.py). Shi added bounded parallel execution and [measured batch processing time](literature_agent/benchmarks/strong_scaling.py) as the worker count increased from one to eight. This work spanned steps 01–08.
+- **Jiatong Liu:** Jiatong [combined literature and simulation verdicts](workflow/judge.py) and [automated the verification workflow](workflow/auto.py). For steps 01, 05 and 07–08, Jiatong added [regression tests](workflow/tests/) and [benchmarked 80 pump claims](workflow/evaluations/2026-12-17-pump80-l4/). The combined optimizations increased throughput 2.65×, and verdicts matched for all 73 claims that completed in both runs.
 
 ## Submission Links
 
