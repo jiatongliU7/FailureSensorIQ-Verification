@@ -25,6 +25,7 @@ class Settings:
     search_timeout: float = 20
     search_ttl_seconds: int = 86400
     model_cache: bool = True
+    constrain_document_ids: bool = False
     max_search_rounds: int = 3
     max_total_queries: int = 8
     max_queries: int = 3
@@ -89,7 +90,7 @@ class Settings:
                 raise ValueError(f"{key} must be text")
         if not isinstance(self.model_extra, dict) or set(self.model_extra) - {"temperature", "max_tokens", "max_completion_tokens", "reasoning_effort", "seed", "num_predict", "num_ctx"}:
             raise ValueError("model_extra contains unsupported options")
-        for key in ["model_cache", "fetch_fulltext"]:
+        for key in ["model_cache", "fetch_fulltext", "constrain_document_ids"]:
             if type(getattr(self, key)) is not bool:
                 raise ValueError(f"{key} must be boolean")
         for key in ["max_search_rounds", "max_total_queries", "max_queries", "per_source_limit", "top_k", "workers", "max_batch", "max_model_calls", "max_context_chars", "chunk_chars", "chunks_per_document", "max_pdf_bytes", "max_pdf_pages", "search_ttl_seconds", "api_port"]:

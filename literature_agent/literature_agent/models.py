@@ -65,6 +65,9 @@ class HTTPModel:
             text = (choice.get("message") or {}).get("content")
             raw_usage = reply.get("usage") or {}
             usage = {"input_tokens": raw_usage.get("prompt_tokens"), "output_tokens": raw_usage.get("completion_tokens")}
+            details = raw_usage.get("prompt_tokens_details")
+            if isinstance(details, dict) and "cached_tokens" in details:
+                usage["cached_tokens"] = details["cached_tokens"]
         if not isinstance(text, str) or not text.strip():
             raise RuntimeError("Model returned empty/non-text content")
         for k, value in list(usage.items()):
