@@ -70,8 +70,6 @@ article count and stopping policy prevent attributing the difference to
 paper count alone. The simulator archive stayed fixed. No fresh MATLAB
 simulation or separate Prepare benchmark was included.
 
-See [the workflow instructions](../../WIDE.md), [summary](summary.json),
-[paired outcomes](paired.json) and [source identifiers](sources.json).
-Run `python3 verify.py` here to check the published counts.
+See the [workflow instructions](../../WIDE.md) and [data and verification guide](../README.md#verify-the-results) for paired outcomes and source IDs.
 
 [Follow-up on the 16 errors](retry16/) reports the selective rerun and keeps the original measurements above intact.

@@ -37,6 +37,4 @@ All 186 response records passed prompt and citation checks. These checks
 do not assess whether a quotation supports the interpretation. No new
 physical simulation was launched.
 
-[Retry details against the two-paper baseline](paired.json) ·
-[Original and combined adaptive results by ID](merged.json) ·
-[Summary](recovery.json)
+The [release archive](../../README.md#verify-the-results) includes the 16 paired outcomes, merged records and recovery summary.

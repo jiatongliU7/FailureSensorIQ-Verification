@@ -4,7 +4,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
+report = Path(__file__).resolve().parent
+root = report.parents[2] / "local_runs" / "pump80-data" / report.name
+if not root.is_dir():
+    raise SystemExit("Download the data first. See workflow/evaluations/README.md.")
 
 
 def read(path):
@@ -46,3 +49,32 @@ for k in ["prior", "current"]:
         len(valid),
     )
 print("Verified", len(r), "pairs")
+
+# Check that the combined report changes only the original failures.
+original = {x["id"]: x for x in r}
+retry = read("retry16/paired.json")
+reruns = {x["id"]: x for x in retry}
+merged = read("retry16/merged.json")
+summary = read("retry16/recovery.json")
+assert len(retry) == len(reruns) == 16
+assert set(reruns) == {x["id"] for x in r if x["current"] == "ERROR"}
+assert len(merged) == 80 and {x["id"] for x in merged} == set(original)
+for x in merged:
+    q = x["id"]
+    assert x["previous"] == original[q]["current"]
+    assert x["rerun"] == (q in reruns)
+    source = reruns.get(q, original[q])
+    for field in ("current", "literature", "simulation", "reference", "calls"):
+        assert x[field] == source[field]
+    for field in ("reference", "simulation"):
+        assert x[field] == original[q][field]
+for name, records in (("original", r), ("retry", retry), ("combined", merged)):
+    counts = Counter(x["current"] for x in records)
+    assert summary[name] == {
+        "n": len(records),
+        "counts": counts,
+        "decisive": counts["SUPPORTED"] + counts["REFUTED"],
+        "matches": sum(x["current"] == x["reference"] for x in records),
+    }
+assert sum(x["calls"] for x in retry) == summary["retry_calls"]
+print("Verified 16 selective retries and 64 unchanged outcomes.")

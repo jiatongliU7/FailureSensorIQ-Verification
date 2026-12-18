@@ -6,11 +6,7 @@ Recorded results, not a passing quality gate. All 80 relations were attempted:
 55% conclusive coverage. The 32 inconclusive results include 23 insufficient-evidence
 cases and 9 conflicts. Errors remain errors and are not counted as abstentions.
 
-- [Per-relation CSV](workflow_results.csv)
-- [Complete statistics](workflow_summary.json)
-- [Branch attribution](attribution.json)
-- [Semantic spot check](semantic_spot_check.json)
-- [Run configuration](run_config.json) and [provenance/checksums](manifest.json)
+The [release archive](../README.md#verify-the-results) includes the CSV, configuration, attribution, spot checks and checksums.
 
 ## Execution and scoring
 

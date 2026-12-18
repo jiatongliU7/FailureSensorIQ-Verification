@@ -7,6 +7,8 @@ per-question literature reports). The reports supply the retrieved documents
 only. Their answers and the reference labels never enter the model prompts.
 Raw PDFs, derived texts, model weights and local databases stay out of Git.
 
+For historical comparisons, first [download the baseline records](evaluations/README.md#verify-the-results).
+
 ## Preparation and checks
 
 From the repository root, use the workflow virtual environment.

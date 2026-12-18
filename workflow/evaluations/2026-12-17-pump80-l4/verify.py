@@ -5,7 +5,10 @@ from collections import Counter
 from pathlib import Path
 from math import isclose
 
-root = Path(__file__).resolve().parent
+report = Path(__file__).resolve().parent
+root = report.parents[2] / "local_runs" / "pump80-data" / report.name
+if not root.is_dir():
+    raise SystemExit("Download the data first. See workflow/evaluations/README.md.")
 
 
 def load(file):

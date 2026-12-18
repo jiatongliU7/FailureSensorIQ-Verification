@@ -88,12 +88,7 @@ independent physical validation, particularly for vibration.
 
 ## Audit and reproduction
 
-Run `python3 verify.py` in this directory to recompute the reported paired
-counts and speedup without a GPU. [Paired records](paired.json) include
-input digests, evidence outcomes, error categories and the decision basis.
-[Summary](summary.json) stores unrounded values. [Run metadata](runs.json)
-and [expanded](cloud_expanded.json), [abstract](cloud_abstract.json) and
-[local pilot](abstract.json) records support the historical comparisons.
+Follow the [download and verification steps](../README.md#verify-the-results) to recompute the counts and speedup from the paired records without a GPU.
 
 The [runbook](../../PUMP80.md) describes how to rerun the workflow with
 the original private evidence snapshot. This release omits full-text

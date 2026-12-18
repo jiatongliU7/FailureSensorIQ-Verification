@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from .pump_batch import ROOT, OUT, save, judge, digest, original, key
 
-BASELINE = ROOT / "workflow/evaluations/2026-12-16-pump80"
+BASELINE = ROOT / "local_runs/pump80-data/2026-12-16-pump80"
 
 
 def read(f):
@@ -39,6 +39,8 @@ def audit_prompt(call, docs):
 
 
 def comparison(directory):
+    if not BASELINE.is_dir():
+        raise SystemExit("Install the baseline data as described in workflow/evaluations/README.md.")
     with (BASELINE / "workflow_results.csv").open(encoding="utf-8-sig") as f:
         old = {r["question_id"]: r for r in csv.DictReader(f)}
     prior = read(BASELINE / "workflow_summary.json")
