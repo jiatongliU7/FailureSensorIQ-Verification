@@ -32,10 +32,10 @@
     "real_pump_validated": false,
     "vibration": {
       "claim_id": null,
-      "coverage": "直接输出",
-      "coverage_original": "直接输出",
+      "coverage": "DIRECT_OUTPUT",
+      "coverage_original": "DIRECT_OUTPUT",
       "coverage_scope": "baseline_output",
-      "path_status": "接通",
+      "path_status": "CONNECTED",
       "verdict": "BASELINE",
       "r": null,
       "numerical_r_bounds": null,

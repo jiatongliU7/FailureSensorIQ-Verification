@@ -2,6 +2,11 @@
 from copy import deepcopy
 import math
 
+if __package__:
+    from .sensor_labels import english_feature, english_label
+else:
+    from sensor_labels import english_feature, english_label
+
 
 class ArchiveInputError(ValueError):
     def __init__(self, code, message):
@@ -21,7 +26,9 @@ def require(ok, code, message):
 def measurement(row, sensor, name, spec):
     group = row.get(sensor)
     require(isinstance(group, dict), 'MISSING_SENSOR', f'Archive has no {sensor} records')
-    require(group.get('path_status') == '接通' and group.get('coverage') in ('直接输出', '可推导输出'),
+    status = english_label(group.get('path_status'))
+    coverage = english_label(group.get('coverage'))
+    require(status == 'CONNECTED' and coverage in ('DIRECT_OUTPUT', 'DERIVABLE_OUTPUT'),
             'UNQUALIFIED_PATH', 'Archive sensor path is absent or only a mechanism proxy')
     matches = [m for m in group.get('measurements', []) if m.get('feature_key') == name]
     require(len(matches) == 1, 'MISSING_FEATURE', f'Exactly one archived {sensor}.{name} is required; no feature substitution')
@@ -100,7 +107,7 @@ def read_pair(spec, healthy, fault):
         'run_ids': [r['case_id'] for r in rows], 'feature': spec['feature'], 'unit': spec['unit'],
         'healthy_value': hm['value'], 'fault_value': fm['value'], 'delta': delta,
         'relative_change': delta / abs(hm['value']) if hm['value'] else None,
-        'feature_records': [deepcopy(hm), deepcopy(fm)], 'real_pump_validated': False,
+        'feature_records': [english_feature(hm), english_feature(fm)], 'real_pump_validated': False,
         'source': 'archive_lookup', 'simulation_executed': False, 'threshold_policy': policy,
         'qualification_status': 'QUALIFIED',
         'provenance': {

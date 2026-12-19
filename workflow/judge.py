@@ -5,6 +5,11 @@ import json
 import math
 from pathlib import Path
 
+if __package__:
+    from .sensor_labels import english_feature
+else:
+    from sensor_labels import english_feature
+
 
 INCONCLUSIVE = "INCONCLUSIVE"
 STANCES = {"SUPPORTED": "SUPPORTS", "REFUTED": "CONTRADICTS"}
@@ -165,7 +170,7 @@ def simulation_result(spec, healthy, fault):
 
     sensor, name = spec["feature"].split(".", 1)
     features = [report.get("outputs", {}).get(sensor, {}).get(name, {}) for report in pair]
-    result["feature_records"] = features
+    result["feature_records"] = [english_feature(item) for item in features]
     if any(item.get("path_implemented") is not True or item.get("in_valid_range") is not True
            or item.get("numerical_state") != "PASS"
            or item.get("formal_relation_feature_ready") is not True

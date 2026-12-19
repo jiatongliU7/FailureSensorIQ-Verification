@@ -56,6 +56,16 @@ def qualified_simulation():
 
 
 class ReviewChecks(unittest.TestCase):
+    def test_example_notes_are_english_and_inputs_are_unchanged(self):
+        reports = pair()
+        original = copy.deepcopy(reports)
+        result = simulation_result(CLAIM["simulation"], *reports)
+        self.assertEqual(reports, original)
+        for record in result["feature_records"]:
+            self.assertIn("Operating variability is excluded.", record["scope_note"])
+            self.assertIn("design assumption", record["z_cross_axis_bound"]["reason"])
+        self.assertNotRegex(json.dumps(result, ensure_ascii=False), r"[\u4e00-\u9fff]")
+
     def test_saved_example_remains_inconclusive(self):
         result = simulation_result(CLAIM["simulation"], *pair())
         self.assertAlmostEqual(result["relative_change"], 1.52, places=7)
