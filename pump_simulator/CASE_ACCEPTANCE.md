@@ -1,17 +1,17 @@
-# V8-CASE-v2.0 稳态接口验收
+# V8-CASE-v2.0 steady-state acceptance
 
-本版采用经批准的联合稳态特征和真实正式振动波形，不再做1800秒积分。参数demo，realPumpValidated=false；CWRU范围不变。没有执行PB/OA、效应比或关系支持/反证判定。
+The solver now uses coupled steady features and a simulated vibration window. Parameters remain illustrative, realPumpValidated=false and CWRU scope is unchanged. These checks omit PB/OA screening, effect ratios and relation verdicts.
 
-## 交付变更
+## Interface changes
 
-新增schema 3.0的case入口，旧schema 2.0数值接口保留；正式观测覆盖层改为联合稳态＋真实振动窗口，删除本入口1800秒慢积分。README同步了operation、请求字段、15/25/35°C与NOM/PB01–PB44合法域、返回路径、测试名称/数量、Z假设、样例与预算。仅两个已测OP05案例验收，不声明全部敏感性情景有效。
+Schema 3.0 adds case execution alongside schema 2.0. The registered domain includes 15/25/35 °C and NOM or PB01–PB44. Acceptance covers only two nominal OP05 cases.
 
-## 1800秒方案核对
+## Historical 1,800 s transient
 
 
-健康 OP05 从自身联合稳态起算；原故障方案从同工况健康稳态起算并预置故障，并不是故障自身稳态。原1800秒分支没有运行非零故障case，因此不存在该分支故障末态差异；下文两例为新稳态分支验收。
+Healthy OP05 started at its own equilibrium. The proposed fault run would have started at healthy equilibrium with the fault applied. No nonzero fault ran on that branch.
 
-| 量 | 健康联合稳态 | 1800 s 末态 | 末态减稳态 |
+| Quantity | Healthy equilibrium | Final value at 1,800 s | Difference |
 |---|---:|---:|---:|
 | omega_rad_s | 266.586076392389 | 266.586076392389 | 0 |
 | Q_delivery_m3_s | 0.0146923298127001 | 0.0146923298127001 | 1.73472e-18 |
@@ -20,11 +20,11 @@
 | T_fluid_C | 25.0277056435844 | 25.0277056435844 | 0 |
 | shaft_power_W | 6948.46819850479 | 6948.46819850479 | 1.81899e-12 |
 
-健康宏观轨迹基本重复其初始平衡。核心验收已耗时 4144.40 s（69.07 min），后续通信窗口补充验收按用户指令暂停，不能标记为完整通过。所有已有数据保留。新版本比较各案例自身稳定运行状态，这是一项经用户批准的观测协议修订，不据故障效应调参。
+The healthy trajectory repeated its initial equilibrium to rounding precision. Core checks took 4,144.40 s (69.07 min). Communication-window checks were suspended before completion. The new protocol compares each case at its own steady state without fitting to fault effects.
 
-## 实测验收与耗时
+## Measured wall time
 
-| 阶段 / 秒 | 健康 OP05 | 不平衡 L1 OP05 |
+| Phase (s) | Healthy OP05 | L1 unbalance OP05 |
 |---|---:|---:|
 | initialization_s | 0.084 | 0.078 |
 | integration_s | 438.655 | 438.307 |
@@ -32,36 +32,36 @@
 | postprocess_s | 467.360 | 531.703 |
 | storage_s | 66.466 | 64.490 |
 | unattributed_overhead_s | 7.023 | 7.473 |
-| 响应序列化/调用边界余量 | 2.212 | 2.182 |
-| 案例总计（健康含独立输出恢复） | 990.101 | 1053.277 |
+| Response serialization and call overhead | 2.212 | 2.182 |
+| Total including healthy output recovery | 990.101 | 1053.277 |
 
-健康首次计算墙钟为987.849s；数值轨迹合格后输出序列化失败，独立恢复耗时2.252s。健康总计是两个执行区段之和，不冒充重新跑通的一次连续调用；不平衡示例是修复后完整v8_run调用的实测墙钟。健康初始化/存盘等旧失败响应未保留的零散时间归入未分配开销，没有虚构各项精度。
+The first healthy computation took 987.849 s. Serialization failed after numerical acceptance. Recovery took 2.252 s without recomputing trajectories. The reported total combines both intervals. Unbalance ran in one call. Unallocated overhead includes phases missing from the original receipt.
 
-两例均通过已登记稳态门槛、一次正式窗口三级加密、原状态/模态/接触守卫及特征数值预算；细窗口SKF平均再次复核稳态。每次平衡迭代的完整窗口属于稳态求解，最终收敛窗口复用为三级第一级，不重复进行通信间隔实验。具体网格、初态、原始轨迹、守恒账本留在本地结果目录。
+Both cases passed steady-state, three-level refinement, state, modal, contact and feature checks. Mean SKF friction from the fine window confirmed equilibrium. The final fixed-point window served as the first refinement level. Raw trajectories, grids and conservation records remain in the local archive.
 
-## 数值门槛实测
+## Numerical checks
 
-| 检查量 | 健康 | 不平衡L1 | 预算/含义 |
+| Quantity | Healthy | L1 unbalance | Budget |
 |---|---:|---:|---|
-| 稳态转速差 (rad/s) | 5.68434e-14 | 1.33014e-11 | 1e-5 |
-| 稳态流量差 (m³/s) | 1.73472e-18 | 8.89913e-16 | 1e-8 |
-| 稳态最大温差 (K) | 2.19984e-11 | 1.66527e-08 | 1e-4 |
-| 摩擦/轴功率差最大值 (W) | 3.5314e-11 | 2.67957e-08 | 1e-3 |
-| 特征数值误差/已登记数值预算 最大值 | 1.2112e-08 | 1.5895e-08 | ≤1；不是健康/故障效应比 |
-| 状态细两级差 displacement_m | 1.98729e-15 | 2.1867e-15 | 5e-08 |
-| 状态细两级差 tilt_rad | 3.18369e-16 | 2.02117e-16 | 1.66667e-07 |
-| 状态细两级差 contact_peak_m | 9.19729e-16 | 9.93942e-16 | 5e-08 |
-| 状态细两级差 mode_Hz | 7.31823e-06 | 3.65664e-06 | 0.1 |
+| Speed difference (rad/s) | 5.68434e-14 | 1.33014e-11 | 1e-5 |
+| Flow difference (m³/s) | 1.73472e-18 | 8.89913e-16 | 1e-8 |
+| Maximum temperature difference (K) | 2.19984e-11 | 1.66527e-08 | 1e-4 |
+| Maximum friction or shaft power difference (W) | 3.5314e-11 | 2.67957e-08 | 1e-3 |
+| Maximum feature error / numerical budget | 1.2112e-08 | 1.5895e-08 | ≤1, independent of fault effect |
+| Fine-grid displacement_m difference | 1.98729e-15 | 2.1867e-15 | 5e-08 |
+| Fine-grid tilt_rad difference | 3.18369e-16 | 2.02117e-16 | 1.66667e-07 |
+| Fine-grid contact_peak_m difference | 9.19729e-16 | 9.93942e-16 | 5e-08 |
+| Fine-grid mode_Hz difference | 7.31823e-06 | 3.65664e-06 | 0.1 |
 
-完整三级差、观测收敛阶与分量单调性保留在原state_convergence文件；通过依据为已登记的细两级绝对误差预算，不把数值通过升级为物理验证。
+The two finest levels meet absolute budgets. The original state_convergence files retain all differences, observed orders and monotonicity. Numerical convergence alone cannot establish physical validity.
 
-若存在序列化修复，只修复JSON键映射和null往返，原失败收据保留、原数值轨迹未重算；数值与物理失败绝不通过序列化绕过。详细记录见config/case_IMPLEMENTATION_NOTES.md。功率账本限于已建模慢损耗，未补加未经证明的接触/结构阻尼损耗。
+The [recovery record](config/case_IMPLEMENTATION_NOTES.md) documents JSON key mapping and null handling. Original failure receipts remain intact. The energy balance covers modeled slow losses only.
 
-本次已授权约束例外标志：健康=False，不平衡L1=False。完整逐窗守卫收据保留本地；不通过该标志扩大其他守卫预算。
+Neither case used the authorized constraint exception. Local receipts retain the full guard checks.
 
-## 输出示例（绝对读数，不作检测判定）
+## Absolute readings
 
-| 特征 | 健康 | 不平衡 L1 | 单位 |
+| Feature | Healthy | L1 unbalance | Unit |
 |---|---:|---:|---|
 | speed.mean_rpm | 2545.70950861 | 2545.70950446 | rpm |
 | pressure.flange_difference_mean_Pa | 332949.197994 | 332949.19698 | Pa |
@@ -72,28 +72,28 @@
 | length_measurement.relative_y_1x_peak | 0.0153521293818 | 0.0386874045263 | um |
 | vibration.housing_y_1x_peak | 0.00410774797822 | 0.0103515249454 | m/s2 |
 
-十类输出均有可信度字段。Z座振、油泄漏、磨屑等缺失量为null；TIME仍是独立停机实验，OP05不在其资格域。稳态值不复制成慢时序；slow_variables为空，waveforms返回实际正式窗口。examples/results只放连续预览和完整特征，完整返回文件由运行生成，预览不可用于频谱检验。
+All ten classes carry qualification fields. Housing Z, oil leakage and debris remain null. OP05 lies outside the separate TIME experiment. Slow variables are empty. The saved previews cannot support spectral checks.
 
-## Z上界登记
+## Cross-axis assumption
 
-全部振动特征统一采用Bz=max(|Fx|,|Fy|)，仅供横向灵敏度项；Rperp按另一径向分量与Bz的上界之和合成。Z输出始终null。“Z向上界为设计假设，未建模验证”；不对中、不平衡可能有更大轴向振动，此局限随输出记录，不升级幅值或整泵证据。
+For each feature use Bz = max(abs(Fx), abs(Fy)) only for cross-axis sensitivity. Add Bz to the other radial magnitude to obtain Rperp. Z remains null. Misalignment or unbalance may exceed the assumed bound.
 
-## 测试和旧接口兼容
+## Compatibility
 
-旧测试56/56（MATLAB32+6、Python18），新增166/166（MATLAB158、Python8）。旧OP06公开数值、时间轴、原始状态及接受网格isequaln均为true；排除运行路径和墙钟。三套冻结原件按各自SHA清单逐文件检查，未改写。当前测试计数不冒充全部历史版本测试。
+The historical checks passed 56/56 legacy tests (32+6 MATLAB and 18 Python) and 166/166 new tests (158 MATLAB and 8 Python). OP06 values, times, raw states and accepted grids matched under isequaln, excluding paths and wall time. Three frozen sets passed their original SHA checks.
 
-## 步骤5预算更新
+## Stage 5 planning estimates
 
-以下仅为以两例实测时长统一外推的规划范围，**不是所有故障的性能保证或不确定性包络**。尚未新增测试外圈缺陷等类别、L3或PB端点，也未实测8/16 worker并行；它们可能更慢。
+The following projections extrapolate from two observed cases. Outer-race faults, L3, PB endpoints and parallel efficiency were unmeasured and may be slower.
 
-| 参数并集 | 通电case数 | 串行 h | 8 worker 理想 h | 16 worker 理想 h |
+| Selected parameters | Powered cases | Serial h | Ideal 8 workers h | Ideal 16 workers h |
 |---|---:|---:|---:|---:|
 | m=3 | 1431 | 393.56–418.68 | 49.51–52.66 | 25.03–26.62 |
 | 4<=m<=15 | 2079 | 571.78–608.27 | 71.78–76.36 | 36.30–38.62 |
 | 16<=m<=31 | 3375 | 928.22–987.45 | 116.34–123.76 | 58.58–62.32 |
 
-并行按各阶段屏障sum(ceil(N_phase/workers))估算。若仅用于规划，60–80%并行效率意味着理想值再除以0.8–0.6；硬件内存、I/O与MATLAB许可未核实，不构成完工承诺。
+The estimate sums ceil(N_phase/workers) across phase barriers. At 60–80% efficiency divide ideal times by 0.6–0.8. Memory, I/O and MATLAB license constraints remain unverified.
 
-TIME保留独立444次积分、71次初态；原历史时长估计11.51 min，本轮未重测其参数端点。当前case对资格工况另带QS事件检查，按三种m分支最多还含111, 183, 327个QS块（各三次积分）；与独立TIME按不缓存的保守成本另计，详见config/case_RUNTIME_BUDGET.json，不将重复调用隐去。
+TIME requires 444 integrations and 71 initial states. The historical estimate was 11.51 min. Eligible cases add up to 111, 183 or 327 quasi-static blocks of three integrations each. The [budget](config/case_RUNTIME_BUDGET.json) counts repeated calls without caching.
 
-筛选失败隔离、m未定、主/对照阈值、长度定义依赖、输出层级限制及环境否决规则保持。热容量/转动惯量在稳态上无作用不从40参数集合删除；惯量仍影响TIME。当前只交付单案例入口，未开始步骤5。
+Failure isolation, threshold comparisons, length definitions and environmental vetoes remain unchanged. All 40 parameters remain registered, including thermal capacity and inertia. Inertia still affects TIME. This acceptance covered individual cases before Stage 5.
