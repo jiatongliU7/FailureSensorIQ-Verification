@@ -86,7 +86,7 @@ def observe(c,t,z,acc):
       'acceleration_raw_xy_peak_m_s2':np.max(abs(housing),axis=0).tolist(),
       'relative_raw_xyz_peak_m':np.max(abs(np.column_stack([relative,z[:,8]])),axis=0).tolist(),
       'unimplemented_direction':'Z','cross_axis_applicability':'CONDITIONAL_DESIGN_ASSUMPTION',
-      'z_design_bounds':zbound,'z_assumption_note':'Z向上界为设计假设，未建模验证；不对中和不平衡可能存在较大轴向振动',
+      'z_design_bounds':zbound,'z_assumption_note':'The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.',
       'absolute_amplitudes':True,'scientific_threshold_comparison':False,'param_source':'demo','realPumpValidated':False}
 
 def z_design_bounds(features):
@@ -95,7 +95,7 @@ def z_design_bounds(features):
         x=abs(features['housing_x_'+name]);y=abs(features['housing_y_'+name]);z=max(x,y)
         out[name]={'Z_upper':z,'Rperp_x':y+z,'Rperp_y':x+z,'unit':'m/s2',
           'value_kind':'design_assumption','validated_aspects':[],'evidence':None,
-          'reason':'Z向上界为设计假设，未建模验证','usage':'cross-axis threshold input only; not Z output'}
+          'reason':'The Z-axis upper bound is an unvalidated design assumption.','usage':'cross-axis threshold input only; not Z output'}
     return out
 
 def compare(items):
