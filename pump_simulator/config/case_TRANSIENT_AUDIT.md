@@ -1,8 +1,8 @@
-# 1800 s 方案初态核对
+# Initial conditions for the 1,800 s transient
 
-健康 OP05 从自身联合稳态起算；原故障方案从同工况健康稳态起算并预置故障，并不是故障自身稳态。本轮尚未运行任何非零故障 case，不能给出故障的末态差异。
+Healthy OP05 started at its own equilibrium. The planned fault run would have applied a fault at the healthy equilibrium. No nonzero case had run at the time of this audit.
 
-| 量 | 健康联合稳态 | 1800 s 末态 | 末态减稳态 |
+| Quantity | Healthy equilibrium | Final value at 1,800 s | Difference |
 |---|---:|---:|---:|
 | omega_rad_s | 266.586076392389 | 266.586076392389 | 0 |
 | Q_delivery_m3_s | 0.0146923298127001 | 0.0146923298127001 | 1.73472e-18 |
@@ -11,4 +11,4 @@
 | T_fluid_C | 25.0277056435844 | 25.0277056435844 | 0 |
 | shaft_power_W | 6948.46819850479 | 6948.46819850479 | 1.81899e-12 |
 
-健康宏观轨迹基本重复其初始平衡。核心验收已耗时 4144.40 s（69.07 min），后续通信窗口补充验收按用户指令暂停，不能标记为完整通过。所有已有数据保留。新版本比较各案例自身稳定运行状态，这是一项经用户批准的观测协议修订，不据故障效应调参。
+The healthy trajectory remained at equilibrium to rounding precision. Core acceptance took 4,144.40 s (69.07 min). Additional communication-window checks stopped before completion. The revised protocol compares independently equilibrated cases. No fault effects informed parameter tuning.

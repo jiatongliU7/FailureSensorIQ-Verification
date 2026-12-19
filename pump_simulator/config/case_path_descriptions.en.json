@@ -1,0 +1,710 @@
+{
+  "PA001": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed decay in a separate power-off test",
+    "feature": "Difference in t5% under identical release protocols",
+    "method": "Set Te=0 at shutdown. Match actual release speed omega0 and all three temperatures, with each case in hydraulic equilibrium. Find the first omega ≤ 0.05omega0 event. Censor timeouts as null."
+  },
+  "PA002": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "outer-race defect geometry → contact reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA003": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, shaft relative to housing along radial Y",
+    "feature": "AC RMS of relative radial displacement along Y",
+    "method": "sqrt(mean((u1y-mean(u1y))²))*1e6 over complete turns. X and both station results are secondary. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "localized outer-race defect → ball-by-ball contact → shaft and housing motion → u1y → AC RMS"
+  },
+  "PA004": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Oil debris",
+    "location": "Mass concentration probe in a representative mixed region at the center of the specified oil bath",
+    "feature": "Final mean mass concentration difference Delta_C, with settled and discharged masses reported separately",
+    "method": "Solve Vo jointly and use C=Md/Vo. Multiply kg/m³ by 1000 for mg/L. Clearance and defect volume cannot give C directly. Do not infer particle counts. The threshold applies only to magnetically detectable ferromagnetic mass concentration in a constant-flow mixed sample after composition and sampling have been reconciled.",
+    "reason": "Unimplemented or structurally inapplicable. Deferred to Step 4 or lacking a process-to-oil mechanism.",
+    "path": "outer-race defect → debris generation and entry into oil → transport and settling → sensor concentration (all deferred to Step 4)"
+  },
+  "PA005": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Oil leakage",
+    "location": "Collect each bearing housing end seal separately and report the sum. Keep process liquid separate.",
+    "feature": "Difference in mean total external oil leakage rate and cumulative volume",
+    "method": "Integrate P07 lip motion, wetting and differential-pressure flow for QDE+QNDE. Check oil balance independently. Do not echo the injected rate.",
+    "reason": "Unimplemented or structurally inapplicable. Deferred to Step 4 or lacking a process-to-oil mechanism.",
+    "path": "defect and shaft motion → oil seal lip contact and pressure difference → external leakage → oil volume (Step 4)"
+  },
+  "PA006": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Shaft power",
+    "location": "Mechanical shaft section between motor and pump rotor. Exclude hydraulic, electromagnetic and electrical input power.",
+    "feature": "Final mean mechanical shaft power difference Delta_Pshaft",
+    "method": "Average instantaneous tau_shaft*omega at the same section over [1500,1800] s. Correct for upstream inertia and use torque at that section only.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "outer-race defect → full contact reactions at both stations → instantaneous Fr(t) and independent Fa(t) → SKF friction components → time-averaged torque and power → SKF rotational friction → coupled shaft power"
+  },
+  "PA007": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Pressure/vacuum",
+    "location": "Centers of the DN65 inlet and DN50 outlet flanges",
+    "feature": "Mean (p_out−p_in) over the last 300 s",
+    "method": "Account for absolute pressure boundaries, velocity head and elevation before using rho*g*H.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "outer-race defect geometry → contact reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → actual speed → coupled hydraulic operating point → pressure corrections at both flanges → differential pressure"
+  },
+  "PA008": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Shaft speed",
+    "location": "Pump shaft just downstream of the coupling. Use actual speed, independent of supply frequency or speed command.",
+    "feature": "Final mean actual speed difference Delta_n",
+    "method": "Use n(t)=60*omega(t)/(2*pi). Compare healthy and faulty means over [1500,1800] s after steady-state and numerical checks.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "outer-race defect → instantaneous reactions at both stations → time-averaged resisting torque from SKF components → coupled rotational balance with motor slip → actual ω"
+  },
+  "PA009": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Temperature",
+    "location": "Record the lumped bearing node and mixed pump-fluid node separately.",
+    "feature": "The original primary feature is the absolute difference in mean bearing temperature. Report the corresponding fluid temperature difference separately.",
+    "method": "Tb_fault−Tb_healthy using means over [1500,1800] s with a common initialization protocol and corresponding loss allocation.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "unit": "Time series in °C, absolute temperature difference in K",
+    "path": "outer-race defect → instantaneous Fr(t) and Fa(t) at both stations → SKF rotational friction → bearing heat, oil and liquid → viscosity → friction feedback"
+  },
+  "PA010": {
+    "fault": "Localized bearing outer-race defect",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Absolute changes in Y envelope peak amplitudes at BPFO and its 2× and 3× harmonics. Report frequency structure separately.",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use a common bandpass, Hilbert transform and periodic Hann window for the candidate envelope. Freeze the band and frequency and amplitude thresholds in V8. Do not inherit the CWRU 2250–3750 Hz band or tolerances automatically. Healthy variable stiffness also produces this frequency, so BPFO presence alone is insufficient.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "localized outer-race defect → rolling-contact compression and reaction changes → structure → X/Y bearing housing acceleration"
+  },
+  "PA011": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed decay in a separate power-off test",
+    "feature": "Difference in t5% under identical release protocols",
+    "method": "Set Te=0 at shutdown. Match actual release speed omega0 and all three temperatures, with each case in hydraulic equilibrium. Find the first omega ≤ 0.05omega0 event. Censor timeouts as null."
+  },
+  "PA012": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "radial clearance increase → contact state and reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA013": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, fixed −Y load direction",
+    "feature": "Static radial offset under load",
+    "method": "Set cage reference phase to 0. Solve pure elastic static equilibrium at the same Fr/Fa. Take shaft displacement relative to the housing along −Y × 1e6. A dynamic mean cannot substitute for the static solution. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "clearance increase → Hertz static equilibrium with load and axial preload → relative static shaft position"
+  },
+  "PA014": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Oil debris",
+    "location": "Mass concentration probe in a representative mixed region at the center of the specified oil bath",
+    "feature": "Final mean mass concentration difference Delta_C, with settled and discharged masses reported separately",
+    "method": "Solve Vo jointly and use C=Md/Vo. Multiply kg/m³ by 1000 for mg/L. Clearance and defect volume cannot give C directly. Do not infer particle counts. The threshold applies only to magnetically detectable ferromagnetic mass concentration in a constant-flow mixed sample after composition and sampling have been reconciled.",
+    "reason": "Unimplemented. Debris generation, transport and concentration conversion are deferred to Step 4.",
+    "path": "clearance wear → wear rate and entry rate into oil → sump transport and removal → concentration (Step 4)"
+  },
+  "PA015": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "radial clearance increase → contact state and reactions → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA016": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Shaft power",
+    "location": "Pump shaft section excluding internal motor losses",
+    "feature": "Mean shaft power over the last 300 s",
+    "method": "Use mean(tau*omega) at the same section. Averaging each factor first changes the result. Report P2, hydraulic and electrical input power separately.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "radial clearance increase → contact state and reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → shaft power"
+  },
+  "PA017": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Pressure/vacuum",
+    "location": "Centers of the DN65 inlet and DN50 outlet flanges",
+    "feature": "Mean (p_out−p_in) over the last 300 s",
+    "method": "Account for absolute pressure boundaries, velocity head and elevation before using rho*g*H.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "radial clearance increase → contact state and reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → actual speed → coupled hydraulic operating point → pressure corrections at both flanges → differential pressure"
+  },
+  "PA018": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Shaft speed",
+    "location": "Actual pump shaft speed",
+    "feature": "Mean rpm over the last 300 s",
+    "method": "60*mean(omega)/(2*pi). Use actual speed, independent of frequency or synchronous speed command.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "radial clearance increase → contact state and reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → actual speed"
+  },
+  "PA019": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Temperature",
+    "location": "Record the lumped bearing node and mixed pump-fluid node separately.",
+    "feature": "The original primary feature is the absolute difference in mean bearing temperature. Report the corresponding fluid temperature difference separately.",
+    "method": "Tb_fault−Tb_healthy using means over [1500,1800] s with a common initialization protocol and corresponding loss allocation.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "unit": "Time series in °C, absolute temperature difference in K",
+    "path": "clearance increase with common G2.5 excitation → contact reactions → instantaneous Fr(t) and Fa(t) → SKF reference friction → thermal network and viscosity feedback"
+  },
+  "PA020": {
+    "fault": "Uniform bearing clearance wear",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in Y acceleration AC RMS",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use sqrt(mean((ay−mean(ay))²)) at a common saved bandwidth. Keep peak and RMS distinct.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "clearance increase → contact opening, closure and reactions → biaxial radial structure → X/Y bearing housing acceleration"
+  },
+  "PA021": {
+    "fault": "Local blade-tip damage",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed decay in a separate power-off test",
+    "feature": "Difference in t5% under identical release protocols",
+    "method": "Set Te=0 at shutdown. Match actual release speed omega0 and all three temperatures, with each case in hydraulic equilibrium. Find the first omega ≤ 0.05omega0 event. Censor timeouts as null."
+  },
+  "PA022": {
+    "fault": "Local blade-tip damage",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "blade notch → equivalent hydraulic trimming and mass unbalance → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA023": {
+    "fault": "Local blade-tip damage",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, shaft relative to housing along radial Y",
+    "feature": "1× peak of relative radial displacement",
+    "method": "Fit synchronous sine and cosine terms to u1y over complete turns by least squares. Use sqrt(a²+b²)*1e6 with fixed phase and direction. Do not select the largest axis. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "single-blade notch geometry → mass loss and centroid shift → unbalance → rotor dynamics → 1× component of u1y"
+  },
+  "PA024": {
+    "fault": "Local blade-tip damage",
+    "output": "Oil debris",
+    "location": "Mass concentration probe in a representative mixed region at the center of the specified oil bath",
+    "feature": "Final mean mass concentration difference Delta_C, with settled and discharged masses reported separately",
+    "method": "Solve Vo jointly and use C=Md/Vo. Multiply kg/m³ by 1000 for mg/L. Clearance and defect volume cannot give C directly. Do not infer particle counts. The threshold applies only to magnetically detectable ferromagnetic mass concentration in a constant-flow mixed sample after composition and sampling have been reconciled.",
+    "reason": "Unimplemented or structurally inapplicable. Deferred to Step 4 or lacking a process-to-oil mechanism.",
+    "path": "blade damage → water-side debris (the fixed barrier prevents particles from entering the oil)"
+  },
+  "PA025": {
+    "fault": "Local blade-tip damage",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "blade notch → equivalent hydraulic trimming and mass unbalance → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA026": {
+    "fault": "Local blade-tip damage",
+    "output": "Shaft power",
+    "location": "Mechanical shaft section between motor and pump rotor. Exclude hydraulic, electromagnetic and electrical input power.",
+    "feature": "Final mean mechanical shaft power difference Delta_Pshaft",
+    "method": "Average instantaneous tau_shaft*omega at the same section over [1500,1800] s. Correct for upstream inertia and use torque at that section only.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "notch length l → λ and lost inertia → head H, flow, residual losses and torque in J → pump shaft power"
+  },
+  "PA027": {
+    "fault": "Local blade-tip damage",
+    "output": "Pressure/vacuum",
+    "location": "Absolute pressure at the defined equal-area, equal-elevation pump inlet and outlet flanges. Differential pressure is primary.",
+    "feature": "Final mean differential pressure change Delta(Pout−Pin), with inlet and outlet absolute pressures as secondary outputs",
+    "method": "Subtract the two flange pressures then average over [1500,1800] s. Explicitly correct changes in tap area or elevation using Bernoulli. The new manufacturer curve gives total head. Correct velocity head and elevation at actual taps, using bore diameters rather than nominal flange sizes.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "notch length l → λ → J pump curve coupled to the piping and leakage mass balance → head H and flow → static flange pressure"
+  },
+  "PA028": {
+    "fault": "Local blade-tip damage",
+    "output": "Shaft speed",
+    "location": "Pump shaft just downstream of the coupling. Use actual speed, independent of supply frequency or speed command.",
+    "feature": "Final mean actual speed difference Delta_n",
+    "method": "Use n(t)=60*omega(t)/(2*pi). Compare healthy and faulty means over [1500,1800] s after steady-state and numerical checks.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "notch length l → λ, mass and inertia → J load torque → motor with slip → actual ω"
+  },
+  "PA029": {
+    "fault": "Local blade-tip damage",
+    "output": "Temperature",
+    "location": "Record the lumped bearing node and mixed pump-fluid node separately.",
+    "feature": "The original primary feature is the absolute difference in mean bearing temperature. Report the corresponding fluid temperature difference separately.",
+    "method": "Tb_fault−Tb_healthy using means over [1500,1800] s with a common initialization protocol and corresponding loss allocation.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "unit": "Time series in °C, absolute temperature difference in K",
+    "path": "notch length l → new J operating point, residual hydraulic losses and support load → individual heat sources → three-node thermal network → viscosity feedback"
+  },
+  "PA030": {
+    "fault": "Local blade-tip damage",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in Y acceleration AC RMS",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use sqrt(mean((ay−mean(ay))²)) at a common saved bandwidth. Keep peak and RMS distinct.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "notch length l and orientation → lost mass, centroid and inertia → residual mechanical unbalance → structural X/Y housing acceleration"
+  },
+  "PA031": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed in an independent power-off test",
+    "feature": "First downward crossing time t5%",
+    "method": "Match actual release speed, temperatures and boundaries. Zero the drive torque and interpolate the first 0.05omega0 event. Both cases must reach it.",
+    "path": "seal-face film gap → external leakage and seal film friction → rotational losses and inertia → shaft speed after power-off → t5%"
+  },
+  "PA032": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Process fluid leakage",
+    "location": "External process seal collection point excluding internal wear-ring recirculation",
+    "feature": "Difference in final mean external leakage rate, with cumulative volume as a secondary output",
+    "method": "Solve Qseal from the mass balance and multiply by 6e7. Integrate volume independently. Do not return the injected leakage rate.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "seal-face film gap h → Δpe, temperature-dependent liquid viscosity and film conductance → J branch flow Qe → external leakage rate and integrated volume"
+  },
+  "PA033": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Length measurement",
+    "location": "Rotor end face relative to the rigid axial support at the locating 6308 bearing, z_h = 0",
+    "feature": "Difference in mean axial rotor position",
+    "method": "mean(z_rotor-z_h)*1e6 with a common healthy and fault zero. The end probe requires a flat target and thermal drift controls. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "seal-face film gap → external leakage and operating point → hydraulic axial thrust → 6308 axial contact → z_rotor"
+  },
+  "PA034": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Oil debris",
+    "location": "Constant-flow sampling of the well-mixed sump over the last 300 s",
+    "feature": "Ferromagnetic debris mass concentration",
+    "method": "Divide ferromagnetic mass by effective oil volume. Total particle mass requires composition and transport corrections. Do not convert directly to particle counts.",
+    "path": "seal-face film gap → external leakage and seal film friction → wear generation and entry into oil → transport and removal → ferromagnetic concentration (missing)"
+  },
+  "PA035": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "seal-face film gap → external leakage and seal film friction → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA036": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Shaft power",
+    "location": "Pump shaft section excluding internal motor losses",
+    "feature": "Mean shaft power over the last 300 s",
+    "method": "Use mean(tau*omega) at the same section. Averaging each factor first changes the result. Report P2, hydraulic and electrical input power separately.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "seal-face film gap → external leakage and seal film friction → coupled pump, piping and slip motor mass and torque balances → shaft power"
+  },
+  "PA037": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Pressure/vacuum",
+    "location": "Absolute pressure at the defined equal-area, equal-elevation pump inlet and outlet flanges. Differential pressure is primary.",
+    "feature": "Final mean differential pressure change Delta(Pout−Pin), with inlet and outlet absolute pressures as secondary outputs",
+    "method": "Subtract the two flange pressures then average over [1500,1800] s. Explicitly correct changes in tap area or elevation using Bernoulli. The new manufacturer curve gives total head. Correct velocity head and elevation at actual taps, using bore diameters rather than nominal flange sizes.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "primary seal gap h → external leakage and film friction → coupled operating point → flange pressure. Wear-ring clearance c → Gülich resistance → internal recirculation Qr/Qi → coupled operating point → flange pressure"
+  },
+  "PA038": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Shaft speed",
+    "location": "Pump shaft just downstream of the coupling. Use actual speed, independent of supply frequency or speed command.",
+    "feature": "Final mean actual speed difference Delta_n",
+    "method": "Use n(t)=60*omega(t)/(2*pi). Compare healthy and faulty means over [1500,1800] s after steady-state and numerical checks.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "primary seal gap h → external leakage and film friction → shaft load → ω. Wear-ring clearance c → Qr/Qi and branch hydraulic power → shaft load → ω"
+  },
+  "PA039": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Temperature",
+    "location": "Bearing thermal node. Report the fluid node separately.",
+    "feature": "Mean bearing temperature over the last 300 s",
+    "method": "Use K for differences and °C for absolute readings. Apply the same method to TEMP_FLUID and keep both results separate without selecting the larger one.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "seal-face film gap → external leakage and seal film friction → coupled pump, piping and slip motor mass and torque balances → bearing temperature"
+  },
+  "PA040": {
+    "fault": "Uniform mechanical face-seal opening",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in Y acceleration AC RMS",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use sqrt(mean((ay−mean(ay))²)) at a common saved bandwidth. Keep peak and RMS distinct.",
+    "reason": "Primary face-seal vibration is unimplemented. Wear-ring dynamics are NOT_READY.",
+    "path": "uniform primary face opening with no independent excitation. Candidate wear-ring clearance → Childs/Black dynamic impedance → X/Y housing vibration with common G2.5 excitation"
+  },
+  "PA041": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed decay in a separate power-off test",
+    "feature": "Difference in t5% under identical release protocols",
+    "method": "Set Te=0 at shutdown. Match actual release speed omega0 and all three temperatures, with each case in hydraulic equilibrium. Find the first omega ≤ 0.05omega0 event. Censor timeouts as null."
+  },
+  "PA042": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "geometric impeller eccentricity → demo lateral hydraulic force and damping → bearing reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA043": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, shaft relative to housing in bearing station coordinates",
+    "feature": "1× peak of relative Y displacement",
+    "method": "[u1x,u1y]=B1*q. Use the two-station gp_matrices mapping for shaft motion relative to housing, including both tilts. Fit synchronous sine and cosine terms over complete turns and take sqrt(a²+b²)×1e6. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "geometric impeller eccentricity → demo lateral hydraulic force and damping → bearing reactions → dynamics and contact → relative shaft displacement at the specified sensor → prespecified feature"
+  },
+  "PA044": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Oil debris",
+    "location": "Constant-flow sampling of the well-mixed sump over the last 300 s",
+    "feature": "Ferromagnetic debris mass concentration",
+    "method": "Divide ferromagnetic mass by effective oil volume. Total particle mass requires composition and transport corrections. Do not convert directly to particle counts.",
+    "path": "geometric impeller eccentricity → demo lateral hydraulic force and damping → bearing reactions → wear generation and entry into oil → transport and removal → ferromagnetic concentration (missing)"
+  },
+  "PA045": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "geometric impeller eccentricity → demo lateral hydraulic force and damping → bearing reactions → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA046": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Shaft power",
+    "location": "Mechanical shaft section between motor and pump rotor. Exclude hydraulic, electromagnetic and electrical input power.",
+    "feature": "Final mean mechanical shaft power difference Delta_Pshaft",
+    "method": "Average instantaneous tau_shaft*omega at the same section over [1500,1800] s. Correct for upstream inertia and use torque at that section only.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "geometric eccentricity → existing demo Kh/Ch lateral force → reactions at both stations → SKF reference rotational friction → coupled shaft power"
+  },
+  "PA047": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Pressure/vacuum",
+    "location": "Absolute pressure at the defined equal-area, equal-elevation pump inlet and outlet flanges. Differential pressure is primary.",
+    "feature": "Final mean differential pressure change Delta(Pout−Pin), with inlet and outlet absolute pressures as secondary outputs",
+    "method": "Subtract the two flange pressures then average over [1500,1800] s. Explicitly correct changes in tap area or elevation using Bernoulli. The new manufacturer curve gives total head. Correct velocity head and elevation at actual taps, using bore diameters rather than nominal flange sizes.",
+    "reason": "NOT_READY. The approved scope leaves the pressure coupling unresolved.",
+    "path": "indirect effect of e → verified losses → actual ω → J pump and piping → pressure (direct eccentricity pressure field missing)"
+  },
+  "PA048": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Shaft speed",
+    "location": "Pump shaft just downstream of the coupling. Use actual speed, independent of supply frequency or speed command.",
+    "feature": "Final mean actual speed difference Delta_n",
+    "method": "Use n(t)=60*omega(t)/(2*pi). Compare healthy and faulty means over [1500,1800] s after steady-state and numerical checks.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "geometric eccentricity → instantaneous reactions at both stations → time-averaged resisting torque from SKF components → coupled motor-load balance → actual ω"
+  },
+  "PA049": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Temperature",
+    "location": "Record the lumped bearing node and mixed pump-fluid node separately.",
+    "feature": "The original primary feature is the absolute difference in mean bearing temperature. Report the corresponding fluid temperature difference separately.",
+    "method": "Tb_fault−Tb_healthy using means over [1500,1800] s with a common initialization protocol and corresponding loss allocation.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "unit": "Time series in °C, absolute temperature difference in K",
+    "path": "geometric eccentricity → instantaneous Fr(t) and Fa(t) → SKF friction heat to the bearing → thermal network → oil viscosity → SKF"
+  },
+  "PA050": {
+    "fault": "Geometric impeller eccentricity",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in the synchronous 1× fitted peak along Y. X is the preregistered secondary axis.",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use A1=hypot(c1,s1) and keep the primary axis fixed regardless of amplitude.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "mass-balanced geometric eccentricity e → rotating clearance geometry → existing demo Kh/Ch lateral force → structural X/Y housing acceleration"
+  },
+  "PA051": {
+    "fault": "Coupling misalignment",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed in an independent power-off test",
+    "feature": "First downward crossing time t5%",
+    "method": "Match actual release speed, temperatures and boundaries. Zero the drive torque and interpolate the first 0.05omega0 event. Both cases must reach it.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → rotational losses and inertia → shaft speed after power-off → t5%"
+  },
+  "PA052": {
+    "fault": "Coupling misalignment",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA053": {
+    "fault": "Coupling misalignment",
+    "output": "Length measurement",
+    "location": "Coupling-side 6308, shaft relative to housing along radial X",
+    "feature": "Mean relative X displacement",
+    "method": "Use mean(u1x)*1e6 over complete turns. Y and 2× are secondary. Report the angular variant separately. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "parallel misalignment → coupling forces and moments → shaft and housing motion at both stations → relative position at the coupling end"
+  },
+  "PA054": {
+    "fault": "Coupling misalignment",
+    "output": "Oil debris",
+    "location": "Constant-flow sampling of the well-mixed sump over the last 300 s",
+    "feature": "Ferromagnetic debris mass concentration",
+    "method": "Divide ferromagnetic mass by effective oil volume. Total particle mass requires composition and transport corrections. Do not convert directly to particle counts.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → wear generation and entry into oil → transport and removal → ferromagnetic concentration (missing)"
+  },
+  "PA055": {
+    "fault": "Coupling misalignment",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA056": {
+    "fault": "Coupling misalignment",
+    "output": "Shaft power",
+    "location": "Pump shaft section excluding internal motor losses",
+    "feature": "Mean shaft power over the last 300 s",
+    "method": "Use mean(tau*omega) at the same section. Averaging each factor first changes the result. Report P2, hydraulic and electrical input power separately.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → shaft power"
+  },
+  "PA057": {
+    "fault": "Coupling misalignment",
+    "output": "Pressure/vacuum",
+    "location": "Centers of the DN65 inlet and DN50 outlet flanges",
+    "feature": "Mean (p_out−p_in) over the last 300 s",
+    "method": "Account for absolute pressure boundaries, velocity head and elevation before using rho*g*H.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → actual speed → coupled hydraulic operating point → pressure corrections at both flanges → differential pressure"
+  },
+  "PA058": {
+    "fault": "Coupling misalignment",
+    "output": "Shaft speed",
+    "location": "Actual pump shaft speed",
+    "feature": "Mean rpm over the last 300 s",
+    "method": "60*mean(omega)/(2*pi). Use actual speed, independent of frequency or synchronous speed command.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → actual speed"
+  },
+  "PA059": {
+    "fault": "Coupling misalignment",
+    "output": "Temperature",
+    "location": "Bearing thermal node. Report the fluid node separately.",
+    "feature": "Mean bearing temperature over the last 300 s",
+    "method": "Use K for differences and °C for absolute readings. Apply the same method to TEMP_FLUID and keep both results separate without selecting the larger one.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "parallel coupling offset → forces and moments → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → bearing temperature"
+  },
+  "PA060": {
+    "fault": "Coupling misalignment",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in the synchronous 2× fitted peak along Y. Report parallel and angular variants separately.",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Fit DC and orders 1–4 in sine and cosine using saved theta. Use A2=hypot(c2,s2) in place of a single FFT bin.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "parallel or angular coupling offset → forces and bending moments → structure → X/Y housing acceleration"
+  },
+  "PA061": {
+    "fault": "Reduced support stiffness",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed in an independent power-off test",
+    "feature": "First downward crossing time t5%",
+    "method": "Match actual release speed, temperatures and boundaries. Zero the drive torque and interpolate the first 0.05omega0 event. Both cases must reach it.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → rotational losses and inertia → shaft speed after power-off → t5%"
+  },
+  "PA062": {
+    "fault": "Reduced support stiffness",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA063": {
+    "fault": "Reduced support stiffness",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, shaft relative to housing along radial X",
+    "feature": "AC RMS of relative X displacement",
+    "method": "sqrt(mean((u1x-mean(u1x))²))*1e6. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → dynamics and contact → relative shaft displacement at the specified sensor → prespecified feature"
+  },
+  "PA064": {
+    "fault": "Reduced support stiffness",
+    "output": "Oil debris",
+    "location": "Constant-flow sampling of the well-mixed sump over the last 300 s",
+    "feature": "Ferromagnetic debris mass concentration",
+    "method": "Divide ferromagnetic mass by effective oil volume. Total particle mass requires composition and transport corrections. Do not convert directly to particle counts.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → wear generation and entry into oil → transport and removal → ferromagnetic concentration (missing)"
+  },
+  "PA065": {
+    "fault": "Reduced support stiffness",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA066": {
+    "fault": "Reduced support stiffness",
+    "output": "Shaft power",
+    "location": "Pump shaft section excluding internal motor losses",
+    "feature": "Mean shaft power over the last 300 s",
+    "method": "Use mean(tau*omega) at the same section. Averaging each factor first changes the result. Report P2, hydraulic and electrical input power separately.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → shaft power"
+  },
+  "PA067": {
+    "fault": "Reduced support stiffness",
+    "output": "Pressure/vacuum",
+    "location": "Centers of the DN65 inlet and DN50 outlet flanges",
+    "feature": "Mean (p_out−p_in) over the last 300 s",
+    "method": "Account for absolute pressure boundaries, velocity head and elevation before using rho*g*H.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → actual speed → coupled hydraulic operating point → pressure corrections at both flanges → differential pressure"
+  },
+  "PA068": {
+    "fault": "Reduced support stiffness",
+    "output": "Shaft speed",
+    "location": "Actual pump shaft speed",
+    "feature": "Mean rpm over the last 300 s",
+    "method": "60*mean(omega)/(2*pi). Use actual speed, independent of frequency or synchronous speed command.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → actual speed"
+  },
+  "PA069": {
+    "fault": "Reduced support stiffness",
+    "output": "Temperature",
+    "location": "Bearing thermal node. Report the fluid node separately.",
+    "feature": "Mean bearing temperature over the last 300 s",
+    "method": "Use K for differences and °C for absolute readings. Apply the same method to TEMP_FLUID and keep both results separate without selecting the larger one.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "reduced foundation support stiffness → rotor and housing motion → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → bearing temperature"
+  },
+  "PA070": {
+    "fault": "Reduced support stiffness",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X primary and Y secondary. Z is unavailable.",
+    "feature": "Change in X acceleration AC RMS. Spectra and modes serve only to check the mechanism.",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. X is primary because X support stiffness was selected for reduction in advance. Zero healthy unbalance does not guarantee 1× excitation, so this feature is optional. Use sqrt(mean((ax−mean(ax))²)) without assuming a monotonic increase as stiffness falls.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "reduced X support stiffness → structural matrices and modes → X/Y housing acceleration"
+  },
+  "PA071": {
+    "fault": "Mass unbalance",
+    "output": "Coast-down time",
+    "location": "Actual shaft speed in an independent power-off test",
+    "feature": "First downward crossing time t5%",
+    "method": "Match actual release speed, temperatures and boundaries. Zero the drive torque and interpolate the first 0.05omega0 event. Both cases must reach it.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → rotational losses and inertia → shaft speed after power-off → t5%"
+  },
+  "PA072": {
+    "fault": "Mass unbalance",
+    "output": "Process fluid leakage",
+    "location": "Process seal outlet for external leakage",
+    "feature": "Mean external leakage over the last 300 s",
+    "method": "Mass flow divided by density × 6e7. Use a 5 min weighing reference. Report internal recirculation separately from external leakage.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → speed/pressure operating point → specified healthy seal-face leakage law → external leakage"
+  },
+  "PA073": {
+    "fault": "Mass unbalance",
+    "output": "Length measurement",
+    "location": "Pump-side 6308, shaft relative to housing in bearing station coordinates",
+    "feature": "1× peak of relative Y displacement",
+    "method": "[u1x,u1y]=B1*q. Use the two-station gp_matrices mapping for shaft motion relative to housing, including both tilts. Fit synchronous sine and cosine terms over complete turns and take sqrt(a²+b²)×1e6. Extract features after the common 0–400 Hz digital measurement filter. Store the original wideband displacement separately and retain the physical trajectory.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "measurement_band": "Displacement reference at 1 kSa/s. Zero all DFT coefficients above 400 Hz in absolute frequency in the original uniformly sampled window, then Fourier-resample to 1 kSa/s. Preserve DC for static and mean features. Verify the operator and boundary effects separately. Direct decimation is insufficient.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → dynamics and contact → relative shaft displacement at the specified sensor → prespecified feature"
+  },
+  "PA074": {
+    "fault": "Mass unbalance",
+    "output": "Oil debris",
+    "location": "Constant-flow sampling of the well-mixed sump over the last 300 s",
+    "feature": "Ferromagnetic debris mass concentration",
+    "method": "Divide ferromagnetic mass by effective oil volume. Total particle mass requires composition and transport corrections. Do not convert directly to particle counts.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → wear generation and entry into oil → transport and removal → ferromagnetic concentration (missing)"
+  },
+  "PA075": {
+    "fault": "Mass unbalance",
+    "output": "Oil leakage",
+    "location": "Separate collection at the two bearing housing oil seal outlets",
+    "feature": "Sum of the mean external oil leakage rates at both ends over the last 300 s",
+    "method": "Measure and sum both collection flows. Track makeup, drainage and sampling separately.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → shaft motion, oil temperature and differential pressure → oil seal contact and flow path → external oil leakage (missing)"
+  },
+  "PA076": {
+    "fault": "Mass unbalance",
+    "output": "Shaft power",
+    "location": "Pump shaft section excluding internal motor losses",
+    "feature": "Mean shaft power over the last 300 s",
+    "method": "Use mean(tau*omega) at the same section. Averaging each factor first changes the result. Report P2, hydraulic and electrical input power separately.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → shaft power"
+  },
+  "PA077": {
+    "fault": "Mass unbalance",
+    "output": "Pressure/vacuum",
+    "location": "Centers of the DN65 inlet and DN50 outlet flanges",
+    "feature": "Mean (p_out−p_in) over the last 300 s",
+    "method": "Account for absolute pressure boundaries, velocity head and elevation before using rho*g*H.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → actual speed → coupled hydraulic operating point → pressure corrections at both flanges → differential pressure"
+  },
+  "PA078": {
+    "fault": "Mass unbalance",
+    "output": "Shaft speed",
+    "location": "Actual pump shaft speed",
+    "feature": "Mean rpm over the last 300 s",
+    "method": "60*mean(omega)/(2*pi). Use actual speed, independent of frequency or synchronous speed command.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → actual speed"
+  },
+  "PA079": {
+    "fault": "Mass unbalance",
+    "output": "Temperature",
+    "location": "Bearing thermal node. Report the fluid node separately.",
+    "feature": "Mean bearing temperature over the last 300 s",
+    "method": "Use K for differences and °C for absolute readings. Apply the same method to TEMP_FLUID and keep both results separate without selecting the larger one.",
+    "reason": "Only fixed implementation checks ran. Known exceptions add no evidence. Formal observations remain unevaluated.",
+    "path": "total unbalance → 1× centrifugal excitation → bearing reactions → instantaneous Fr/Fa at both stations → SKF friction components → time average with the increment over healthy friction at the same theta counted once → coupled rotational, thermal and temperature-viscosity feedback → bearing temperature"
+  },
+  "PA080": {
+    "fault": "Mass unbalance",
+    "output": "Vibration",
+    "location": "Housing 1 (s = −0.15 m), fixed X/Y axes. Y is the prespecified primary axis and X is secondary. Z is unavailable.",
+    "feature": "Change in the synchronous 1× fitted peak along Y. X is the preregistered secondary axis.",
+    "method": "Map qdd to sensor acceleration with identical bandwidth, warm-up, sampling and spectral processing. Candidate settings of 5 s, 192 kHz and MaxStep ≤ 1/480000 s require p6_validate checks. Use A1=hypot(c1,s1) and keep the primary axis fixed regardless of amplitude.",
+    "reason": "Only implementation fixtures passed, with known exceptions listed separately. Formal observations and scientific assessment have not run.",
+    "path": "G6.3/G16/G40 total U replacing healthy G2.5 total U → rotating force Uω_actual² → structure → X/Y housing acceleration"
+  }
+}
