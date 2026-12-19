@@ -32,10 +32,10 @@
     "real_pump_validated": false,
     "vibration": {
       "claim_id": "PA080",
-      "coverage": "直接输出",
-      "coverage_original": "直接输出",
+      "coverage": "DIRECT_OUTPUT",
+      "coverage_original": "DIRECT_OUTPUT",
       "coverage_scope": "fault_to_sensor_path",
-      "path_status": "接通",
+      "path_status": "CONNECTED",
       "verdict": "NOT_DETECTABLE",
       "r": 0.3362963685175676,
       "numerical_r_bounds": [
