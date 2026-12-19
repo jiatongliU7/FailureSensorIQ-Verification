@@ -4,6 +4,8 @@
 > **Semester:** Fall 2026
 > **Instructor:** Dr. Kaoutar El Maghraoui
 
+[Set up the environment](#61-environment) · [Run a live OP05 check](#live-local-inference-with-ollama) · [Verify the 2.65× result](#66-quickstart-headline-result)
+
 ---
 
 ## Team Information
@@ -113,10 +115,10 @@ Each row uses its own baseline. The slide numbers refer to the [team presentatio
 | 10–12 | [Verify](literature_agent/hpml%20work/README.md), L4, document first | Prefix cache off → on | First token 999.3 → 296.6 ms (**70.3% less**). Mean claim time 68.31 → 64.99 s (**4.86% less**). All 206 jointly completed pairs agreed. |
 | 13 | [OP05](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/faa1c11bf945f146f01eac1a9af340acf2b1bc4e/workflow/BENCHMARK.md), Apple M5, Qwen3-4B | Cache off → on for one repeated L1 claim | 15.955 → 14.443 s, **9.48% less time**. All eight verdicts were inconclusive. |
 | 14 | [Surrogate](surrogate/runs/v111_round2/SUMMARY.md), 63 held-out L2 cases | Fastest network → interpolation | Mean NRMSE fell from 0.2422 to 0.1517. Latency rose from 14.16 to 112.72 μs per prediction. |
-| 17 | Prepare, [16 relations on one H100](deliverables/Team38_HPML_Final_Presentation.pdf) | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. Presentation only. See the evidence note below. |
+| 17 | Prepare, [16 relations on one H100](https://github.com/jiatongliU7/FailureSensorIQ-Verification/blob/4991f5ae4016f6e72e03ed991eb3310a24db3be0/deliverables/final-report-draft/data/prepare-summary.csv) | One → eight workers, three trials per setting | Median 661.3 → 121.6 s, **5.44×**. None of the 192 attempts qualified for simulation. |
 | 20 | [Envelope extraction](simulation_optimization/README.md), two axes | Separate spectra → shared spectrum | **1.99×** median paired speedup. All six peaks matched. |
 
-**Prepare evidence.** Slide 17 reports 576 model requests across 12 batches. The measurement covers attempts, regardless of whether the resulting inputs qualified for simulation. The underlying H100 trial logs are unavailable in this repository. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
+**Prepare evidence.** The linked H100 summary at revision `4991f5a` reports batch medians and ranges. [Slide 17](deliverables/Team38_HPML_Final_Presentation.pdf) reports 576 model requests across 12 batches. The speedup measures time to process the attempts. The repository does not include individual H100 request logs. The [published scaling records](literature_agent/benchmarks/STRONG_SCALING.md) cover local checks and simulated I/O. The [7.16× result](literature_agent/benchmarks/strong_scaling_results/summary.csv) uses simulated waits.
 
 ### Supplementary experiment: expanding literature coverage
 
@@ -152,8 +154,10 @@ The simulation results apply to the modeled operating conditions. The dataset la
 ├── pump_simulator/          # MATLAB model, protocols and examples
 ├── simulation_optimization/ # Signal processing benchmarks
 ├── surrogate/               # Surrogate training and evaluation
-└── deliverables/            # Presentation PDF
+└── deliverables/            # Final report and presentation PDFs
 ```
+
+Each module keeps its source and settings together. The [workflow runner](workflow/run.py) reads the [OP05 claim](workflow/op05_unbalance_archive.json) and a model configuration such as [ollama.auto.json](workflow/ollama.auto.json). The [literature agent](literature_agent/literature_agent/) and [MATLAB simulator](pump_simulator/src/) have separate source directories.
 
 ---
 
@@ -168,7 +172,7 @@ python3 -m venv .venv-workflow
 .venv-workflow/bin/python -m pip install -r requirements.txt
 ```
 
-**Requirements:** Python 3.11, Matplotlib 3.11.2 (pinned in `requirements.txt`), Bash and curl for CPU verification. Fresh inference needs a separate [GPU environment](workflow/PUMP80.md).
+**Requirements:** Python 3.11 or 3.12, Matplotlib 3.11.2 (pinned in `requirements.txt`), Bash and curl for CPU verification. The local OP05 demo can run on a Mac with Ollama. Repeating the L4 benchmark requires a separate [GPU environment](workflow/PUMP80.md).
 
 ### 6.2 Data
 
@@ -188,8 +192,62 @@ Section 6.6 checks both recorded configurations. Fresh Pump80 inference requires
 
 ### 6.4 Evaluation
 
-Run the bundled healthy and unbalanced pump cases from the repository root
-with Python 3.11 or later. This example needs no model, GPU or API key.
+After Section 6.1, run the commands from the repository root. Choose one of the three options below to check the same [OP05 claim](workflow/op05_unbalance_archive.json). At the pump-side bearing housing, does L1 rotor unbalance increase the Y-axis acceleration peak at shaft frequency?
+
+All three options retrieve matched healthy and faulty cases through Pump MCP. They use archived readings at 25 °C. For new MATLAB simulations, see the [runbook](workflow/RUNBOOK.md).
+
+#### Offline verification
+
+```bash
+./workflow/start.sh
+```
+
+This skips literature inference and checks the archived pair without a model, API key or GPU. The change falls below the detection threshold. The workflow reports `NOT_DETECTABLE` for the measurement and `INCONCLUSIVE` for the claim. Results go to `local_runs/archive_<id>/`.
+
+#### Live local inference with Ollama
+
+After installing [Ollama](https://ollama.com/download), run the local launcher from the repository root.
+
+```bash
+./workflow/auto.sh
+```
+
+The launcher starts Ollama and downloads Qwen3-4B if needed. Verify reads a [bundled paper excerpt](workflow/corpus/unbalance_excerpt.jsonl) with model response caching disabled. The judge combines the literature verdict with the result from the archived pair.
+
+In our OP05 run, the excerpt described a change in vibration without specifying the Y-axis peak at OP05. The workflow completed with `INCONCLUSIVE`. Check `pipeline_status` for execution success and `final.verdict` for the decision.
+
+#### Live inference with an OpenAI-compatible API
+
+Use an existing Chat Completions endpoint that supports strict JSON schemas. The example assumes a [local vLLM server](workflow/serve_l4.sh) is already running. The [API configuration](workflow/literature.live.example.json) searches arXiv, OpenAlex and Semantic Scholar, so it needs network access and may return different evidence from the bundled excerpt.
+
+```bash
+(
+  export LIT_MODEL_BASE_URL=http://127.0.0.1:8000/v1
+  export LIT_MODEL=Qwen/Qwen2.5-7B-Instruct
+  ./workflow/start.sh run --claim workflow/op05_unbalance_archive.json \
+    --simulation mcp --literature live --review-policy model \
+    --literature-config workflow/literature.live.example.json \
+    --out "local_runs/api_$(date +%Y%m%d_%H%M%S)"
+)
+```
+
+For a hosted provider, replace the URL and model ID above and set `LIT_MODEL_API_KEY` in your environment. Keep credentials out of the repository. The provider receives the claim and retrieved excerpts and may charge for inference.
+
+#### Inspect a live run
+
+Open the directory printed by the Ollama launcher (`local_runs/auto_<id>/`) or the API directory specified by `--out`. Both examples use model review without human validation.
+
+| File | What to check |
+|---|---|
+| `literature.json` | Evidence, citations, model calls and cache hits |
+| `literature-receipt.json` | Model backend, model ID and report origin |
+| `healthy.json`, `fault.json` | Matched MCP responses |
+| `judgment.json` | Sensor values, threshold and joint decision |
+| `summary.json` | Stage timings, execution status and final verdict |
+
+#### Standalone judge and regression tests
+
+The following independent example uses saved **X-axis** readings and no literature report. It returns `INCONCLUSIVE` because the claim lacks a numeric threshold. See the [worked example](workflow/README.md).
 
 ```bash
 python3 workflow/judge.py \
@@ -198,14 +256,7 @@ python3 workflow/judge.py \
   --fault pump_simulator/examples/results/case_unbalance_L1_OP05.output.json
 ```
 
-Expect **INCONCLUSIVE**. The vibration feature changes, but the example
-lacks a numeric detection threshold. See the [worked example](workflow/README.md)
-for the inputs required to reach a decision.
-
-For fresh literature inference, install Ollama and run `./workflow/auto.sh`.
-The launcher sets up a missing environment and downloads the model if needed. It uses a
-bundled paper excerpt and archived simulation results. The [runbook](workflow/RUNBOOK.md)
-also covers live search and new MATLAB runs.
+Run the workflow tests separately.
 
 ```bash
 .venv-workflow/bin/python -m unittest discover -s workflow/tests
@@ -240,7 +291,10 @@ Expected output includes `Verified 80 pairs, 73 completed in both arms, 2.646x s
 
 - **Dashboard:** [Public W&B dashboard](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==)
 - **Platform:** Weights & Biases
-- **Run tags:** Exact tags are unconfirmed. The [record index](workflow/evaluations/) identifies the paired runs as “L4 serial control” and “L4 optimized.”
+- **Run group:** `team-results-1218` · **Job type:** `benchmark-import`
+- **Baseline:** [Serial control](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/runs/team1218-control) (`team1218-control`)
+- **Optimized:** [Optimized](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/runs/team1218-optimized) (`team1218-optimized`)
+- **Timing:** Use the [original Pump80 measurements](workflow/evaluations/2026-12-17-pump80-l4/) for inference time. W&B runtime for these imported runs measures the import itself.
 - **Report or saved view:** [FailureSensorIQ HPML results](https://forge.coreweave.com/wandb/joey0705-columbia-university/hpml-failuresensoriq/reports/FailureSensorIQ-HPML-results--VmlldzoxODQ1MDYzMw==)
 
 ---
