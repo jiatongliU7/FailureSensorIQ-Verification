@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import unittest
 from workflow.judge import simulation_result
+from workflow.sensor_labels import LEGACY
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).resolve().parent / 'fixtures'
@@ -64,8 +65,19 @@ class ArchiveTests(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertEqual(simulation_result(spec, h, f)['qualification_status'], 'REJECTED')
 
+    def test_english_labels_match_legacy_archive(self):
+        spec, h, f = fixture()
+        expected = simulation_result(spec, h, f)
+        self.assertEqual(expected['qualification_status'], 'QUALIFIED')
+        for coverage in ('DIRECT_OUTPUT', 'DERIVABLE_OUTPUT'):
+            for status, label in [('CONNECTED', coverage), (LEGACY['CONNECTED'], LEGACY[coverage])]:
+                with self.subTest(status=status, coverage=label):
+                    for report in (h, f):
+                        report['case']['vibration'].update(path_status=status, coverage=label)
+                    self.assertEqual(simulation_result(spec, h, f), expected)
+
     def test_proxy_and_unqualified_sensor_rejected(self):
-        for field, value in [('coverage', '机制代理'), ('path_status', '未实现'), ('eligible', False), ('numerical_state', 'FAIL')]:
+        for field, value in [('coverage', 'MECHANISM_PROXY'), ('path_status', 'NOT_IMPLEMENTED'), ('eligible', False), ('numerical_state', 'FAIL')]:
             spec, h, f = fixture();f['case']['vibration'][field] = value
             with self.subTest(field=field):
                 self.assertEqual(simulation_result(spec, h, f)['qualification_status'], 'REJECTED')
