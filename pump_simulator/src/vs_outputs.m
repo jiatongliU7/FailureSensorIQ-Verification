@@ -52,7 +52,7 @@ for k=1:numel(vn)
  o.vibration.(name)=put(o.vibration.(name),a.(name),valid,'Conditional on the registered Z bound design assumption; no external amplitude validation','fast');
  bound=f.features.z_design_bounds.(matlab.lang.makeValidName(key));bound.evidence=NaN;bound.param_source='demo';bound.realPumpValidated=false;bound.not_sensor_output=true;
  o.vibration.(name).window_s=f.window_s;o.vibration.(name).z_cross_axis_bound=bound;
- o.vibration.(name).scope_note='仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动';
+ o.vibration.(name).scope_note='Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.';
 end
 names={'speed_rpm','pump_core_flow_m3_s','delivery_flow_m3_s','head_m','suction_pressure_Pa','delivery_pressure_Pa','shaft_power_W','electrical_input_W','bearing_temperature_C','oil_temperature_C','fluid_temperature_C','external_leak_mL_min','suction_flow_m3_s','npsh_margin_m','bearing_loss_W'};
 units={'rpm','m3/s','m3/s','m','Pa','Pa','W','W','degC','degC','degC','mL/min','m3/s','m','W'};
@@ -83,6 +83,6 @@ a=struct('value',v,'unit',u,'path_implemented',p,'in_valid_range',valid,'range_r
  'measurement_point',point,'threshold_profile',profile,'window_s',window, ...
  'implementation_state','IMPLEMENTED','numerical_state','NOT_READY','physical_validation_state','UNVALIDATED', ...
  'use_validation_state','UNVALIDATED','formal_relation_feature_ready',false, ...
- 'instrument_qualification','Assumed sensor and installation; actual calibration not verified','scope_note','仅仪表可检测性，未含运行波动','definition_dependent',false);
+ 'instrument_qualification','Assumed sensor and installation; actual calibration not verified','scope_note','Instrument detectability only. Operating variability is excluded.','definition_dependent',false);
 if ~p,a.implementation_state='NO_MODELED_PATH';a.branch='not_implemented';end
 end

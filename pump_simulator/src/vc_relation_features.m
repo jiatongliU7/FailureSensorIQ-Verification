@@ -1,6 +1,8 @@
 function rows=vc_relation_features(root,q,o)
 % Causal relationship scope is separate from a physically present baseline sensor.
 a=jsondecode(fileread(fullfile(root,'config','case_path_map80.json')));time=jsondecode(fileread(fullfile(root,'protocol','V8-S1-v1.4-TIME','TIME_CELLS.json')));
+% Apply display text only. All status, coverage and decision fields come from the registered map.
+descriptions=jsondecode(fileread(fullfile(root,'config','case_path_descriptions.en.json')));
 families={'bearing_damage','bearing_wear','damaged_impeller','damaged_seals','eccentric_impeller','misalignment','mounting_fault','unbalance'};
 lengths={'relative_y_ac_rms','static_relative_y','relative_y_1x_peak','rotor_axial_mean','relative_y_1x_peak','relative_x_mean','relative_x_ac_rms','relative_y_1x_peak'};
 vibs={'housing_y_bpfo1_env_peak','housing_y_ac_rms','housing_y_ac_rms','housing_y_ac_rms','housing_y_1x_peak','housing_y_2x_peak','housing_x_ac_rms','housing_y_1x_peak'};
@@ -19,7 +21,18 @@ for k=1:numel(a)
  case 9,feature=o.temperature.bearing_mean_C;
  case 10,feature=o.vibration.(vibs{group});
  end
- relation=a(k);relation.feature=feature;relation.formal_feature_ready=feature.formal_relation_feature_ready;
+ text=descriptions.(a(k).claim_id);
+ relation=a(k);
+ relation.fault=text.fault;
+ relation.output=text.output;
+ if isfield(text,'path'),relation.path=text.path;end
+ if isfield(text,'reason'),relation.reason=text.reason;end
+ relation.observation.location=text.location;
+ relation.observation.feature=text.feature;
+ relation.observation.method=text.method;
+ if isfield(text,'measurement_band'),relation.observation.measurement_band=text.measurement_band;end
+ if isfield(text,'unit'),relation.observation.unit=text.unit;end
+ relation.feature=feature;relation.formal_feature_ready=feature.formal_relation_feature_ready;
  relation.scientific_verdict='INCONCLUSIVE';relation.physical_result='NOT_EVALUATED';relation.trusted_coverage=false;
  if col==1
   tc=time(group);relation.coverage_class=tc.coverage_class;relation.reason=tc.reason;relation.path_status='接通';
@@ -41,12 +54,12 @@ for k=1:numel(a)
  end
  relation.variant=q.variant;relation.is_primary_variant=~ismember(q.variant,{'wear_ring','angular_only'});
  relation.relation_variant_id=[a(k).claim_id '__' q.variant];
- relation.observation.frozen_definition=a(k).observation;
+ relation.observation.frozen_definition=relation.observation; % English rendering of the registered definition
  relation.observation.active_revision='V8-CASE-v2.0';
  if ismember(col,[2 6 7 8 9])
   relation.observation.method='Single-case converged joint steady reading; future paired difference evaluated separately. No 1500–1800 s integration.';
   relation.observation.time_policy='steady';
-  labels={'','联合稳态外泄率','','','','联合稳态机械轴功率','联合稳态法兰差压','联合稳态实际转速','联合稳态轴承温度；输送液体温度另列'};
+  labels={'','External leakage rate at coupled steady state','','','','Mechanical shaft power at coupled steady state','Flange pressure difference at coupled steady state','Actual shaft speed at coupled steady state','Bearing temperature at coupled steady state. Fluid temperature is reported separately.'};
   relation.observation.feature=labels{col};
  elseif ismember(col,[3 10])
   relation.observation.time_policy='steady operating point, complete-turn formal window; PA013 uses separate pure-elastic static equilibrium';
