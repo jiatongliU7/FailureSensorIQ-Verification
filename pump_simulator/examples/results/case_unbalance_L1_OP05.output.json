@@ -41,7 +41,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": false,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "coverage_class": "未覆盖"
       }
@@ -73,7 +73,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -108,7 +108,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -142,7 +142,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -176,7 +176,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -210,7 +210,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -244,7 +244,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -275,7 +275,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": true,
         "assumed_reference_probe_gap_mm": 0.6,
         "evidence_limitation": "Partly determined by fault input; lower evidential independence than other physical quantities"
@@ -303,7 +303,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": false,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false
       }
     },
@@ -329,7 +329,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": false,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false
       }
     },
@@ -360,7 +360,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -392,7 +392,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -424,7 +424,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -456,7 +456,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -486,7 +486,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -521,7 +521,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.009211823268310007,
@@ -531,7 +531,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -567,7 +567,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.009211823268310007,
@@ -577,7 +577,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -613,7 +613,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.013026556731256429,
@@ -623,7 +623,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -659,7 +659,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.013026556731256429,
@@ -669,7 +669,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -705,7 +705,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.00015544488350490798,
@@ -715,7 +715,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -751,7 +751,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 0.00015544488350490798,
@@ -761,7 +761,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -797,7 +797,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 6.331811265158764e-09,
@@ -807,7 +807,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -843,7 +843,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 6.331811265158764e-09,
@@ -853,7 +853,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -889,7 +889,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 9.97133159987763e-09,
@@ -899,7 +899,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -935,7 +935,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 9.97133159987763e-09,
@@ -945,7 +945,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -981,7 +981,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 1.731650966684873e-08,
@@ -991,7 +991,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -1027,7 +1027,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动；Z向上界为设计假设，未建模验证；不对中/不平衡可能存在更大轴向振动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded. The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
         "definition_dependent": false,
         "z_cross_axis_bound": {
           "Z_upper": 1.731650966684873e-08,
@@ -1037,7 +1037,7 @@
           "value_kind": "design_assumption",
           "validated_aspects": [],
           "evidence": null,
-          "reason": "Z向上界为设计假设，未建模验证",
+          "reason": "The Z-axis upper bound is an unvalidated design assumption.",
           "usage": "cross-axis threshold input only; not Z output",
           "param_source": "demo",
           "realPumpValidated": false,
@@ -1065,7 +1065,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": false,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false
       }
     }
@@ -1101,7 +1101,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1131,7 +1131,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1161,7 +1161,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1191,7 +1191,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1221,7 +1221,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1251,7 +1251,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1281,7 +1281,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1311,7 +1311,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1341,7 +1341,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1371,7 +1371,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1401,7 +1401,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1431,7 +1431,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1461,7 +1461,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1491,7 +1491,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1521,7 +1521,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1551,7 +1551,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       },
@@ -1581,7 +1581,7 @@
         "use_validation_state": "UNVALIDATED",
         "formal_relation_feature_ready": true,
         "instrument_qualification": "Assumed sensor and installation; actual calibration not verified",
-        "scope_note": "仅仪表可检测性，未含运行波动",
+        "scope_note": "Instrument detectability only. Operating variability is excluded.",
         "definition_dependent": false,
         "calculation_method": "joint_steady_value"
       }
@@ -18150,7 +18150,7 @@
         "realPumpValidated": false
       }
     },
-    "z_bound_note": "Z向上界为设计假设，未建模验证；不对中和不平衡可能产生更大轴向振动",
+    "z_bound_note": "The Z-axis upper bound is an unvalidated design assumption. Misalignment or unbalance may produce greater axial vibration.",
     "anti_alias": "0.5–10000 Hz acceleration; 0–400 Hz position; bandlimit before resampling",
     "formal_relation_verdict_executed": false,
     "preview_only": true,
