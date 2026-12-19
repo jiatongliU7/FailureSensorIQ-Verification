@@ -114,4 +114,10 @@ if __name__=='__main__':
     p=Path(sys.argv[1]);out=Path(sys.argv[2]);assert not out.exists()
     d=loadmat(p,simplify_cells=True,variable_names=['c','t','state','acceleration'])
     r=observe(d['c'],d['t'],d['state'],d['acceleration'])
+    # The Workflow CLI emits Simulator display text. Keep observe() identical
+    # to the frozen benchmark reference, including its historical metadata.
+    note = 'The Z-axis upper bound is an unvalidated design assumption.'
+    r['z_assumption_note'] = note + ' Misalignment or unbalance may produce greater axial vibration.'
+    for bound in r['z_design_bounds'].values():
+        bound['reason'] = note
     out.write_text(json.dumps(r,indent=2,allow_nan=False)+'\n')
